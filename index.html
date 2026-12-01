@@ -5730,6 +5730,32 @@ em.fmLs.mn{margin-left:4px}em.fmLs.mn s{width:9px;height:9px}
 @media (max-width:640px){.odSteps{grid-template-columns:repeat(4,1fr)}}
 /* ================= v1.66.0.5: Herausforderungen-Panel ohne Scrollen (Größe per zoom in chFit) ================= */
 #mCh.mCh{max-height:none;overflow:hidden}
+/* ================= v1.67.0: Sparmodus, Logo, Tasche, Diashow, Vergabe-Liste ================= */
+/* Weihnachts-Logo: Schneekappe ohne das gestreifte Tropfen-Muster (zeichnete blaue Striche in die Buchstaben); Eiszapfen bleiben als eigene Elemente */
+.big1 .lg.xmSnowLg::after{-webkit-mask:linear-gradient(#000 0 .19em,transparent .19em);mask:linear-gradient(#000 0 .19em,transparent .19em)}
+/* Tasche: alle Plätze in einer Reihe (am PC und Tablet) */
+@media (min-width:761px){#bag{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:46px}}
+/* „Zur Begegnung“ sitzt immer über der unteren Leiste */
+@media (min-width:761px) and (min-height:521px){#toEnc{bottom:calc(var(--dockH,100px) + 34px)}}
+/* Vergabe-Liste: Abzeichen-Innenteile nicht auf Zeilen-Mindestbreite ziehen (Stern war riesig) */
+.admTRow .bdg b{min-width:0}
+/* Sparmodus: keine Deko-Animationen (Schadenszahlen bleiben), keine Unschärfe, kein Schneefall */
+body.spar *:not(#texts):not(#texts *),body.spar *:not(#texts *)::before,body.spar *:not(#texts *)::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}
+body.spar *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.spar #xmSnow{display:none!important}
+/* Menü-Diashow */
+#mbFade{position:fixed;inset:0;z-index:40;background:#05070c;opacity:0;pointer-events:none;transition:opacity .4s}
+#mbFade.on{opacity:1}
+body.mbShow #menu>*:not(#bgcv){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
+body.mbShow #toast,body.mbShow .achPop,body.mbShow #fmAuto{display:none!important}
+#mbCap{position:fixed;left:50%;bottom:calc(6*var(--vh,1vh));translate:-50% 0;z-index:41;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 26px 10px;border-radius:12px;background:rgba(8,10,18,.55);color:#fff;text-align:center;pointer-events:none;animation:mbCapIn .8s ease-out}
+#mbCap b{font:22px var(--px);letter-spacing:.04em;text-shadow:3px 3px 0 #000}
+#mbCap small{font-size:15px;color:#cfd8f0;letter-spacing:.06em;text-transform:uppercase}
+#mbCap em{font-style:normal;font-size:11px;color:rgba(255,255,255,.55);margin-top:2px}
+@keyframes mbCapIn{from{opacity:0;translate:-50% 12px}}
+#menuLoc[data-mb]:hover{background:rgba(11,13,19,.75)}
+/* Vergabe: sechs Stufen (bis Bernstein) in einer Reihe */
+.admTiers{grid-template-columns:repeat(6,1fr)}
 </style>
 <script>/* Große Monitore: alles proportional hochskalieren (Referenz 1920×1080). Bis 1920×1080 bleibt alles exakt wie es ist. */
 window.UIZ=1;function uiScale(){var off=false;try{off=localStorage.getItem("pokelings_uiz")==="off";}catch(e){}var z0=Math.min(innerWidth/1920,innerHeight/1080),z=!off&&z0>=1.04?Math.min(2,z0):1,b=document.body,r=document.documentElement.style;window.UIZ=z;
@@ -10415,7 +10441,7 @@ function initThree(){
   const portal=new THREE.Mesh(new THREE.RingGeometry(1.3,1.6,48),new THREE.MeshBasicMaterial({color:0xff6a5a,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));portal.rotation.x=-Math.PI/2;portal.position.set(2.5,.05,0);scene.add(portal);
   GL={r,fr,scene,fx,cam,hl,tiles,glow,blob,leaf,sky,clouds,hemi,key,fill,emblem,portal,loc:null,locKey:"",lampLights:[],shake:0,t:0,punch:0,punchAt:new THREE.Vector3(),ray:new THREE.Raycaster(),plane:new THREE.Plane(new THREE.Vector3(0,1,0),0),W:1,H:1,
     view:"raster",camPos:new THREE.Vector3(-2.5,8,7),camLook:new THREE.Vector3(-2.5,0,0),presets:{raster:{pos:new THREE.Vector3(-2.5,8,7),look:new THREE.Vector3(-2.5,0,0)},battle:{pos:new THREE.Vector3(0,9,9),look:new THREE.Vector3(0,0,-.2)}}};
-  initFx();resize();setArenaLoc(HOME_LOC,1);
+  initFx();resize();window.__homeLoc=1;setTimeout(()=>{try{if(GL&&!GL.loc)setArenaLoc(HOME_LOC,1);}catch(e){}},4000);
 }
 const LIGHTING={
  day:{hemi:[0xd8ecff,0x52703c,.66],key:[0xfff2dc,.85],fill:.16,fog:[0xeef6ff,34,95],clear:0x8ec8ff,dir:[-.62,.7,.36]},
@@ -16088,6 +16114,8 @@ if(typeof EN!=="undefined")Object.assign(EN,{"Klassen-Verhalten: Jede Klasse hat
 if(typeof EN!=="undefined")Object.assign(EN,{"Synergie-Werte angepasst: Feuer, Eis und Kampf geben jetzt +16 % Angriff (vorher 12 %), Boden, Gestein und Stahl +18 % Verteidigung (vorher 25 %), Flug und Käfer +12 % Angriffstempo (vorher 10 %) und Unlicht +12 % Volltrefferchance (vorher 8 %).": "Synergy values adjusted: Fire, Ice and Fighting now give +16% attack (was 12%), Ground, Rock and Steel +18% defense (was 25%), Flying and Bug +12% attack speed (was 10%) and Dark +12% critical hit chance (was 8%).", "Fee gibt jetzt zu Kampfbeginn einen Schild (8 % der KP, bei 4 Fee-Pokémon 16 %) statt mehr Heilung. So hilft die Synergie auch ohne Heiler im Team.": "Fairy now grants a shield at the start of battle (8% of HP, 16% with 4 Fairy Pokémon) instead of more healing, so the synergy helps even without a healer on the team.", "Synergie-Balance": "Synergy balance", "Fee startet mit einem Schild ({v} % KP)": "Fairy starts with a shield ({v}% HP)"});
 /* v1.66.0 */
 if(typeof EN!=="undefined")Object.assign(EN,{"Neu unter Herausforderungen: die Ordenleiter. 8 Orden, jeder legt eine Regel auf Albtraum drauf: Gegner-Synergien, Sparfuchs, stärkere Gegner, starke Bosse, ein Platz weniger, frühe Gegner-Items, noch stärkere Gegner und am Ende ein zweiter Champion aus einer anderen Region. Der erste Sieg je Orden bringt einmalig 100 bis 750 Edelsteine. Freigeschaltet mit einem Albtraum-Champion.": "New under Challenges: the Badge Ladder. 8 badges, each adds a rule on top of Nightmare: enemy synergies, Penny Pincher, stronger enemies, strong bosses, one slot less, early enemy items, even stronger enemies and finally a second champion from another region. The first win of each badge pays 100 to 750 gems once. Unlocked by a Nightmare champion title.", "Neu: Lauf-Ziele. Wähle beim Spielstart bis zu 3 Ziele, zum Beispiel „Würfle den Laden nie neu“ oder „Besiege 5 Elite-Gegner“. Die Seitenleiste zeigt den Stand, und bevor du ein Ziel brichst, fragt das Spiel nach. Als Champion gibt es für jedes erfüllte Ziel 10 bis 30 Edelsteine.": "New: Run Goals. Pick up to 3 goals when you start a run, for example “Never reroll the shop” or “Defeat 5 elite foes”. The sidebar shows your progress, and the game asks before you break a goal. As champion you get 10 to 30 gems for every goal you met.", "Wochen-Herausforderung mit Checkliste: Jede Woche gibt es 2 Pflicht-Ziele. Brichst du eines, ist der Lauf vorbei. Dafür bringt der erste Wochen-Champion-Titel jetzt 100 statt 30 Edelsteine, jeder weitere in derselben Woche 25.": "Weekly Challenge with a checklist: every week has 2 mandatory goals. Break one and the run is over. In return the first weekly champion title now pays 100 gems instead of 30, every further one in the same week 25.", "4 neue Erfolge für die Ordenleiter und die Lauf-Ziele.": "4 new achievements for the Badge Ladder and Run Goals.", "Lauf-Ziele, Wochen-Checkliste und Ordenleiter": "Run Goals, weekly checklist and Badge Ladder", "Schicksal": "Fate", "Würfle den Laden nie neu.": "Never reroll the shop.", "Bescheiden": "Modest", "Kaufe keine Erfahrung.": "Don't buy experience.", "Treue": "Loyalty", "Verkaufe kein Pokémon.": "Don't sell any Pokémon.", "Makellos": "Flawless", "Nutze keine Revanche.": "Don't use a rematch.", "Bodenständig": "Down to Earth", "Kein legendäres Pokémon im Raster.": "No legendary Pokémon on the grid.", "Saubere Bosse": "Clean Bosses", "In Bosskämpfen fällt keines deiner Pokémon.": "None of your Pokémon faint in boss battles.", "Erzrivale": "Archrival", "Besiege deinen Rivalen bei allen 4 Treffen.": "Defeat your rival in all 4 encounters.", "Elite-Jäger": "Elite Hunter", "Besiege 5 Elite-Gegner.": "Defeat 5 elite foes.", "Siegeszug": "Winning Streak", "Gewinne 10 Kämpfe in Folge.": "Win 10 battles in a row.", "Dagobert": "Scrooge", "Besitze 60 Gold gleichzeitig.": "Own 60 gold at once.", "Sternenhimmel": "Starry Sky", "Habe 3 Pokémon auf ★★ gleichzeitig.": "Have 3 Pokémon at ★★ at once.", "Einer gegen alle": "One Against All", "Besiege einen Boss mit nur einem Pokémon im Raster.": "Defeat a boss with only one Pokémon on the grid.", "Unberührbar": "Untouchable", "Gewinne das Finale, ohne dass eines deiner Pokémon fällt.": "Win the final without any of your Pokémon fainting.", "LAUF-ZIELE": "RUN GOALS", "CHECKLISTE": "CHECKLIST", "Lauf-Ziele": "Run Goals", "Lauf-Ziel": "Run goal", "Checkliste": "Checklist", "Pflicht": "Required", "hält": "holding", "gebrochen": "broken", "verpasst": "missed", "erfüllt": "met", "offen": "open", "Achtung": "Warning", "Ein legendäres Pokémon steht im Raster!": "A legendary Pokémon is on the grid!", "optional · bis zu 3 · als Champion gibt es für jedes erfüllte Ziel Edelsteine": "optional · up to 3 · as champion you get gems for every goal met", "Halten (darf nie gebrochen werden)": "Keep (must never be broken)", "Erreichen (bis zum Champion)": "Reach (before the champion)", "(nur mit Revanche)": "(only with rematches)", "Höchstens 3 Lauf-Ziele": "At most 3 run goals", "PFLICHT BRECHEN?": "BREAK A REQUIRED GOAL?", "ZIEL BRECHEN?": "BREAK THIS GOAL?", "Das bricht eine Pflicht der Wochen-Checkliste.": "This breaks a required goal of the weekly checklist.", "Der Wochenlauf endet dann sofort.": "The weekly run ends right away.", "Damit brichst du dieses Lauf-Ziel. Als Champion gäbe es dafür": "This breaks the run goal. As champion it would pay", "Doch nicht": "Never mind", "Trotzdem": "Do it anyway", "Lauf beenden": "End run", "Ein legendäres Pokémon steht im Raster. Das verbietet die Pflicht": "A legendary Pokémon is on the grid. That breaks the required goal", "Nimm es heraus, dann kann der Kampf beginnen.": "Remove it, then the battle can start.", "Verstanden": "Got it", "Brichst du ein Pflicht-Ziel, ist der Lauf vorbei.": "Break a required goal and the run is over.", "erster Champion-Titel der Woche:": "first champion title of the week:", "jeder weitere": "each further one", "Checkliste: 2 Pflicht-Ziele · Bestes Ergebnis:": "Checklist: 2 required goals · Best result:", "Wochen-Champion": "Weekly champion", "Checkliste nicht erfüllt": "Checklist not met", "geschafft": "done", "nicht geschafft": "not done", "Erster Wochen-Champion": "First weekly champion", "Checkliste gebrochen: Dieser Lauf endet hier.": "Checklist broken: this run ends here.", "bricht Lauf-Ziel „Makellos“": "breaks the run goal “Flawless”", "als Champion": "as champion", "nur als Champion": "only as champion", "intakt": "intact", "Ordenleiter": "Badge Ladder", "ORDENLEITER": "BADGE LADDER", "Orden": "Badge", "8 Orden · Albtraum mit Zusatzregeln · 1 Leben": "8 badges · Nightmare with extra rules · 1 life", "Nächster Orden:": "Next badge:", "neu:": "new:", "erster Sieg": "first win", "Erster Sieg:": "First win:", "Alle 8 Orden geschafft.": "All 8 badges done.", "Ordenleiter spielen": "Play the Badge Ladder", "Werde in einer Region auf Albtraum Champion": "Become champion on Nightmare in one region", "Gesperrt": "Locked", "neu": "new", "Schon geschafft": "Already done", "gewonnen": "won", "Jeder Orden legt eine Regel auf Albtraum drauf, die Regeln der Orden davor bleiben. Gewinne einen Lauf, um den nächsten Orden freizuschalten. 1 Leben, keine Revanche, kein Kampfturm danach.": "Each badge adds a rule on top of Nightmare, the rules of the badges before it stay. Win a run to unlock the next badge. 1 life, no rematch, no Battle Tower afterwards.", "Region wählen (Albtraum freigeschaltet)": "Choose a region (Nightmare unlocked)", "Ordenleiter-Champion": "Badge Ladder champion", "Keine Region mit Albtraum.": "No region with Nightmare.", "Gegner-Synergien": "Enemy synergies", "Gegnerische Teams bekommen Typ-Synergien wie du.": "Enemy teams get type synergies like you.", "−25 % Gold aus Kämpfen.": "−25% gold from battles.", "Stärkere Gegner": "Stronger enemies", "Gegner +6 % KP und Angriff.": "Enemies +6% HP and attack.", "Starke Bosse": "Strong bosses", "Bosse +10 % KP und Angriff.": "Bosses +10% HP and attack.", "1 Platz weniger im Raster.": "1 slot less on the grid.", "Frühe Items": "Early items", "Gegner tragen schon ab Runde 3 Items, ab Runde 12 zwei.": "Enemies carry items from round 3, two from round 12.", "Noch stärkere Gegner": "Even stronger enemies", "Gegner weitere +6 % KP und Angriff.": "Enemies another +6% HP and attack.", "Zweiter Champion": "Second champion", "Nach dem Finale wartet der Champion einer anderen Region.": "After the final, the champion of another region awaits.", "ZWEITER CHAMPION": "SECOND CHAMPION", "Belohnung für deinen Champion-Sieg": "Reward for your champion win", "Albtraum mit Zusatzregeln aus der Ordenleiter.": "Nightmare with extra rules from the Badge Ladder.", "Champion auf Albtraum in einer Region": "Champion on Nightmare in one region", "Täglich · Woche · Orden · Abgrund": "Daily · Week · Badges · Abyss", "Jetzt wartet der zweite Champion,": "Now the second champion awaits,", "Erster Orden": "First Badge", "Gewinne den ersten Orden der Ordenleiter.": "Win the first badge of the Badge Ladder.", "Halbe Ordenbox": "Half a Badge Case", "Gewinne 4 Orden der Ordenleiter.": "Win 4 badges of the Badge Ladder.", "Ordenmeister": "Badge Master", "Gewinne alle 8 Orden der Ordenleiter.": "Win all 8 badges of the Badge Ladder.", "Zielstrebig": "Determined", "Werde Champion und erfülle dabei 3 Lauf-Ziele.": "Become champion while meeting 3 run goals."});
+/* v1.67.0 */
+if(typeof EN!=="undefined")Object.assign(EN,{"Neu in den Einstellungen: Sparmodus für Tablets und ältere Geräte. Das Spiel zeichnet dann mit 30 Bildern pro Sekunde, nutzt die niedrige Grafikstufe, zeigt weniger Partikel und keine Deko-Animationen. Auf dem iPad läuft es damit deutlich flüssiger.": "New in the settings: Power Saving mode for tablets and older devices. The game then draws at 30 frames per second, uses the low graphics level, shows fewer particles and no decorative animations. On an iPad it runs much more smoothly.", "Die Siegchance auf den Wegen steht jetzt viel schneller da: Ist das Ergebnis eindeutig, hören die Probekämpfe früher auf, statt immer 50 zu rechnen. Das hilft vor allem in späten Runden und im Kampfturm.": "The win chance on the paths now shows up much faster: if the result is clear, the test battles stop early instead of always running 50. This helps most in late rounds and in the Battle Tower.", "Menü-Hintergrund: In den Einstellungen kann der Ort im Hauptmenü jetzt automatisch alle 30 oder 60 Sekunden wechseln. Ein Klick auf den Ortsnamen unten wechselt sofort, und „Hintergrund-Diashow“ zeigt die Orte bildschirmfüllend nacheinander.": "Menu background: in the settings the location in the main menu can now change automatically every 30 or 60 seconds. Clicking the location name at the bottom changes it right away, and “Background slideshow” shows the locations full screen one after another.", "Die Weihnachts-Deko lässt sich in den Einstellungen ausschalten. Adventskalender und Schneeflocken sammeln bleiben trotzdem da. Außerdem hat das Logo keine Striche mehr in den Buchstaben.": "The Christmas decoration can be turned off in the settings. The Advent calendar and collecting snowflakes stay. The logo also no longer has lines in its letters.", "Die Tasche zeigt alle Plätze in einer Reihe, und „Zur Begegnung“ sitzt immer über der unteren Leiste.": "The bag shows all slots in one row, and “To encounter” always sits above the bottom bar.", "Season-Medaillen lassen sich jetzt in der Trainerkarte auf die Karte legen.": "Season medals can now be placed on your card in the trainer card.", "Das Spiel startet schneller: Beim Laden wird kein Ort mehr doppelt aufgebaut.": "The game starts faster: no location is built twice while loading anymore.", "Sparmodus, schnellere Prognosen und Menü-Diashow": "Power Saving, faster predictions and menu slideshow", "Sparmodus": "Power Saving", "Für Tablets und ältere Geräte: flüssiger, weniger Effekte": "For tablets and older devices: smoother, fewer effects", "Sparmodus an": "Power Saving on", "Sparmodus aus": "Power Saving off", "Menü-Hintergrund": "Menu background", "Ort im Hauptmenü automatisch wechseln": "Change the main menu location automatically", "Fest": "Fixed", "Weihnachts-Deko": "Christmas decoration", "Schnee, Lichter, Mützen und Musik im Dezember": "Snow, lights, hats and music in December", "Hintergrund-Diashow": "Background slideshow", "Klick oder Esc beendet die Diashow": "Click or Esc ends the slideshow", "Die Diashow läuft im Hauptmenü": "The slideshow runs in the main menu", "Ort wechseln": "Change location", "Tipp für Tablets: Einstellungen → Anzeige → Sparmodus macht das Spiel flüssiger": "Tip for tablets: Settings → Display → Power Saving makes the game smoother"});
 
 /* ================================ CLOUD (Supabase) ================================
    Konten + Spielstände + globale Bestenliste. Ohne Netz läuft alles lokal weiter.
@@ -17705,8 +17733,8 @@ begin
     delete from public.badge_gifts where uid=target and badge=bid;
     perform public.adm_log('Abzeichen entfernt',public.adm_name(target),bid);
   else
-    insert into public.badge_gifts(uid,badge,tier) values(target,bid,least(5,btier)) on conflict(uid,badge) do update set tier=excluded.tier,at=now();
-    perform public.adm_log('Abzeichen verliehen',public.adm_name(target),bid||' · Stufe '||least(5,btier));
+    insert into public.badge_gifts(uid,badge,tier) values(target,bid,least(6,btier)) on conflict(uid,badge) do update set tier=excluded.tier,at=now();
+    perform public.adm_log('Abzeichen verliehen',public.adm_name(target),bid||' · Stufe '||least(6,btier));
   end if;
 end $$;
 create or replace function public.admin_badge_list(target uuid) returns table(badge text,tier integer) language plpgsql security definer stable set search_path=public as $$
@@ -17868,7 +17896,7 @@ function admCBadgeBody(a,B){let icn="crown",fx="regenbogen",tier=5,nm="";
    <div class="admSec"><h5>NAME <small>max. 16 Zeichen</small></h5><div class="admLang"><label><i>DE</i><input id="admCbN" maxlength="16" autocomplete="off" placeholder="z. B. Turmgott"></label></div></div>
    <div class="admSec"><h5>DESIGN</h5><div class="admCbFx">${Object.entries(CBADGE_FX).map(([k,v])=>`<button class="admCbB${k===fx?" on":""}" data-cfx="${k}"><span class="admCbM">${badgeHTML(cbId(icn,k,"X"),5,"sm")}</span><small>${v.n}</small></button>`).join("")}</div></div>
    <div class="admSec"><h5>SYMBOL <small>${CBADGE_IC.filter(x=>x.startsWith("cs_")).length} neue Symbole hinten</small></h5><div class="admCbIc">${CBADGE_IC.map(k=>`<button class="admCbI${k===icn?" on":""}${k.startsWith("cs_")?" nu":""}" data-cic="${k}">${ic(k)}</button>`).join("")}</div></div>
-   <div class="admTiers">${[1,2,3,4,5].map(t=>`<button class="admTierB${t===tier?" on":""}" data-ctr="${t}" style="--bc:${TIER[t].c}">${ROMAN[t]} · ${TIER[t].n}</button>`).join("")}</div>
+   <div class="admTiers">${[1,2,3,4,5,6].map(t=>`<button class="admTierB${t===tier?" on":""}" data-ctr="${t}" style="--bc:${TIER[t].c}">${ROMAN[t]} · ${TIER[t].n}</button>`).join("")}</div>
    <div class="admPrev admBPrev"><small>Vorschau</small><span id="admCbP"></span></div>
    <div class="admGFoot"><div class="aerr" id="admCbE"></div><button class="pri" id="admCbGo">${ic("check")} Verleihen</button></div>`;hydrateIcons(B);
   const fxGrid=()=>{B.querySelectorAll("[data-cfx]").forEach(b=>{b.classList.toggle("on",b.dataset.cfx===fx);const m=b.querySelector(".admCbM");if(m)m.innerHTML=badgeHTML(cbId(icn,b.dataset.cfx,"X"),5,"sm");});hydrateIcons(B);};
@@ -17886,7 +17914,7 @@ function admBadgeBody0(a,B){let sel="champ",tier=5,q="";
   B.innerHTML=`<p class="admLead">${ic("info")}<span>Verleiht ein Abzeichen auf einer festen Stufe. Es erscheint auf der Trainerkarte des Spielers (VS-Bildschirm, Bestenliste), zählt aber nicht für Erfolge, Titel oder Hintergründe.</span></p>
    <div class="admCbNew"><button class="btn" id="admCbNew">${ic("star")} Eigenes Abzeichen gestalten</button><small>eigener Name, Symbol und Design (Regenbogen, Galaxie …)</small></div>
    <div class="favBar"><input id="admBq" placeholder="Abzeichen suchen (z. B. Champion, Feuer, Glurak) …" maxlength="24" autocomplete="off"></div><div class="admBGrid" id="admBg"></div>
-   <div class="admTiers">${[1,2,3,4,5].map(t=>`<button class="admTierB${t===tier?" on":""}" data-tr="${t}" style="--bc:${TIER[t].c}">${ROMAN[t]} · ${TIER[t].n}</button>`).join("")}</div>
+   <div class="admTiers">${[1,2,3,4,5,6].map(t=>`<button class="admTierB${t===tier?" on":""}" data-tr="${t}" style="--bc:${TIER[t].c}">${ROMAN[t]} · ${TIER[t].n}</button>`).join("")}</div>
    <div class="admPrev admBPrev"><small>Vorschau</small><span id="admBp"></span></div>
    <div class="admGFoot"><div class="aerr" id="admBe"></div><button class="pri" id="admBgo">${ic("check")} Verleihen</button></div>
    <h4 class="cdCat">Verliehene Abzeichen von ${esc(a.name)}</h4><div class="admTList" id="admBl"><p class="admNote">Lade …</p></div>`;hydrateIcons(B);
@@ -18644,7 +18672,7 @@ function avatarCheck(){} // Figurwahl entfernt (v9.5)
 let CARD_TAB="badges",FAV_Q="",FAV_N=60,FAV_R="all";
 function favMatches(){const q=FAV_Q.trim().toLowerCase();let L=favEntries();if(FAV_R!=="all")L=L.filter(e=>favReg(e.id)===FAV_R);return q?L.filter(e=>e.n.toLowerCase().includes(q)||SPECIES[e.id].name.toLowerCase().includes(q)||String(e.id)===q||(q==="mega"&&e.mk)):L;}
 function cardModal(t){t=t||CARD_TAB;CARD_TAB=t;const C=cardMeta(),me=cardMine();let body="";
-  if(t==="badges"){const all=badgeAll(),cats=["Verliehen","Champion","Kampf","Sammeln","Typen"];const got=all.filter(b=>badgeShowT(b)>0).length;
+  if(t==="badges"){const all=badgeAll(),cats=["Season","Verliehen","Champion","Kampf","Sammeln","Typen"];const got=all.filter(b=>badgeShowT(b)>0).length;
     body=`<p class="cdHint">Tippe ein freigeschaltetes Abzeichen an, um es in eines der 3 Felder zu legen (nochmal tippen = entfernen). ${got} von ${all.length} Abzeichen freigeschaltet.</p>`+cats.map(cat=>{const L=all.filter(b=>b.cat===cat);if(!L.length)return"";
       return `<h4 class="cdCat">${cat}</h4><div class="cdGrid">${L.map(b=>{const s0=badgeState(b),gt=bGiftT(b.id),gv=gt>s0.t,s=gv?Object.assign({},s0,{t:gt}):s0,on=C.badges.includes(b.id),pr=gv?1:s.next?Math.min(1,s.v/s.next):b.v5&&s.t===4?Math.min(1,(s.v5||0)/b.T5):s.t===5&&b.T6?Math.min(1,(s.v6||0)/b.T6):1;
         return `<button class="cdB${on?" on":""}${s.t?"":" lock"}" data-b="${b.id}">${badgeHTML(b.id,Math.max(1,s.t),"sm")}${s.t?"":`<span class="cdL">${ic("lock")}</span>`}<div><b>${esc(b.n)} ${s.t?ROMAN[s.t]:""}</b><small>${esc(b.d)}</small>
@@ -18733,7 +18761,7 @@ setTimeout(()=>aurTry(0),3000);
    Tagesherausforderung (gleicher Start für alle, ein gewerteter Versuch pro Tag),
    Geisterkämpfe (echte Teams anderer Spieler als Gegner), Live-Duell (Testphase, Raumcode).
    Ohne Netz bleibt alles lokal spielbar. Kein Werbe-/Tracking-Code, nur das eigene Supabase-Projekt. */
-const MP_VER="1.66.0",DUEL_HP=30;
+const MP_VER="1.67.0",DUEL_HP=30;
 /* Täglicher Run: Tageswechsel um 0 Uhr deutscher Zeit. Die Uhrzeit kommt beim Laden der Seite vom Server (falsche Geräte-Uhr egal),
    ohne Server zählt die Geräte-Uhr. Der Tag wird jedes Mal neu berechnet, ein Neustart der Seite holt also immer den aktuellen Tag. */
 const SRVT={off:0,ok:false};
@@ -19371,8 +19399,16 @@ addEventListener("pagehide",()=>autoSave("hide"));addEventListener("beforeunload
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")autoSave("hide");});
 
 /* ================================ VERSION & PATCHNOTES ================================ */
-const GAME_VER="1.66.0.5"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
+const GAME_VER="1.67.0"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
 const PATCH=[
+ {v:"1.67.0",d:"01.12.2026",t:"Sparmodus, schnellere Prognosen und Menü-Diashow",items:[
+  ["bolt", "Neu in den Einstellungen: Sparmodus für Tablets und ältere Geräte. Das Spiel zeichnet dann mit 30 Bildern pro Sekunde, nutzt die niedrige Grafikstufe, zeigt weniger Partikel und keine Deko-Animationen. Auf dem iPad läuft es damit deutlich flüssiger."],
+  ["swords", "Die Siegchance auf den Wegen steht jetzt viel schneller da: Ist das Ergebnis eindeutig, hören die Probekämpfe früher auf, statt immer 50 zu rechnen. Das hilft vor allem in späten Runden und im Kampfturm."],
+  ["route", "Menü-Hintergrund: In den Einstellungen kann der Ort im Hauptmenü jetzt automatisch alle 30 oder 60 Sekunden wechseln. Ein Klick auf den Ortsnamen unten wechselt sofort, und „Hintergrund-Diashow“ zeigt die Orte bildschirmfüllend nacheinander."],
+  ["snow", "Die Weihnachts-Deko lässt sich in den Einstellungen ausschalten. Adventskalender und Schneeflocken sammeln bleiben trotzdem da. Außerdem hat das Logo keine Striche mehr in den Buchstaben."],
+  ["pack", "Die Tasche zeigt alle Plätze in einer Reihe, und „Zur Begegnung“ sitzt immer über der unteren Leiste."],
+  ["badge", "Season-Medaillen lassen sich jetzt in der Trainerkarte auf die Karte legen."],
+  ["fast", "Das Spiel startet schneller: Beim Laden wird kein Ort mehr doppelt aufgebaut."]]},
  {v:"1.66.0",d:"26.11.2026",t:"Lauf-Ziele, Wochen-Checkliste und Ordenleiter",items:[
   ["badge", "Neu unter Herausforderungen: die Ordenleiter. 8 Orden, jeder legt eine Regel auf Albtraum drauf: Gegner-Synergien, Sparfuchs, stärkere Gegner, starke Bosse, ein Platz weniger, frühe Gegner-Items, noch stärkere Gegner und am Ende ein zweiter Champion aus einer anderen Region. Der erste Sieg je Orden bringt einmalig 100 bis 750 Edelsteine. Freigeschaltet mit einem Albtraum-Champion."],
   ["check", "Neu: Lauf-Ziele. Wähle beim Spielstart bis zu 3 Ziele, zum Beispiel „Würfle den Laden nie neu“ oder „Besiege 5 Elite-Gegner“. Die Seitenleiste zeigt den Stand, und bevor du ein Ziel brichst, fragt das Spiel nach. Als Champion gibt es für jedes erfüllte Ziel 10 bis 30 Edelsteine."],
@@ -21066,6 +21102,7 @@ const xmPvDay=()=>{try{const d=+localStorage.getItem("pokelings_xm_pvd");return 
 function xmDay(){if(xmPv())return xmPvDay();try{const k=dayKey();return k.slice(5,7)==="12"?+k.slice(8,10):0;}catch(e){return 0;}}
 function xmYear(){try{return +dayKey().slice(0,4)||2026;}catch(e){return 2026;}}
 const xmOn=()=>xmDay()>0;
+const xmThemePref=()=>{try{return localStorage.getItem("pokelings_xm_theme")!=="off";}catch(e){return true;}};const xmTheme=()=>xmOn()&&xmThemePref();
 const xmSnowPref=()=>{try{return localStorage.getItem("pokelings_xm_snow")!=="off";}catch(e){return true;}};
 Object.assign(ICONS,{xmgift:'<path class="fo" d="M3.5 10.5h17v10h-17z"/><path d="M3.5 10.5h17v10h-17zM2.5 7h19v3.5h-19zM12 7v13.5M12 7c-1.6-3.4-5.6-3.8-5.2-1.2.3 1.5 3 1.4 5.2 1.2zm0 0c1.6-3.4 5.6-3.8 5.2-1.2-.3 1.5-3 1.4-5.2 1.2z"/>'});
 const XMC=["#ff3b4f","#ffd24a","#3ee07a","#4aa8ff","#ff7ad9"];
@@ -21093,7 +21130,7 @@ function xmSnow3D(root){if(!root||typeof THREE==="undefined")return 0;let n=0;
     m.customProgramCacheKey=()=>(pk?pk():"")+"|xmsnow";m.needsUpdate=true;});});
   return n;}
 /* Wintertag-Licht statt Abendrot (wird in buildKanto beim Auswürfeln der Tageszeit gefragt) */
-function xmTod(tod){return xmOn()&&tod==="sunset"?"day":tod;}
+function xmTod(tod){return xmTheme()&&tod==="sunset"?"day":tod;}
 /* Weihnachtsbaum mit Lichterkette (geteilte Geometrien/Materialien, kein Speicherleck beim Ortswechsel) */
 const XT={g:null,glow:[],t0:0};
 function xmTreeRes(){if(XT.g)return XT.g;const S=(c,o)=>Object.assign(new THREE.MeshStandardMaterial(Object.assign({color:c,flatShading:true,roughness:.95},o||{})),{_xm:1});
@@ -21115,14 +21152,14 @@ function xmTree(x,y,z,s){const R=xmTreeRes(),g=new THREE.Group();
   g.scale.setScalar(s||1);g.position.set(x,y,z);g.rotation.y=(x*7.3+z*3.1)%6.28;return g;}
 /* in Orten 1–2 Bäume an freie Stellen hinter dem Kampfplatz stellen (eigener Zufall, damit der Ort sonst genau gleich bleibt) */
 const XM_TOWN=["town","city","jtown","rocktown","snowtown","harbor"];
-function xmKit(k,L,id,indoor){if(!xmOn()||indoor||!L||!XM_TOWN.includes(L.kind))return;let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const R=rng(h||7);
+function xmKit(k,L,id,indoor){if(!xmTheme()||indoor||!L||!XM_TOWN.includes(L.kind))return;let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const R=rng(h||7);
   const C=[[9,-1],[9.5,0],[10,-2],[9,-2.5],[11,-3],[10,1],[11,2],[9.5,3.5],[11.5,-10],[10.5,-11.5],[12,-4],[12.5,0]];
   for(const sd of [-1,1])for(const [cx,cz] of C){const x=sd*cx+(R()-.5)*.4,z=cz+(R()-.5)*.4;if(!k.free(x,z,1.05))continue;
     try{k.add(xmTree(x,k.H?k.H(x,z):0,z,.82+R()*.2));k.block(x-1.3,z-1.3,x+1.3,z+1.3);}catch(e){}break;}}
 
 /* ---------------- Schneefall (eine 2D-Ebene über allem außer Dialogen) ---------------- */
 const XS={cv:null,on:false,F:[],t0:0,raf:0};
-function xmSnowWanted(){if(!xmOn()||!xmSnowPref())return false;if(document.body.classList.contains("introOn"))return false;
+function xmSnowWanted(){if(!xmTheme()||!xmSnowPref())return false;if(document.body.classList.contains("introOn"))return false;
   try{const inMenu=$("menu").classList.contains("show")||$("auth").classList.contains("show");if(inMenu)return true;if(typeof GL!=="undefined"&&GL&&GL.loc&&GL.loc.indoor)return false;}catch(e){}return true;}
 function xmSnowfall(){if(XS.cv)return;const cv=document.createElement("canvas");cv.id="xmSnow";cv.className="xmSnowCv";document.body.appendChild(cv);XS.cv=cv;const g=cv.getContext("2d");let Wd=0,Ht=0;
   const mk=()=>{const n=innerWidth<700?90:170;XS.F=[];for(let i=0;i<n;i++){const z=Math.pow(Math.random(),1.6);XS.F.push({x:Math.random()*Wd,y:Math.random()*Ht,z,r:.7+z*2.6,v:14+z*48,ph:Math.random()*6.28,w:.4+Math.random()*.9});}};
@@ -21169,14 +21206,14 @@ function xmLedge(el,seed){if(getComputedStyle(el).position==="static")el.style.p
   let p=`M0 ${ty[0]}`;for(let i=0;i<n;i++){p+=` H${xs[i+1]}`;if(i<n-1)p+=` V${ty[i+1]}`;}p+=` V${by[n-1]}`;for(let i=n-1;i>=0;i--){p+=` H${xs[i]}`;if(i>0)p+=` V${by[i-1]}`;}p+="Z";
   let ice="";for(let i=2;i<n-2;i++)if(R()<.16){const x0=xs[i]+1,y0=by[i]-1,L=q(6+R()*9);ice+=`<path d="M${x0} ${y0} H${x0+4} V${y0+L*.55} H${x0+3} V${y0+L} H${x0+1} V${y0+L*.55} H${x0}Z" fill="url(#xmIce${seed})" stroke="#5a78b0" stroke-width="1"/>`;}
   el.insertAdjacentHTML("beforeend",`<svg class="xmLedge xmX" width="${Wd}" height="44" viewBox="0 0 ${Wd} 44" style="width:${Wd}px" shape-rendering="crispEdges"><defs><linearGradient id="xmIce${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd4ff"/></linearGradient><linearGradient id="xmSn${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f2f7ff"/><stop offset=".72" stop-color="#d4e3f8"/><stop offset="1" stop-color="#b6cbea"/></linearGradient></defs>${ice}<path d="${p}" fill="url(#xmSn${seed})" stroke="#5a78b0" stroke-width="2"/></svg>`);}
-function xmPanels(){document.querySelectorAll("#menu .xmGar,#menu .xmLedge").forEach(e=>e.remove());if(!xmOn())return;
+function xmPanels(){document.querySelectorAll("#menu .xmGar,#menu .xmLedge").forEach(e=>e.remove());if(!xmTheme())return;
   const mb=$("menuBtns");if(mb&&mb.offsetWidth){xmLedge(mb,11);xmGarland(mb);}
   const lb=$("mLb");if(lb&&lb.offsetWidth&&getComputedStyle(lb).display!=="none"){xmLedge(lb,23);xmGarland(lb,{seg:70});}}
 function xmMenuClear(){const M=$("menu");if(!M)return;M.querySelectorAll(".xmX").forEach(e=>e.remove());const lg=M.querySelector(".lg.xmSnowLg");if(lg)lg.classList.remove("xmSnowLg");
   const tg=M.querySelector(".tagline.xmTag");if(tg){const sp=tg.querySelector("span");if(sp&&tg.dataset.xo)sp.textContent=tg.dataset.xo;tg.classList.remove("xmTag");}const b=$("mAdv");if(b)b.remove();}
-function xmMenu(){const M=$("menu");if(!M||!M.classList.contains("show"))return;if(!xmOn()){xmMenuClear();return;}
+function xmMenu(){const M=$("menu");if(!M||!M.classList.contains("show"))return;if(!xmTheme()){xmMenuClear();if(xmOn())try{xmAdvBtn();}catch(e){}return;}
   try{xmLogo(M);}catch(e){}try{xmAdvBtn();}catch(e){}requestAnimationFrame(()=>{try{xmPanels();}catch(e){}});}
-addEventListener("resize",()=>{clearTimeout(xmPanels.t);xmPanels.t=setTimeout(()=>{try{if(xmOn()&&$("menu").classList.contains("show"))xmPanels();}catch(e){}},250);});
+addEventListener("resize",()=>{clearTimeout(xmPanels.t);xmPanels.t=setTimeout(()=>{try{if(xmTheme()&&$("menu").classList.contains("show"))xmPanels();}catch(e){}},250);});
 
 /* ---------------- Adventskalender: Serverstand ---------------- */
 const xmAdvKey=()=>"pokelings_xm_adv_"+(typeof userKey==="function"?userKey(USER||""):"");
@@ -21335,9 +21372,9 @@ const XM_JB=(()=>{const E=64,F=65,G=67,C=60,D=62,A=[[0,0,E],[0,2,E],[0,4,E],[1,0
 const XM_JB_CH=[[48,52,55,60],[48,52,55,60],[48,52,55,60],[48,52,55,60],[53,57,60,65],[48,52,55,60],[50,54,57,60],[43,47,50,55],[48,52,55,60],[48,52,55,60],[48,52,55,60],[48,52,55,60],[53,57,60,65],[48,52,55,60],[43,47,53,55],[48,52,55,60]];
 const XM_JB_AT=24,XM_JB_LEN=16,XM_CYC=48;
 const xmJbBar=bar=>{const k=bar%XM_CYC;return k>=XM_JB_AT&&k<XM_JB_AT+XM_JB_LEN?k-XM_JB_AT:-1;};
-BGM.xmChord=bar=>{if(!xmOn())return null;const j=xmJbBar(bar);return j<0?null:XM_JB_CH[j];};
+BGM.xmChord=bar=>{if(!xmTheme())return null;const j=xmJbBar(bar);return j<0?null:XM_JB_CH[j];};
 /* wird für jedes Achtel aus der Musik aufgerufen */
-BGM.xm=(t,bar,e,tr,B,X)=>{if(!xmOn())return false;const {ctx}=X;
+BGM.xm=(t,bar,e,tr,B,X)=>{if(!xmTheme())return false;const {ctx}=X;
   const sleigh=(tt,g0)=>{const s=ctx.createBufferSource();s.buffer=X.noiseBuf;const h=ctx.createBiquadFilter();h.type="bandpass";h.frequency.value=8200;h.Q.value=1.4;const g=ctx.createGain();
     g.gain.setValueAtTime(.0001,tt);g.gain.linearRampToValueAtTime(g0,tt+.006);g.gain.exponentialRampToValueAtTime(.0004,tt+.16);s.connect(h);h.connect(g);g.connect(X.lp2||X.out);s.start(tt);s.stop(tt+.2);
     for(const f of [5200,6900]){const o=ctx.createOscillator(),og=ctx.createGain();o.type="sine";o.frequency.value=f*(1+(Math.random()-.5)*.02);og.gain.setValueAtTime(.0001,tt);og.gain.linearRampToValueAtTime(g0*.12,tt+.004);og.gain.exponentialRampToValueAtTime(.0002,tt+.12);o.connect(og);og.connect(X.out);o.start(tt);o.stop(tt+.14);}};
@@ -21352,16 +21389,16 @@ function xmSfxSleigh(){try{const a=SFX.audio();if(!a||!SFX.vol)return;const {ctx
   for(let i=0;i<10;i++){const t=t0+i*.11+(i%2?.02:0),s=ctx.createBufferSource();s.buffer=a.noiseBuf;const h=ctx.createBiquadFilter();h.type="bandpass";h.frequency.value=7600;h.Q.value=1.2;const g=ctx.createGain();const v=.09*(1-i/12);
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+.18);s.connect(h);h.connect(g);g.connect(master);s.start(t);s.stop(t+.2);
     for(const f of [4800,6300,7900]){const o=ctx.createOscillator(),og=ctx.createGain();o.type="sine";o.frequency.value=f*(1+(Math.random()-.5)*.03);og.gain.setValueAtTime(.0001,t);og.gain.linearRampToValueAtTime(v*.18,t+.003);og.gain.exponentialRampToValueAtTime(.0003,t+.15);o.connect(og);og.connect(master);o.start(t);o.stop(t+.17);}}}catch(e){}}
-(()=>{const _pl=SFX.play;SFX.play=function(n){const r=_pl.apply(this,arguments);if(n==="win"&&xmOn()&&!window.__fast)setTimeout(xmSfxSleigh,350);return r;};})();
+(()=>{const _pl=SFX.play;SFX.play=function(n){const r=_pl.apply(this,arguments);if(n==="win"&&xmTheme()&&!window.__fast)setTimeout(xmSfxSleigh,350);return r;};})();
 
 /* ---------------- Einhängen in vorhandene Abläufe ---------------- */
-(()=>{const _bk=buildKanto;buildKanto=function(){const r=_bk.apply(this,arguments);try{if(xmOn()&&r&&r.grp){__xmU.uSnow.value=r.indoor?0:1;if(!r.indoor)xmSnow3D(r.grp);}else __xmU.uSnow.value=0;}catch(e){}return r;};
+(()=>{const _bk=buildKanto;buildKanto=function(){const r=_bk.apply(this,arguments);try{if(xmTheme()&&r&&r.grp){__xmU.uSnow.value=r.indoor?0:1;if(!r.indoor)xmSnow3D(r.grp);}else __xmU.uSnow.value=0;}catch(e){}return r;};
   const _sa=setArenaLoc;setArenaLoc=function(){const r=_sa.apply(this,arguments);try{xmLight();}catch(e){}return r;};
   const _sm=showMenu;showMenu=function(){const r=_sm.apply(this,arguments);try{xmMenu();xmAdvLoad();}catch(e){}return r;};
   const _st=settingsModal;settingsModal=function(){const r=_st.apply(this,arguments);try{xmSettings();}catch(e){}return r;};
   if(typeof admServer==="function"){const _as=admServer;admServer=async function(){const r=await _as.apply(this,arguments);try{xmAdmBox();}catch(e){}return r;};}})();
 /* Winterlicht: tagsüber kühl und hell, nachts etwas heller (Schnee reflektiert). Absolute Werte, darf beliebig oft laufen. */
-function xmLight(){if(!xmOn()||!GL||!GL.loc||GL.loc.indoor)return;const tod=GL.loc.tod,Lt=LIGHTING[tod];if(!Lt)return;
+function xmLight(){if(!xmTheme()||!GL||!GL.loc||GL.loc.indoor)return;const tod=GL.loc.tod,Lt=LIGHTING[tod];if(!Lt)return;
   if(tod==="day"){GL.hemi.color.set(0xdde8f6);GL.hemi.groundColor.set(0x7a88a4);GL.hemi.intensity=.78;GL.key.color.set(0xfff2e4);GL.key.intensity=.72;GL.scene.fog.color.set(0xd8e2ee);GL.scene.fog.near=30;GL.scene.fog.far=92;GL.r.setClearColor(0xd8e2ee);
     const u=GL.sky.material.uniforms;u.cTop.value.set(0x7f9cc4);u.cMid.value.set(0xbccbe2);u.cHor.value.set(0xe4ebf4);GL.clouds.forEach(c=>c.material.color.set(0xe8eef6));}
   else if(tod==="night"){GL.hemi.intensity=Lt.hemi[2]*1.35;GL.key.intensity=Lt.key[1]*1.25;}}
@@ -21378,9 +21415,9 @@ function xmAdmBox(){const B=$("admBody");if(!B||ADM.tab!=="server"||$("xmAdm"))r
   $("xmPvR").onclick=()=>{XM.sim=[];try{sessionStorage.removeItem("pokelings_xm_sim");sessionStorage.removeItem("pokelings_xm_simq");}catch(e){}toast("Simulierte Türen und Schneeflocken zurückgesetzt","check");};
   $("xmPvQ").onclick=()=>{if(!xmPv()){toast("Erst die Vorschau einschalten","info");return;}xmQAdd(1000);};}
 /* Zustand prüfen: beim Start, wenn die Serverzeit da ist, und jede halbe Minute (Wechsel um Mitternacht am 1.12. und am 1.1.) */
-function xmRefresh(force){const on=xmOn(),prev=XM.applied;if(on===prev&&!force)return;XM.applied=on;document.body.classList.toggle("xmas",on);if(on)xmSnowfall();
+function xmRefresh(force){const on=xmTheme(),prev=XM.applied;if(on===prev&&!force)return;XM.applied=on;document.body.classList.toggle("xmas",on);if(on)xmSnowfall();
   if(prev===null&&!on&&!force)return;
-  try{if($("menu").classList.contains("show")){if(!on)xmMenuClear();else xmMenu();if(typeof GL!=="undefined"&&GL&&MB&&MB.on){GL.locKey=null;menuBgStart();}}}catch(e){}
+  try{if($("menu").classList.contains("show")){if(!on){xmMenuClear();if(xmOn())try{xmAdvBtn();}catch(e){}}else xmMenu();if(typeof GL!=="undefined"&&GL&&MB&&MB.on){GL.locKey=null;menuBgStart();}}}catch(e){}
   if(!on)__xmU.uSnow.value=0;}
 setTimeout(()=>xmRefresh(),50);setTimeout(()=>xmRefresh(),2500);setInterval(()=>xmRefresh(),30000);
 /* ---------------- Server (Supabase SQL): Adventskalender + Winter-Season. Steht auch im Admin-Bereich unter Server-Setup ---------------- */
@@ -23690,6 +23727,107 @@ function chFit(){try{const M=$("menu"),ch=$("mCh");if(!M||!ch||!M.classList.cont
 (()=>{const _mf=menuFit;menuFit=function(){const r=_mf.apply(this,arguments);chFit();return r;};
   const _cm=chMount;chMount=function(){const r=_cm.apply(this,arguments);chFit();requestAnimationFrame(chFit);return r;};})();
 try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>chFit());}catch(e){}
+
+/* ================================ v1.67.0: SPARMODUS, SCHNELLERE PROGNOSEN, MENÜ-DIASHOW, WEIHNACHTS-SCHALTER ================================
+   Colin (01.12.): Kampfprognosen auf hohen Stufen zu langsam, Sparmodus fürs iPad, Weihnachts-Logo mit Strichen, Tasche in einer Reihe,
+   „Zur Begegnung“ höher, Season- und eigene Abzeichen in der Trainerkarte, Bernstein und mehr Symbole beim Verleihen,
+   Menü-Hintergrund als Diashow + automatischer Ortswechsel, Weihnachts-Deko abschaltbar, schnellerer Start. */
+
+/* ---------------- 1) Prognosen: früh aufhören, wenn das Ergebnis klar ist ----------------
+   Statt immer 50 Probekämpfe: nach 16 einstimmigen, 24 mit höchstens 1 Ausreißer oder 32 mit höchstens 2 Ausreißern ist Schluss.
+   Der Wert wird vorsichtig hochgerechnet ((Siege+0,5)/(Proben+1)), damit kein „100 %“ allein aus einem frühen Stopp entsteht.
+   KI-Konten rechnen wie bisher immer 50 (gleiche Messbedingungen für den Tester). */
+const SIM_EARLY=[[16,0],[24,1],[32,2]];
+function simEarly(c){if(c.n>=SIM_N)return false;for(const [n,k] of SIM_EARLY)if(c.n>=n&&(c.w<=k||c.w>=c.n-k))return true;return false;}
+(()=>{const _sw=simWork;simWork=function(){if(typeof aiAcc==="function"&&aiAcc())return _sw.apply(this,arguments);
+  SIMC.tm=0;if(!S||B&&!B.done&&!B.sim){SIMC.queue.length=0;return;}const bs=simBoardSig();
+  SIMC.queue=SIMC.queue.filter(q=>q.k.startsWith(bs+"@"));if(!SIMC.queue.length)return;
+  const t0=performance.now();let changed=false,full=false;
+  while(SIMC.queue.length&&performance.now()-t0<simBudget()){const q=SIMC.queue[0];const c=SIMC.cache.get(q.k)||{w:0,n:0,fail:0};
+    if(c.n>=SIM_N){SIMC.queue.shift();changed=true;full=true;continue;}
+    const r=simOnce(q.en);if(r===null)c.fail++;else{c.n++;if(r)c.w++;}
+    if(simEarly(c)){c.es=c.n;c.w=Math.round(SIM_N*(c.w+.5)/(c.n+1));c.n=SIM_N;}
+    SIMC.cache.set(q.k,c);
+    if(c.n>=SIM_N||c.fail>4){SIMC.queue.shift();changed=true;full=true;if(c.fail>4&&c.n<SIM_N){const n0=Math.max(1,c.n);c.w=Math.round(SIM_N*c.w/n0);c.n=SIM_N;}}
+    else if(c.n>=8&&c.n%4===0)changed=true;}
+  if(SIMC.cache.size>400){const ks=[...SIMC.cache.keys()].slice(0,200);for(const k of ks)SIMC.cache.delete(k);}
+  if(changed)simRefreshUI(full);
+  if(SIMC.queue.length)SIMC.tm=setTimeout(simWork,simGap());};})();
+
+/* ---------------- 2) Sparmodus für Tablets und ältere Geräte ----------------
+   30 Bilder pro Sekunde (außer Live-Duell), Grafik „Niedrig“, weniger Partikel, kein Wackeln/Blitzen,
+   keine Deko-Animationen und keine Unschärfe-Effekte (backdrop-filter ist auf dem iPad teuer), kein Schneefall. */
+const SPAR={on:(()=>{try{return localStorage.getItem("pokelings_spar")==="1";}catch(e){return false;}})(),k:0};
+/* Beim Start nur die Klasse setzen: gfxQ liefert im Sparmodus schon „Niedrig“, ein gfxApply würde alle Shader neu übersetzen lassen */
+function sparApply(){try{document.body.classList.toggle("spar",SPAR.on);}catch(e){}}
+function sparSet(on){SPAR.on=!!on;try{localStorage.setItem("pokelings_spar",SPAR.on?"1":"0");}catch(e){}sparApply();try{if(typeof gfxApply==="function")gfxApply(true);}catch(e){}}
+setTimeout(sparApply,0);
+(()=>{const _fr=frame;frame=function(now){if(SPAR.on&&!(typeof B!=="undefined"&&B&&!B.done&&B.det)&&((SPAR.k++)&1)){requestAnimationFrame(frame);return;}return _fr.apply(this,arguments);};
+  const _gq=gfxQ;gfxQ=function(){return SPAR.on?GFX_LV.niedrig:_gq.apply(this,arguments);};
+  const _bu=burst;burst=function(p,col,n,...a){if(SPAR.on){n=Math.max(2,Math.round((n==null?12:n)/3));}return _bu.call(this,p,col,n,...a);};
+  for(const nm of ["ringFx","flashLight","shake","flashScreen"]){const f=window[nm];if(typeof f!=="function")continue;window[nm]=function(){if(SPAR.on)return;return f.apply(this,arguments);};}})();
+/* Einmaliger Hinweis auf Tablets */
+setTimeout(()=>{try{if(SPAR.on||localStorage.getItem("pokelings_spar_hint"))return;if(!matchMedia("(pointer:coarse)").matches||Math.min(innerWidth,innerHeight)<500)return;
+  localStorage.setItem("pokelings_spar_hint","1");toast("Tipp für Tablets: Einstellungen → Anzeige → Sparmodus macht das Spiel flüssiger","bolt");}catch(e){}},9000);
+
+/* ---------------- 3) Menü-Hintergrund: automatisch wechseln, Diashow, Ort per Klick wechseln ---------------- */
+const MBA={iv:(()=>{try{return +localStorage.getItem("pokelings_mbauto")||0;}catch(e){return 0;}})(),last:Date.now(),busy:false};
+function mbNext(){if(typeof MB==="undefined"||!MB.on||MBA.busy)return;MBA.busy=true;MBA.last=Date.now();let ov=$("mbFade");if(!ov){ov=document.createElement("div");ov.id="mbFade";document.body.appendChild(ov);}
+  ov.classList.add("on");setTimeout(()=>{try{const old=MB.loc;for(let i=0;i<6;i++){MB.recent=false;const r=menuBgStart();if(!r||MB.loc!==old)break;}mbCap();}catch(e){}requestAnimationFrame(()=>{ov.classList.remove("on");MBA.busy=false;});},420);}
+setInterval(()=>{try{if(!MBA.iv&&!MBS.on)return;if(typeof MB==="undefined"||!MB.on||!$("menu").classList.contains("show"))return;const iv=MBS.on?12:MBA.iv;if(Date.now()-MBA.last>=iv*1000)mbNext();}catch(e){}},1000);
+const MBS={on:false};
+function mbCap(){const c=$("mbCap");if(!c||!LOCS[MB.loc])return;const L=LOCS[MB.loc],R=REGIONS[L.region||"kanto"];c.innerHTML=`<b>${esc(L.n)}</b><small>${esc(R?R.n:"")}</small><em>Klick oder Esc beendet die Diashow</em>`;}
+function mbShowStart(){try{closeModal();}catch(e){}if(!$("menu").classList.contains("show")||typeof MB==="undefined"||!MB.on){toast("Die Diashow läuft im Hauptmenü","play");return;}
+  MBS.on=true;MBA.last=Date.now();document.body.classList.add("mbShow");let c=$("mbCap");if(!c){c=document.createElement("div");c.id="mbCap";document.body.appendChild(c);}mbCap();
+  const stop=e=>{if(e&&e.type==="keydown"&&e.key!=="Escape"&&e.key!==" "&&e.key!=="Enter")return;mbShowStop();};MBS.stop=stop;
+  setTimeout(()=>{addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);},300);}
+function mbShowStop(){if(!MBS.on)return;MBS.on=false;document.body.classList.remove("mbShow");const c=$("mbCap");if(c)c.remove();removeEventListener("pointerdown",MBS.stop,true);removeEventListener("keydown",MBS.stop,true);try{menuFit();}catch(e){}}
+(()=>{const _hs=hideScreens;hideScreens=function(){mbShowStop();return _hs.apply(this,arguments);};
+  const _sm=showMenu;showMenu=function(){const r=_sm.apply(this,arguments);try{const ml=$("menuLoc");if(ml&&!ml.dataset.mb){ml.dataset.mb="1";ml.title="Ort wechseln";ml.style.cursor="pointer";ml.onclick=()=>{try{sfx("click");}catch(e){}mbNext();};}MBA.last=Date.now();}catch(e){}return r;};})();
+
+/* ---------------- 4) Einstellungen: Sparmodus, Menü-Hintergrund, Diashow, Weihnachts-Deko ---------------- */
+(()=>{const _st=settingsModal;settingsModal=function(){const r=_st.apply(this,arguments);try{const mb=$("mbox"),seg=(id,opts,cur)=>`<div class="stSeg" id="${id}">${opts.map(([v,n])=>`<button data-v="${v}" class="${String(v)===String(cur)?"on":""}">${n}</button>`).join("")}</div>`;
+    const line=(icn,t,s,ctl)=>`<div class="stLine"><span class="stI">${ic(icn)}</span><div class="stTx"><b>${t}</b><small>${s}</small></div>${ctl}</div>`;
+    const gl=$("stGfx")&&$("stGfx").closest(".stLine");
+    if(gl){gl.insertAdjacentHTML("afterend",line("bolt","Sparmodus","Für Tablets und ältere Geräte: flüssiger, weniger Effekte",seg("stSpar",[["0","Aus"],["1","An"]],SPAR.on?"1":"0"))
+      +line("route","Menü-Hintergrund","Ort im Hauptmenü automatisch wechseln",seg("stMbA",[["0","Fest"],["30","30 s"],["60","60 s"]],String(MBA.iv))));}
+    const ul=$("stUiz")&&$("stUiz").closest(".stLine");
+    if(ul&&typeof xmOn==="function"&&xmOn())ul.insertAdjacentHTML("afterend",line("snow","Weihnachts-Deko","Schnee, Lichter, Mützen und Musik im Dezember",seg("stXmT",[["on","An"],["off","Aus"]],xmThemePref()?"on":"off")));
+    const ch=mb.querySelector(".stChips");if(ch&&$("menu").classList.contains("show"))ch.insertAdjacentHTML("beforeend",`<button id="sShow">${ic("play")} Hintergrund-Diashow</button>`);
+    hydrateIcons(mb);
+    const wire=(id,f)=>mb.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{mb.querySelectorAll("#"+id+" button").forEach(x=>x.classList.toggle("on",x===b));f(b.dataset.v);});
+    wire("stSpar",v=>{sparSet(v==="1");toast(v==="1"?"Sparmodus an":"Sparmodus aus","bolt");});
+    wire("stMbA",v=>{MBA.iv=+v||0;MBA.last=Date.now();try{localStorage.setItem("pokelings_mbauto",String(MBA.iv));}catch(e){}});
+    wire("stXmT",v=>{try{localStorage.setItem("pokelings_xm_theme",v);}catch(e){}try{xmRefresh(true);}catch(e){}});
+    if($("sShow"))$("sShow").onclick=()=>{sfx("click");mbShowStart();};}catch(e){console.warn("set670",e);}return r;};})();
+
+/* ---------------- 5) „Zur Begegnung“ immer über der Leiste (Höhe der Leiste als CSS-Variable) ---------------- */
+setTimeout(()=>{const host=$("arenaDockHost");if(!host||typeof ResizeObserver==="undefined")return;const set=()=>{try{const h=host.offsetHeight;if(h)document.documentElement.style.setProperty("--dockH",h+"px");}catch(e){}};
+  new ResizeObserver(set).observe(host);set();},0);
+
+/* ---------------- 6) Eigene Abzeichen: mehr Symbole ---------------- */
+Object.assign(ICONS,{
+ cs_shield:'<path class="fo" d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6zM12 7v10M7.5 11.5h9"/>',
+ cs_anchor:'<circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M7.5 11h9M4 13.5c.6 4.3 3.9 7.5 8 7.5s7.4-3.2 8-7.5"/><path d="M4 13.5l-1.5 2M4 13.5l2 1.2M20 13.5l1.5 2M20 13.5l-2 1.2"/>',
+ cs_key:'<circle class="fo" cx="7.5" cy="12" r="4.5"/><circle cx="7.5" cy="12" r="4.5"/><circle class="f" cx="7.5" cy="12" r="1.4"/><path d="M12 12h9.5M17.5 12v3.5M20.5 12v2.5"/>',
+ cs_cat:'<path class="fo" d="M4.5 3.5l3.6 4.2c1.2-.4 2.5-.6 3.9-.6s2.7.2 3.9.6l3.6-4.2v8c0 5-3.4 8.5-7.5 8.5S4.5 16.5 4.5 11.5z"/><path d="M4.5 3.5l3.6 4.2c1.2-.4 2.5-.6 3.9-.6s2.7.2 3.9.6l3.6-4.2v8c0 5-3.4 8.5-7.5 8.5S4.5 16.5 4.5 11.5z"/><circle class="f" cx="9" cy="12" r="1.1"/><circle class="f" cx="15" cy="12" r="1.1"/><path d="M10.8 15.2l1.2.9 1.2-.9M1.5 14h4M1.8 16.5l3.8-.8M22.5 14h-4M22.2 16.5l-3.8-.8"/>',
+ cs_fish:'<path class="fo" d="M2.5 12c3-4.6 8.3-6.4 13-4.4 1.6.7 3 1.8 4 3.2L22 8v8l-2.5-2.8c-1 1.4-2.4 2.5-4 3.2-4.7 2-10-.2-13-4.4z"/><path d="M2.5 12c3-4.6 8.3-6.4 13-4.4 1.6.7 3 1.8 4 3.2L22 8v8l-2.5-2.8c-1 1.4-2.4 2.5-4 3.2-4.7 2-10-.2-13-4.4z"/><circle class="f" cx="7.5" cy="11" r="1.1"/><path d="M11.5 9c.9 1.9.9 4.1 0 6"/>',
+ cs_tree:'<path class="fo" d="M12 2.5l6 7.5h-3l4.5 6h-15L9 10H6z"/><path d="M12 2.5l6 7.5h-3l4.5 6h-15L9 10H6zM12 16v5.5"/>',
+ cs_mtn:'<path class="fo" d="M1.5 20.5l7-12 4 6 3-4 7 10z"/><path d="M1.5 20.5l7-12 4 6 3-4 7 10zM6.3 12.3l2.2 1.7 2-1.6"/>',
+ cs_cloud:'<path class="fo" d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5 3.8 3.8 0 0 1-.3 7.5z"/><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5 3.8 3.8 0 0 1-.3 7.5z"/>',
+ cs_rainbow:'<path d="M2 18a10 10 0 0 1 20 0M5.5 18a6.5 6.5 0 0 1 13 0M9 18a3 3 0 0 1 6 0"/>',
+ cs_target:'<circle cx="12" cy="12" r="9"/><circle class="fo" cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="5.5"/><circle class="f" cx="12" cy="12" r="2"/>',
+ cs_hglass:'<path class="fo" d="M6.5 2.5h11c0 5-5.5 6.5-5.5 9.5s5.5 4.5 5.5 9.5h-11c0-5 5.5-6.5 5.5-9.5S6.5 7.5 6.5 2.5z"/><path d="M5 2.5h14M5 21.5h14M6.5 2.5c0 5 5.5 6.5 5.5 9.5s-5.5 4.5-5.5 9.5M17.5 2.5c0 5-5.5 6.5-5.5 9.5s5.5 4.5 5.5 9.5"/>',
+ cs_bomb:'<circle class="fo" cx="10.5" cy="14" r="7"/><circle cx="10.5" cy="14" r="7"/><path d="M15.5 9l2.5-2.5M17 4.5l1.5-2M20 6l2-.5M19.5 3l.8-1"/>',
+ cs_egg:'<path class="fo" d="M12 2.5c3.6 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3.4-11 7-11z"/><path d="M12 2.5c3.6 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3.4-11 7-11zM5.5 12.5l2.5 2 2.5-2.5 3 2.5 2.5-2.5 2.5 2"/>',
+ cs_crown2:'<path class="fo" d="M3 8l4.5 4L12 4l4.5 8L21 8l-2 11.5H5z"/><path d="M3 8l4.5 4L12 4l4.5 8L21 8l-2 11.5H5zM5 16h14"/><circle class="f" cx="12" cy="4" r="1.2"/><circle class="f" cx="3" cy="8" r="1.1"/><circle class="f" cx="21" cy="8" r="1.1"/>',
+ cs_compass:'<circle cx="12" cy="12" r="9.5"/><path class="fo" d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/>',
+ cs_rose:'<path class="fo" d="M12 3c3 0 5.5 2.2 5.5 5.2S15 13.5 12 13.5 6.5 11.2 6.5 8.2 9 3 12 3z"/><path d="M12 3c3 0 5.5 2.2 5.5 5.2S15 13.5 12 13.5 6.5 11.2 6.5 8.2 9 3 12 3zM12 13.5V22M12 18c-2-2.4-4.6-2.6-6-1.6 1.5 1.7 3.6 2 6 1.6zm0-2c2-2 4-2.2 5.5-1.3-1.4 1.6-3.4 1.8-5.5 1.3M9.5 5.5c.8 1.5 2.7 2 4.5 1.4"/>',
+ cs_coffee:'<path class="fo" d="M4 9h12v6.5A4.5 4.5 0 0 1 11.5 20h-3A4.5 4.5 0 0 1 4 15.5z"/><path d="M4 9h12v6.5A4.5 4.5 0 0 1 11.5 20h-3A4.5 4.5 0 0 1 4 15.5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M7.5 3.5c-.8 1 .8 2 0 3M11 3.5c-.8 1 .8 2 0 3"/>',
+ cs_headset:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect class="fo" x="3" y="13.5" width="4" height="6.5" rx="1.6"/><rect x="3" y="13.5" width="4" height="6.5" rx="1.6"/><rect class="fo" x="17" y="13.5" width="4" height="6.5" rx="1.6"/><rect x="17" y="13.5" width="4" height="6.5" rx="1.6"/><path d="M19 20c0 1.4-2 2-5 2"/>',
+ cs_dragon:'<path class="fo" d="M4 19c1-6 5-10.5 11-11.5l-1-3.5 3.2 2.4L20.5 5l-.8 3.6c1.5 1.7 1.6 4.2.3 6-1.4 2-4 2.6-6.5 1.8-2 2.4-5.6 3.2-9.5 2.6z"/><path d="M4 19c1-6 5-10.5 11-11.5l-1-3.5 3.2 2.4L20.5 5l-.8 3.6c1.5 1.7 1.6 4.2.3 6-1.4 2-4 2.6-6.5 1.8-2 2.4-5.6 3.2-9.5 2.6zM13.5 16.4c-.7-1.9-.4-3.7.8-5.3"/><circle class="f" cx="17.6" cy="9.2" r="1"/>'});
+for(const k of ["cs_shield","cs_anchor","cs_key","cs_cat","cs_fish","cs_dragon","cs_tree","cs_mtn","cs_cloud","cs_rainbow","cs_target","cs_hglass","cs_bomb","cs_egg","cs_crown2","cs_compass","cs_rose","cs_coffee","cs_headset",
+  "feather","fang","thorn","bubble","swirl","magnet","candy","chest","dumbbell","lens","dice","coin","badge","atk","def","aim","crit","mask","dyna","rain","sand","school","lab","dex","route","eye"])if(ICONS[k]&&!CBADGE_IC.includes(k))CBADGE_IC.push(k);
 
 /* v1.39.0: Edelsteine pro Lauf gesenkt – mehr Läufe nötig */
 const GEM_RUN_MUL=.6;
