@@ -5916,6 +5916,9 @@ body.kdIdle,body.kdIdle *{cursor:none!important}
 #mLb.xmDeck{padding-top:26px}
 /* Titel: Schneekappe ohne Haarlinie. Der Hintergrund der Kappe endet jetzt knapp über der Maskenkante, vorher blitzte dort eine dünne blaue Linie zwischen K, É und L durch */
 .big1 .lg.xmSnowLg::after{background-image:linear-gradient(#ffffff 0 .13em,#d8e8ff .13em .175em,transparent .175em)}
+/* ================= v1.69.0.6: Rang-Schriftzug am Ruhm-Knopf durchsichtig ================= */
+/* Colin: „der Schriftzug Saphir ist schwarz und sollte eher transparent sein“ → leichter Hauch der Rangfarbe statt dunkler Pille, Schrift in der dunklen Rangfarbe (lesbar auf dem hellen Menü) */
+.mbtn.mFame.fv .fvMn{background:color-mix(in srgb,var(--fc) 20%,transparent);color:var(--fd);text-shadow:none}
 </style>
 <script>/* Große Monitore: alles proportional hochskalieren (Referenz 1920×1080). Bis 1920×1080 bleibt alles exakt wie es ist. */
 window.UIZ=1;function uiScale(){var off=false;try{off=localStorage.getItem("pokelings_uiz")==="off";}catch(e){}var z0=Math.min(innerWidth/1920,innerHeight/1080),z=!off&&z0>=1.04?Math.min(2,z0):1,b=document.body,r=document.documentElement.style;window.UIZ=z;
@@ -19566,7 +19569,7 @@ addEventListener("pagehide",()=>autoSave("hide"));addEventListener("beforeunload
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")autoSave("hide");});
 
 /* ================================ VERSION & PATCHNOTES ================================ */
-const GAME_VER="1.69.0.5"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
+const GAME_VER="1.69.0.6"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
 const PATCH=[
  {v:"1.69.0",d:"02.12.2026",t:"Kino-Diashow im Hauptmenü",items:[
   ["play", "Die Hintergrund-Diashow ist jetzt eine Kino-Diashow: Das Menü verschwindet, die Orte blenden weich ineinander über, die Kamera fährt langsam durch jede Szene und die Tageszeit wechselt mit. Dazu Glühwürmchen in der Nacht, goldene Funken und Lichtstrahlen in der Abenddämmerung und schmale Kinobalken. Zu finden unter Einstellungen → Spiel → Hintergrund-Diashow."],
