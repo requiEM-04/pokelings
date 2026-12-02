@@ -5860,6 +5860,27 @@ body.mbShow #toast,body.mbShow .achPop,body.mbShow #fmAuto{display:none!importan
 @media (max-width:980px){.fvSecs{grid-template-columns:1fr}.fvWard{grid-template-columns:1fr}.fvPrev{position:static}}
 @media (max-width:720px){.fvHead{grid-template-columns:1fr;justify-items:center;text-align:center}.fvMeta{justify-content:center}.fvSteps{grid-template-columns:1fr}.fvRow{grid-template-columns:70px 1fr}.fvRow::before{left:33px}.fvRank{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.fvHalo,.fvRays,.fvShine,.fvFx,.fvLd.nx{animation:none}}
+/* ================= v1.68.5: Garderobe knapper und einheitlich ================= */
+/* jeder Bereich 2 × 4 gleich hohe Kacheln: oben Vorschau (22 px), darunter eine Zeile */
+.fvSecs{gap:10px}
+.fvSec{padding:10px 10px 11px}
+.fvSec h5{margin:0 0 8px}
+.fvTiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fvT{height:50px;min-height:0;gap:5px;padding:6px 5px 5px;justify-content:center}
+.fvT .fvV{display:flex;align-items:center;justify-content:center;height:21px;max-width:100%;min-width:0}
+.fvT b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;line-height:1.1;font-weight:700}
+.fvT.lock b{font-weight:600;color:#b9c1d6}
+.fvNm{font-size:13px;line-height:1}
+.fvFx{width:19px;height:19px;box-shadow:0 0 9px var(--c)}
+.fvSw{width:30px;height:19px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--c),inset 0 0 0 4px var(--d),0 0 7px color-mix(in srgb,var(--c) 55%,transparent)}
+.fvLk,.fvOk{top:5px;right:6px;width:10px;height:10px}.fvLk .ic,.fvOk .ic{width:10px;height:10px}
+/* Handy: 2 Spalten × 4 Reihen, gleiche Kachel wie am PC */
+@media (max-width:560px){.fvTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Vorschau so hoch wie die vier Bereiche: Karte kleiner, Spalte schmaler, beide Blöcke enden auf einer Linie */
+.fvWard{grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:10px}
+.fvPrev{justify-content:center;gap:8px;padding:10px 12px}
+.fvPrev .fmCardP{zoom:.7}
+@media (max-width:980px){.fvWard{grid-template-columns:1fr}.fvPrev .fmCardP{zoom:.85}}
 </style>
 <script>/* Große Monitore: alles proportional hochskalieren (Referenz 1920×1080). Bis 1920×1080 bleibt alles exakt wie es ist. */
 window.UIZ=1;function uiScale(){var off=false;try{off=localStorage.getItem("pokelings_uiz")==="off";}catch(e){}var z0=Math.min(innerWidth/1920,innerHeight/1080),z=!off&&z0>=1.04?Math.min(2,z0):1,b=document.body,r=document.documentElement.style;window.UIZ=z;
@@ -16222,6 +16243,8 @@ if(typeof EN!=="undefined")Object.assign(EN,{"Neu unter Herausforderungen: die O
 if(typeof EN!=="undefined")Object.assign(EN,{"Neu in den Einstellungen: Sparmodus für Tablets und ältere Geräte. Das Spiel zeichnet dann mit 30 Bildern pro Sekunde, nutzt die niedrige Grafikstufe, zeigt weniger Partikel und keine Deko-Animationen. Auf dem iPad läuft es damit deutlich flüssiger.": "New in the settings: Power Saving mode for tablets and older devices. The game then draws at 30 frames per second, uses the low graphics level, shows fewer particles and no decorative animations. On an iPad it runs much more smoothly.", "Die Siegchance auf den Wegen steht jetzt viel schneller da: Ist das Ergebnis eindeutig, hören die Probekämpfe früher auf, statt immer 50 zu rechnen. Das hilft vor allem in späten Runden und im Kampfturm.": "The win chance on the paths now shows up much faster: if the result is clear, the test battles stop early instead of always running 50. This helps most in late rounds and in the Battle Tower.", "Menü-Hintergrund: In den Einstellungen kann der Ort im Hauptmenü jetzt automatisch alle 30 oder 60 Sekunden wechseln. Ein Klick auf den Ortsnamen unten wechselt sofort, und „Hintergrund-Diashow“ zeigt die Orte bildschirmfüllend nacheinander.": "Menu background: in the settings the location in the main menu can now change automatically every 30 or 60 seconds. Clicking the location name at the bottom changes it right away, and “Background slideshow” shows the locations full screen one after another.", "Die Weihnachts-Deko lässt sich in den Einstellungen ausschalten. Adventskalender und Schneeflocken sammeln bleiben trotzdem da. Außerdem hat das Logo keine Striche mehr in den Buchstaben.": "The Christmas decoration can be turned off in the settings. The Advent calendar and collecting snowflakes stay. The logo also no longer has lines in its letters.", "Die Tasche zeigt alle Plätze in einer Reihe, und „Zur Begegnung“ sitzt immer über der unteren Leiste.": "The bag shows all slots in one row, and “To encounter” always sits above the bottom bar.", "Season-Medaillen lassen sich jetzt in der Trainerkarte auf die Karte legen.": "Season medals can now be placed on your card in the trainer card.", "Das Spiel startet schneller: Beim Laden wird kein Ort mehr doppelt aufgebaut.": "The game starts faster: no location is built twice while loading anymore.", "Sparmodus, schnellere Prognosen und Menü-Diashow": "Power Saving, faster predictions and menu slideshow", "Sparmodus": "Power Saving", "Für Tablets und ältere Geräte: flüssiger, weniger Effekte": "For tablets and older devices: smoother, fewer effects", "Sparmodus an": "Power Saving on", "Sparmodus aus": "Power Saving off", "Menü-Hintergrund": "Menu background", "Ort im Hauptmenü automatisch wechseln": "Change the main menu location automatically", "Fest": "Fixed", "Weihnachts-Deko": "Christmas decoration", "Schnee, Lichter, Mützen und Musik im Dezember": "Snow, lights, hats and music in December", "Hintergrund-Diashow": "Background slideshow", "Klick oder Esc beendet die Diashow": "Click or Esc ends the slideshow", "Die Diashow läuft im Hauptmenü": "The slideshow runs in the main menu", "Ort wechseln": "Change location", "Tipp für Tablets: Einstellungen → Anzeige → Sparmodus macht das Spiel flüssiger": "Tip for tablets: Settings → Display → Power Saving makes the game smoother"});
 /* v1.68.0 */
 if(typeof EN!=="undefined")Object.assign(EN,{"Ruhm in neuer Optik: Der Ruhm-Reiter ist jetzt eine Edelstein-Vitrine. Oben dein Rang-Wappen mit Leuchten, ein klarer Balken bis zur nächsten Stufe und eine Leiste mit allen 19 Stufen.": "Fame has a new look: the Fame tab is now a gem showcase. At the top your rank crest with a glow, a clear bar to the next step and a strip with all 19 steps.", "Garderobe: Namensfarbe, Rang-Effekt, Kartenrand und Bestenliste-Rand wählst du jetzt über Kacheln mit Vorschau. Noch gesperrte Teile siehst du mit Schloss und der Stufe, ab der es sie gibt.": "Wardrobe: you now pick name colour, rank effect, card frame and leaderboard frame from tiles with a preview. Locked items show a lock and the step that unlocks them.", "Die Ruhm-Straße ist ein Weg von Topas bis zur Ruhmeslegende, mit allen Belohnungen und „Du bist hier“ an deiner aktuellen Stufe.": "The Fame Road is now a path from Topaz to Fame Legend, with all rewards and “You are here” at your current step.", "Der Ruhm-Knopf im Hauptmenü zeigt dein Rang-Wappen und den Rang in seiner Farbe, das Aufstiegs-Banner hat den gleichen Stil bekommen.": "The Fame button in the main menu shows your rank crest and the rank in its colour, and the rank-up banner got the same style.", "Ruhm als Edelstein-Vitrine": "Fame as a gem showcase", "DEIN RUHM": "YOUR FAME", "Noch kein Ruhm": "No fame yet", "Edelsteine im Ruhm": "gems in fame", "Neue Edelsteine fließen automatisch in deinen Ruhm.": "New gems flow into your fame automatically.", "Höchster Ruhm erreicht": "Highest fame reached", "Garderobe": "Wardrobe", "wähle, was die anderen von deinem Ruhm sehen": "choose what others see of your fame", "Ruhm-Straße": "Fame Road", "jede Stufe kostet etwas mehr, die Ruhmeslegende ist das große Ziel": "every step costs a bit more, Fame Legend is the big goal", "Namensfarbe": "Name colour", "in Bestenliste, Karte und Chat": "in leaderboard, card and chat", "Rang-Effekt": "Rank effect", "um dein Pokémon auf der Karte": "around your Pokémon on the card", "Kartenrand": "Card frame", "Rahmen deiner Trainerkarte": "frame of your trainer card", "Bestenliste-Rand": "Leaderboard frame", "Rahmen deiner Zeile": "frame of your row", "VORSCHAU": "PREVIEW", "Keiner": "None", "ohne Effekt": "no effect", "schlichter Rand": "plain frame", "verziert": "ornate", "Wie Karte": "Like card", "folgt dem Kartenrand": "follows the card frame", "ohne Rand": "no frame", "in der Bestenliste": "in the leaderboard", "DU BIST HIER": "YOU ARE HERE", "Ruhmeslegende": "Fame Legend", "Unterwegs 3 Legenden-Sterne (alle 6.000), dann Legenden-Name, Legenden-Effekt und Kronenrand": "3 legend stars on the way (every 6,000), then legend name, legend effect and crown frame", "Alle Booster leer": "All boosters empty", "Skillbaum komplett": "Skill tree complete", "ab": "from", "bis": "to"});
+/* v1.68.5 */
+if(typeof EN!=="undefined")Object.assign(EN,{"Der Adventskalender lohnt sich mehr: Türen mit Edelsteinen geben jetzt 80 statt 8, die großen Türen 6, 12, 19 und 23 sogar 200 statt 20. Zusammen sind es 2.000 Edelsteine. Wer Tür 1 oder 2 schon geöffnet hat, bekommt den Unterschied beim nächsten Start gutgeschrieben.": "The Advent calendar is more rewarding: doors with gems now give 80 instead of 8, the big doors 6, 12, 19 and 23 even 200 instead of 20. That adds up to 2,000 gems. If you already opened door 1 or 2, you get the difference on your next start.", "Garderobe aufgeräumt: Namensfarbe, Rang-Effekt, Kartenrand und Bestenliste-Rand haben jetzt gleich große Kacheln mit kurzer Beschriftung, gesperrte zeigen nur, ab welcher Stufe es sie gibt. „Wie Karte“ beim Bestenliste-Rand fällt weg, dein bisheriger Rand bleibt eingestellt.": "Wardrobe tidied up: name colour, rank effect, card frame and leaderboard frame now use tiles of the same size with a short label; locked ones only show from which rank they unlock. “Like card” for the leaderboard frame is gone, your current frame stays selected.", "Adventskalender mit mehr Edelsteinen und aufgeräumte Garderobe": "Advent calendar with more gems and a tidier wardrobe"});
 
 /* ================================ CLOUD (Supabase) ================================
    Konten + Spielstände + globale Bestenliste. Ohne Netz läuft alles lokal weiter.
@@ -18867,7 +18890,7 @@ setTimeout(()=>aurTry(0),3000);
    Tagesherausforderung (gleicher Start für alle, ein gewerteter Versuch pro Tag),
    Geisterkämpfe (echte Teams anderer Spieler als Gegner), Live-Duell (Testphase, Raumcode).
    Ohne Netz bleibt alles lokal spielbar. Kein Werbe-/Tracking-Code, nur das eigene Supabase-Projekt. */
-const MP_VER="1.68.0",DUEL_HP=30;
+const MP_VER="1.68.5",DUEL_HP=30;
 /* Täglicher Run: Tageswechsel um 0 Uhr deutscher Zeit. Die Uhrzeit kommt beim Laden der Seite vom Server (falsche Geräte-Uhr egal),
    ohne Server zählt die Geräte-Uhr. Der Tag wird jedes Mal neu berechnet, ein Neustart der Seite holt also immer den aktuellen Tag. */
 const SRVT={off:0,ok:false};
@@ -19505,8 +19528,11 @@ addEventListener("pagehide",()=>autoSave("hide"));addEventListener("beforeunload
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")autoSave("hide");});
 
 /* ================================ VERSION & PATCHNOTES ================================ */
-const GAME_VER="1.68.0"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
+const GAME_VER="1.68.5"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
 const PATCH=[
+ {v:"1.68.5",d:"02.12.2026",t:"Adventskalender mit mehr Edelsteinen und aufgeräumte Garderobe",items:[
+  ["gem", "Der Adventskalender lohnt sich mehr: Türen mit Edelsteinen geben jetzt 80 statt 8, die großen Türen 6, 12, 19 und 23 sogar 200 statt 20. Zusammen sind es 2.000 Edelsteine. Wer Tür 1 oder 2 schon geöffnet hat, bekommt den Unterschied beim nächsten Start gutgeschrieben."],
+  ["pack", "Garderobe aufgeräumt: Namensfarbe, Rang-Effekt, Kartenrand und Bestenliste-Rand haben jetzt gleich große Kacheln mit kurzer Beschriftung, gesperrte zeigen nur, ab welcher Stufe es sie gibt. „Wie Karte“ beim Bestenliste-Rand fällt weg, dein bisheriger Rand bleibt eingestellt."]]},
  {v:"1.68.0",d:"01.12.2026",t:"Ruhm als Edelstein-Vitrine",items:[
   ["crown", "Ruhm in neuer Optik: Der Ruhm-Reiter ist jetzt eine Edelstein-Vitrine. Oben dein Rang-Wappen mit Leuchten, ein klarer Balken bis zur nächsten Stufe und eine Leiste mit allen 19 Stufen."],
   ["pack", "Garderobe: Namensfarbe, Rang-Effekt, Kartenrand und Bestenliste-Rand wählst du jetzt über Kacheln mit Vorschau. Noch gesperrte Teile siehst du mit Schloss und der Stufe, ab der es sie gibt."],
@@ -21219,9 +21245,9 @@ Object.assign(ICONS,{xmgift:'<path class="fo" d="M3.5 10.5h17v10h-17z"/><path d=
 const XMC=["#ff3b4f","#ffd24a","#3ee07a","#4aa8ff","#ff7ad9"];
 
 /* ---------------- Belohnungen der 24 Türen (gleiche Tabelle wie advent_claim auf dem Server) ---------------- */
-const XM_GEMS={6:20,12:20,19:20,23:20,4:0,11:0,18:0,22:0,24:0};
+const XM_GEMS={6:200,12:200,19:200,23:200,4:0,11:0,18:0,22:0,24:0};
 const XM_SHINY=[4,11,18,22],XM_BG={6:"winterwald",24:"heilignacht"},XM_BOTOGEL=225;
-const xmGems=d=>XM_GEMS[d]!=null?XM_GEMS[d]:8;
+const xmGems=d=>XM_GEMS[d]!=null?XM_GEMS[d]:80;
 function xmReward(d){const r=[];const g=xmGems(d);if(XM_SHINY.includes(d))r.push({k:"shiny"});if(d===24)r.push({k:"mon",id:XM_BOTOGEL});if(XM_BG[d])r.push({k:"bg",v:XM_BG[d]});if(g)r.push({k:"gem",n:g});return r;}
 const XM_GEM_SUM=Array.from({length:24},(_,i)=>xmGems(i+1)).reduce((a,b)=>a+b,0);
 
@@ -21369,7 +21395,7 @@ function xmAdvRender(){const host=$("xmAdvM");if(!host)return;const st=xmAdvStat
   const sim=st.sim?`<div class="xmSim">${ic("eye")} Vorschau · Tag ${day} · Türen werden nur simuliert, es gibt keine Belohnungen</div>`:"";
   host.innerHTML=`<div class="xmAdvHd"><h2>${ic("xmgift")} ADVENTSKALENDER</h2><span class="xmChip">${chip}</span></div>${sim}
    <div class="xmCal"><div class="xmGrid">${XM_ORDER.map(d=>xmDoor(d,st)).join("")}</div></div>${bar}
-   <div class="xmLeg"><span>${ic("gem")} ${XM_GEM_SUM} Edelsteine</span><span>${ic("shiny")} ${XM_SHINY.length} schillernde Pokémon</span><span>${ic("star")} 2 Kartenhintergründe</span><span>${ic("xmgift")} Tür 24: schillerndes Botogel</span></div>${xmQuestHTML()}`;
+   <div class="xmLeg"><span>${ic("gem")} ${XM_GEM_SUM.toLocaleString(typeof LANG!=="undefined"&&LANG==="en"?"en-US":"de-DE")} Edelsteine</span><span>${ic("shiny")} ${XM_SHINY.length} schillernde Pokémon</span><span>${ic("star")} 2 Kartenhintergründe</span><span>${ic("xmgift")} Tür 24: schillerndes Botogel</span></div>${xmQuestHTML()}`;
   hydrateIcons(host);const cal=host.querySelector(".xmCal");if(cal&&!cal.querySelector("canvas"))xmSnowIn(cal,36);
   host.querySelectorAll("button.xmD").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(d>Math.min(24,day)){sfx("deny");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");toast(`Tür ${d} öffnet am ${d}. Dezember`,"lock");return;}xmOpen(d);});
   const go=$("xmGo");if(go)go.onclick=()=>xmOpen(+go.dataset.d);}
@@ -21553,7 +21579,7 @@ begin
   insert into public.advent(uid,y,door) values(me,yr,d) on conflict do nothing;
   if not found then raise exception 'already'; end if;
   nt:='Adventskalender · Tür '||d;
-  g:=case when d in (6,12,19,23) then 20 when d in (4,11,18,22,24) then 0 else 8 end;
+  g:=case when d in (6,12,19,23) then 200 when d in (4,11,18,22,24) then 0 else 80 end;
   if g>0 then insert into public.gifts(uid,sp,shiny,note) values(me,-g,false,nt); end if;
   if d in (4,11,18,22) then insert into public.gifts(uid,sp,shiny,note) values(me,300000,true,nt); end if;
   if d=24 then insert into public.gifts(uid,sp,shiny,note) values(me,225,true,nt); end if;
@@ -23958,7 +23984,7 @@ function fvLock(O){const nb=Object.keys(REGIONS).filter(rk=>!bstMissing(rk).leng
   return `<div class="fvLock"><div class="fvShow">${FAME_T.map((t,i)=>fameEm(i*3+1)).join("")}${fameEm(FAME_MAX)}</div><h3>RUHM</h3>
     <p>Wenn du alles gesammelt und erforscht hast, fließen deine Edelsteine automatisch in <b>Ruhm</b>: sechs Edelstein-Ränge von Topas bis Diamant und darüber die Ruhmeslegende, mit farbigen Namen, Rang-Effekten und verzierten Kartenrändern.</p>
     <div class="fvReqs"><div class="fvReq${O.bst?" ok":""}">${ic(O.bst?"check":"lock")}<span>Alle Booster leer</span><b>${nb}/${nr}</b></div><div class="fvReq${O.tree?" ok":""}">${ic(O.tree?"check":"lock")}<span>Skillbaum komplett</span><b>${tl}/${tm}</b></div></div></div>`;}
-function fvTile(attr,val,on,lock,inner,sub,c){return `<button class="fvT${on?" on":""}${lock?" lock":""}" data-${attr}="${esc(val)}" ${lock?"disabled":""} style="--tc:${c||"#9aa3c0"}">${inner}<small>${sub}</small>${lock?`<i class="fvLk">${ic("lock")}</i>`:on?`<i class="fvOk">${ic("check")}</i>`:""}</button>`;}
+function fvTile(attr,val,on,lock,vis,lab,c,tt){return `<button class="fvT${on?" on":""}${lock?" lock":""}" data-${attr}="${esc(val)}" ${lock?"disabled":""} title="${esc(tt||lab)}" style="--tc:${c||"#9aa3c0"}"><span class="fvV">${vis}</span><b>${esc(lab)}</b>${lock?`<i class="fvLk">${ic("lock")}</i>`:on?`<i class="fvOk">${ic("check")}</i>`:""}</button>`;}
 fameTabHtml=function(){const O=fameOpen();if(!O.ok)return fvLock(O);
   const F=fameMeta(),lv=fameLevel(F.g),L=lv.L,inf=fameStepInfo(L),nx=fameStepInfo(L+1),p=lv.next?Math.min(1,lv.into/lv.next):1,col=inf?inf.c:"#8a93b0",dk=inf?inf.d:"#2a3048";
   const leg4=L===FAME_MAX-1,s=leg4?fameLegStars(F.g):0,me=USER||"Trainer";
@@ -23971,10 +23997,15 @@ fameTabHtml=function(){const O=fameOpen();if(!O.ok)return fvLock(O);
       ${lv.next?`<small class="fvAuto">${ic("gem")} Neue Edelsteine fließen automatisch in deinen Ruhm.</small>`:""}</div>
     ${fvLadder(L)}</div>`;
   const nm=fameNames(L),fr=fameFrames(L),fx=fameFxs(L),ALL=FV_ALL();
-  const secN=fvTile("fmn","",!F.n,false,`<span class="fvNm">${esc(me)}</span>`,"Normal")+ALL.map(k=>{const ok=nm.includes(k),t=FAME_C[k];return fvTile("fmn",k,F.n===k,!ok,`<span class="fvNm fmN fn-${k}">${esc(me)}</span>`,ok?t.n:"ab "+fvReq(k,1),t.c);}).join("");
-  const secE=fvTile("fme","",!F.e,false,`<i class="fvFx none"></i><b>Keiner</b>`,"ohne Effekt")+ALL.map(k=>{const ok=fx.includes(k),t=FAME_C[k];return fvTile("fme",k,F.e===k,!ok,`<i class="fvFx${k==="legende"?" leg":""}" style="--c:${t.c}"></i><b>${esc(FAME_FXN[k]||k)}</b>`,ok?t.n:"ab "+fvReq(k,2),t.c);}).join("");
-  const secF=fvTile("fmf","",!F.f,false,`<i class="fvSw none"></i><b>Keiner</b>`,"schlichter Rand")+ALL.map(k=>{const v=k==="legende"?"legende":k+"+",ok=fr.includes(v),t=FAME_C[k];return fvTile("fmf",v,F.f===v,!ok,`<i class="fvSw${k==="legende"?" leg":""}" style="--c:${t.c};--d:${t.d}"></i><b>${t.n}</b>`,ok?"verziert":"ab "+fvReq(k,3),t.c);}).join("");
-  const secB=fvTile("fmb","=",F.b==null,false,`<i class="fvSw same"></i><b>Wie Karte</b>`,"folgt dem Kartenrand")+fvTile("fmb","",F.b==="",false,`<i class="fvSw none"></i><b>Keiner</b>`,"ohne Rand")+ALL.map(k=>{const v=k==="legende"?"legende":k+"+",ok=fr.includes(v),t=FAME_C[k];return fvTile("fmb",v,F.b===v,!ok,`<i class="fvSw${k==="legende"?" leg":""}" style="--c:${t.c};--d:${t.d}"></i><b>${t.n}</b>`,ok?"in der Bestenliste":"ab "+fvReq(k,3),t.c);}).join("");
+  /* v1.68.5: „Wie Karte“ fällt weg – wer es noch hatte, behält den gleichen Rand, jetzt fest gewählt */
+  if(F.b==null){F.b=F.f&&fr.includes(F.f)&&(F.f.endsWith("+")||F.f==="legende")?F.f:"";try{saveMeta();}catch(e){}}
+  /* Kachel: Vorschau + eine Zeile (frei: Name, gesperrt: „ab …“), voller Text im Tooltip */
+  const fvK=(attr,v,on,ok,vis,name,c,k,sub)=>fvTile(attr,v,on,!ok,vis,ok?name:"ab "+fvReq(k,sub),c,ok?name:name+" · ab "+fvReq(k,sub));
+  const secN=fvTile("fmn","",!F.n,false,`<span class="fvNm">${esc(me)}</span>`,"Normal")+ALL.map(k=>{const t=FAME_C[k];return fvK("fmn",k,F.n===k,nm.includes(k),`<span class="fvNm fmN fn-${k}">${esc(me)}</span>`,t.n,t.c,k,1);}).join("");
+  const secE=fvTile("fme","",!F.e,false,`<i class="fvFx none"></i>`,"Keiner")+ALL.map(k=>{const t=FAME_C[k];return fvK("fme",k,F.e===k,fx.includes(k),`<i class="fvFx${k==="legende"?" leg":""}" style="--c:${t.c}"></i>`,FAME_FXN[k]||t.n,t.c,k,2);}).join("");
+  const sw=k=>{const t=FAME_C[k];return `<i class="fvSw${k==="legende"?" leg":""}" style="--c:${t.c};--d:${t.d}"></i>`;},fv=k=>k==="legende"?"legende":k+"+";
+  const secF=fvTile("fmf","",!F.f,false,`<i class="fvSw none"></i>`,"Keiner")+ALL.map(k=>fvK("fmf",fv(k),F.f===fv(k),fr.includes(fv(k)),sw(k),FAME_C[k].n,FAME_C[k].c,k,3)).join("");
+  const secB=fvTile("fmb","",F.b==="",false,`<i class="fvSw none"></i>`,"Keiner")+ALL.map(k=>fvK("fmb",fv(k),F.b===fv(k),fr.includes(fv(k)),sw(k),FAME_C[k].n,FAME_C[k].c,k,3)).join("");
   const sec=(icn,t,sub,body)=>`<section class="fvSec"><h5>${ic(icn)}<span>${t}</span><small>${sub}</small></h5><div class="fvTiles">${body}</div></section>`;
   const wardrobe=`<div class="fvWard"><div class="fvSecs">${sec("user","Namensfarbe","in Bestenliste, Karte und Chat",secN)}${sec("spark","Rang-Effekt","um dein Pokémon auf der Karte",secE)}${sec("grid","Kartenrand","Rahmen deiner Trainerkarte",secF)}${sec("trophy","Bestenliste-Rand","Rahmen deiner Zeile",secB)}</div>
     <aside class="fvPrev"><small class="fvK">${ic("eye")} VORSCHAU</small><div class="fmCardP">${typeof cardHTML==="function"?cardHTML(cardMine()):""}</div></aside></div>`;
