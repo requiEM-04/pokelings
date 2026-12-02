@@ -5881,6 +5881,32 @@ body.mbShow #toast,body.mbShow .achPop,body.mbShow #fmAuto{display:none!importan
 .fvPrev{justify-content:center;gap:8px;padding:10px 12px}
 .fvPrev .fmCardP{zoom:.7}
 @media (max-width:980px){.fvWard{grid-template-columns:1fr}.fvPrev .fmCardP{zoom:.85}}
+/* ================= v1.69.0: Kino-Diashow im Hauptmenü ================= */
+/* Standbild für das weiche Überblenden: liegt über dem 3D-Bild (595), unter den Menü-Fenstern (600) */
+#kdFade{position:fixed;z-index:596;pointer-events:none;opacity:0;display:none}
+#kdFade.on{display:block}
+/* leichte Farbanhebung nur während der Diashow (nicht im Sparmodus) */
+body.kdShow #c3d,body.kdShow #kdFade{filter:saturate(1.12) contrast(1.05)}
+body.spar.kdShow #c3d,body.spar.kdShow #kdFade{filter:none}
+/* Kinobalken oben und unten */
+#kdBars{position:fixed;inset:0;z-index:640;pointer-events:none}
+#kdBars i{position:absolute;left:0;right:0;height:0;background:#000;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+#kdBars i:first-child{top:0}#kdBars i:last-child{bottom:0}
+#kdBars.on i{height:calc(7.5*var(--vh,1vh))}
+/* Ortsname unten links, nur kurz */
+#kdCap{position:fixed;left:calc(5*var(--vw,1vw));bottom:calc(calc(7.5*var(--vh,1vh)) + calc(4*var(--vh,1vh)));z-index:641;display:flex;flex-direction:column;align-items:flex-start;gap:6px;color:#fff;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity 1.3s ease,transform 1.3s ease}
+#kdCap.on{opacity:1;transform:none}
+#kdCap::before{content:"";width:46px;height:3px;margin-bottom:4px;border-radius:2px;background:#ffd84a;box-shadow:0 0 10px rgba(255,216,74,.6)}
+#kdCap b{font:clamp(20px,calc(2.4*var(--vw,1vw)),36px)/1.1 var(--px);letter-spacing:.05em;text-shadow:3px 3px 0 rgba(0,0,0,.65)}
+#kdCap small{font-size:clamp(12px,calc(1.05*var(--vw,1vw)),15px);letter-spacing:.16em;text-transform:uppercase;color:rgba(236,241,255,.85);text-shadow:1px 1px 0 rgba(0,0,0,.7)}
+#kdCap small span+span::before{content:" · "}
+/* Hinweis im unteren Balken, nur am Anfang und bei Mausbewegung */
+#kdHint{position:fixed;left:50%;bottom:calc(calc(3.75*var(--vh,1vh)) - 13px);translate:-50% 0;z-index:641;padding:6px 14px;border-radius:999px;color:rgba(255,255,255,.7);font-size:12px;letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .6s}
+#kdHint.on{opacity:1}
+/* alles andere aus dem Bild nehmen */
+body.kdShow .fanNote,body.kdShow #tagBar,body.kdShow #menuLoc,body.kdShow #mbFade,body.kdShow #mbCap{opacity:0!important;transition:opacity .5s}
+body.kdIdle,body.kdIdle *{cursor:none!important}
+@media (prefers-reduced-motion:reduce){#kdBars i,#kdCap{transition:none}}
 </style>
 <script>/* Große Monitore: alles proportional hochskalieren (Referenz 1920×1080). Bis 1920×1080 bleibt alles exakt wie es ist. */
 window.UIZ=1;function uiScale(){var off=false;try{off=localStorage.getItem("pokelings_uiz")==="off";}catch(e){}var z0=Math.min(innerWidth/1920,innerHeight/1080),z=!off&&z0>=1.04?Math.min(2,z0):1,b=document.body,r=document.documentElement.style;window.UIZ=z;
@@ -16245,6 +16271,8 @@ if(typeof EN!=="undefined")Object.assign(EN,{"Neu in den Einstellungen: Sparmodu
 if(typeof EN!=="undefined")Object.assign(EN,{"Ruhm in neuer Optik: Der Ruhm-Reiter ist jetzt eine Edelstein-Vitrine. Oben dein Rang-Wappen mit Leuchten, ein klarer Balken bis zur nächsten Stufe und eine Leiste mit allen 19 Stufen.": "Fame has a new look: the Fame tab is now a gem showcase. At the top your rank crest with a glow, a clear bar to the next step and a strip with all 19 steps.", "Garderobe: Namensfarbe, Rang-Effekt, Kartenrand und Bestenliste-Rand wählst du jetzt über Kacheln mit Vorschau. Noch gesperrte Teile siehst du mit Schloss und der Stufe, ab der es sie gibt.": "Wardrobe: you now pick name colour, rank effect, card frame and leaderboard frame from tiles with a preview. Locked items show a lock and the step that unlocks them.", "Die Ruhm-Straße ist ein Weg von Topas bis zur Ruhmeslegende, mit allen Belohnungen und „Du bist hier“ an deiner aktuellen Stufe.": "The Fame Road is now a path from Topaz to Fame Legend, with all rewards and “You are here” at your current step.", "Der Ruhm-Knopf im Hauptmenü zeigt dein Rang-Wappen und den Rang in seiner Farbe, das Aufstiegs-Banner hat den gleichen Stil bekommen.": "The Fame button in the main menu shows your rank crest and the rank in its colour, and the rank-up banner got the same style.", "Ruhm als Edelstein-Vitrine": "Fame as a gem showcase", "DEIN RUHM": "YOUR FAME", "Noch kein Ruhm": "No fame yet", "Edelsteine im Ruhm": "gems in fame", "Neue Edelsteine fließen automatisch in deinen Ruhm.": "New gems flow into your fame automatically.", "Höchster Ruhm erreicht": "Highest fame reached", "Garderobe": "Wardrobe", "wähle, was die anderen von deinem Ruhm sehen": "choose what others see of your fame", "Ruhm-Straße": "Fame Road", "jede Stufe kostet etwas mehr, die Ruhmeslegende ist das große Ziel": "every step costs a bit more, Fame Legend is the big goal", "Namensfarbe": "Name colour", "in Bestenliste, Karte und Chat": "in leaderboard, card and chat", "Rang-Effekt": "Rank effect", "um dein Pokémon auf der Karte": "around your Pokémon on the card", "Kartenrand": "Card frame", "Rahmen deiner Trainerkarte": "frame of your trainer card", "Bestenliste-Rand": "Leaderboard frame", "Rahmen deiner Zeile": "frame of your row", "VORSCHAU": "PREVIEW", "Keiner": "None", "ohne Effekt": "no effect", "schlichter Rand": "plain frame", "verziert": "ornate", "Wie Karte": "Like card", "folgt dem Kartenrand": "follows the card frame", "ohne Rand": "no frame", "in der Bestenliste": "in the leaderboard", "DU BIST HIER": "YOU ARE HERE", "Ruhmeslegende": "Fame Legend", "Unterwegs 3 Legenden-Sterne (alle 6.000), dann Legenden-Name, Legenden-Effekt und Kronenrand": "3 legend stars on the way (every 6,000), then legend name, legend effect and crown frame", "Alle Booster leer": "All boosters empty", "Skillbaum komplett": "Skill tree complete", "ab": "from", "bis": "to"});
 /* v1.68.5 */
 if(typeof EN!=="undefined")Object.assign(EN,{"Der Adventskalender lohnt sich mehr: Türen mit Edelsteinen geben jetzt 80 statt 8, die großen Türen 6, 12, 19 und 23 sogar 200 statt 20. Zusammen sind es 2.000 Edelsteine. Wer Tür 1 oder 2 schon geöffnet hat, bekommt den Unterschied beim nächsten Start gutgeschrieben.": "The Advent calendar is more rewarding: doors with gems now give 80 instead of 8, the big doors 6, 12, 19 and 23 even 200 instead of 20. That adds up to 2,000 gems. If you already opened door 1 or 2, you get the difference on your next start.", "Garderobe aufgeräumt: Namensfarbe, Rang-Effekt, Kartenrand und Bestenliste-Rand haben jetzt gleich große Kacheln mit kurzer Beschriftung, gesperrte zeigen nur, ab welcher Stufe es sie gibt. „Wie Karte“ beim Bestenliste-Rand fällt weg, dein bisheriger Rand bleibt eingestellt.": "Wardrobe tidied up: name colour, rank effect, card frame and leaderboard frame now use tiles of the same size with a short label; locked ones only show from which rank they unlock. “Like card” for the leaderboard frame is gone, your current frame stays selected.", "Adventskalender mit mehr Edelsteinen und aufgeräumte Garderobe": "Advent calendar with more gems and a tidier wardrobe", "Edelsteine für dein Konto! Sie fließen automatisch in deinen Ruhm. Du findest ihn hier:": "Gems for your account! They flow into your fame automatically. You can find it here:", "Einsammeln": "Collect", "Zum Ruhm": "To fame", "Forschungslabor → Ruhm": "Research lab → Fame"});
+/* v1.69.0 */
+if(typeof EN!=="undefined")Object.assign(EN,{"Die Hintergrund-Diashow ist jetzt eine Kino-Diashow: Das Menü verschwindet, die Orte blenden weich ineinander über, die Kamera fährt langsam durch jede Szene und die Tageszeit wechselt mit. Dazu Glühwürmchen in der Nacht, goldene Funken und Lichtstrahlen in der Abenddämmerung und schmale Kinobalken. Zu finden unter Einstellungen → Spiel → Hintergrund-Diashow.": "The background slideshow is now a cinema slideshow: the menu disappears, locations blend smoothly into each other, the camera glides slowly through every scene and the time of day changes too. Plus fireflies at night, golden sparks and light rays at dusk and slim cinema bars. Find it under Settings → Game → Background slideshow.", "Auch das automatische Wechseln des Menü-Hintergrunds und der Klick auf den Ortsnamen blenden jetzt weich über statt kurz schwarz.": "Changing the menu background automatically and clicking the location name now blend smoothly instead of briefly going black.", "Kino-Diashow im Hauptmenü": "Cinema slideshow in the main menu", "Tag": "Day"});
 
 /* ================================ CLOUD (Supabase) ================================
    Konten + Spielstände + globale Bestenliste. Ohne Netz läuft alles lokal weiter.
@@ -18891,7 +18919,7 @@ setTimeout(()=>aurTry(0),3000);
    Tagesherausforderung (gleicher Start für alle, ein gewerteter Versuch pro Tag),
    Geisterkämpfe (echte Teams anderer Spieler als Gegner), Live-Duell (Testphase, Raumcode).
    Ohne Netz bleibt alles lokal spielbar. Kein Werbe-/Tracking-Code, nur das eigene Supabase-Projekt. */
-const MP_VER="1.68.5",DUEL_HP=30;
+const MP_VER="1.69.0",DUEL_HP=30;
 /* Täglicher Run: Tageswechsel um 0 Uhr deutscher Zeit. Die Uhrzeit kommt beim Laden der Seite vom Server (falsche Geräte-Uhr egal),
    ohne Server zählt die Geräte-Uhr. Der Tag wird jedes Mal neu berechnet, ein Neustart der Seite holt also immer den aktuellen Tag. */
 const SRVT={off:0,ok:false};
@@ -19529,8 +19557,11 @@ addEventListener("pagehide",()=>autoSave("hide"));addEventListener("beforeunload
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")autoSave("hide");});
 
 /* ================================ VERSION & PATCHNOTES ================================ */
-const GAME_VER="1.68.5"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
+const GAME_VER="1.69.0"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
 const PATCH=[
+ {v:"1.69.0",d:"02.12.2026",t:"Kino-Diashow im Hauptmenü",items:[
+  ["play", "Die Hintergrund-Diashow ist jetzt eine Kino-Diashow: Das Menü verschwindet, die Orte blenden weich ineinander über, die Kamera fährt langsam durch jede Szene und die Tageszeit wechselt mit. Dazu Glühwürmchen in der Nacht, goldene Funken und Lichtstrahlen in der Abenddämmerung und schmale Kinobalken. Zu finden unter Einstellungen → Spiel → Hintergrund-Diashow."],
+  ["route", "Auch das automatische Wechseln des Menü-Hintergrunds und der Klick auf den Ortsnamen blenden jetzt weich über statt kurz schwarz."]]},
  {v:"1.68.5",d:"02.12.2026",t:"Adventskalender mit mehr Edelsteinen und aufgeräumte Garderobe",items:[
   ["gem", "Der Adventskalender lohnt sich mehr: Türen mit Edelsteinen geben jetzt 80 statt 8, die großen Türen 6, 12, 19 und 23 sogar 200 statt 20. Zusammen sind es 2.000 Edelsteine. Wer Tür 1 oder 2 schon geöffnet hat, bekommt den Unterschied beim nächsten Start gutgeschrieben."],
   ["pack", "Garderobe aufgeräumt: Namensfarbe, Rang-Effekt, Kartenrand und Bestenliste-Rand haben jetzt gleich große Kacheln mit kurzer Beschriftung, gesperrte zeigen nur, ab welcher Stufe es sie gibt. „Wie Karte“ beim Bestenliste-Rand fällt weg, dein bisheriger Rand bleibt eingestellt."]]},
@@ -24025,6 +24056,98 @@ function fvMenu(){try{const b=$("mFame");if(!b||typeof fameMeta!=="function")ret
   const mi=b.querySelector(".mi");if(mi&&L&&!mi.querySelector(".fmEm")){mi.innerHTML=fameEm(L);mi.classList.add("fvMi");}
   const bb=b.querySelector("b");if(bb&&L&&!bb.querySelector(".fvMn")){const r=bb.querySelector(".mFameR");if(r)r.querySelectorAll(".fmEm").forEach(e=>e.remove());bb.insertAdjacentHTML("beforeend",` <span class="fvMn">${esc(fameName_(L))}</span>`);}}catch(e){}}
 (()=>{const _sm=showMenu;showMenu=function(){const r=_sm.apply(this,arguments);fvMenu();return r;};const _fb=fameBanner;fameBanner=function(){const r=_fb.apply(this,arguments);try{const b=$("mFame");if(b){const mi=b.querySelector(".mi.fvMi");if(mi){mi.innerHTML="";mi.classList.remove("fvMi");}b.querySelectorAll(".fvMn").forEach(e=>e.remove());}fvMenu();}catch(e){}return r;};})();
+
+/* ================================ v1.69.0: KINO-DIASHOW IM HAUPTMENÜ ================================
+   Colin (02.12.): „eine Art Diashow, wo einfach nur das Menü ausgeblendet wird und alle paar Male der Hintergrund smooth wechselt
+   und man einfach die Hintergründe sieht, die du vielleicht nochmal auffrischen und aufbessern kannst“ → Variante „Kino-Diashow“:
+   - weiches Überblenden statt Schwarzblende (letztes Bild als Standbild darüber, neuer Ort baut sich darunter auf, Standbild blendet aus)
+   - langsame Kamerafahrten mit wechselnden Einstellungen (Schwenk, Zufahrt, Kran, Untersicht, Überblick)
+   - Tageszeit wechselt mit (Tag, Abenddämmerung, Nacht; nie zweimal hintereinander Nacht), nur Orte unter freiem Himmel
+   - Stimmung: Schwebeteilchen am Tag, goldene Funken und Lichtstrahlen in der Dämmerung, Glühwürmchen in der Nacht,
+     schmale Kinobalken, leichte Farbanhebung; Ortsname nur kurz unten links eingeblendet
+   - das automatische Wechseln (Einstellungen → Menü-Hintergrund 30/60 s) und der Klick auf den Ortsnamen blenden jetzt ebenfalls weich über
+   Ersetzt mbNext, mbShowStart, mbShowStop aus x670 (gleiche Namen, die vorhandenen Aufrufe bleiben). Sparmodus: ohne Teilchen und Filter. */
+const KD={on:false,bag:[],shot:null,lastTod:null,fx:null,timer:0,idle:0,busy:false,capT:0};
+const KD_DUR=14,KD_FADE=1700;
+const KD_SKIP_KIND=["cave","ice","plant","burned"],KD_SKIP_REG=["tower","duel","special"];
+function kdPool(){return Object.keys(LOCS).filter(k=>{const L=LOCS[k];return L&&!L.indoor&&!KD_SKIP_KIND.includes(L.kind)&&!KD_SKIP_REG.includes(L.region)&&(typeof regUnlocked!=="function"||regUnlocked(L.region||"kanto"));});}
+function kdPick(){if(!KD.bag.length){const ids=kdPool();for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}KD.bag=ids;}
+  let id=KD.bag.pop();if(id===MB.loc&&KD.bag.length)id=KD.bag.pop();return id||MB.loc;}
+function kdTod(id){if(typeof SIG!=="undefined"&&SIG[id]&&SIG[id].t)return null;const L=LOCS[id];let t;
+  for(let i=0;i<8;i++){const r=Math.random();t=L&&L.dusk?(r<.6?"sunset":"night"):r<.46?"day":r<.8?"sunset":"night";if(!(t==="night"&&KD.lastTod==="night"))break;}return t;}
+/* Standbild des aktuellen Bildes über den 3D-Hintergrund legen (unter dem Menü) */
+function kdSnap(){const src=$("c3d");if(!src||!GL)return null;let ov=$("kdFade");if(!ov){ov=document.createElement("canvas");ov.id="kdFade";document.body.appendChild(ov);}
+  const r=src.getBoundingClientRect();ov.width=src.width;ov.height=src.height;Object.assign(ov.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",transition:"none",opacity:"1"});
+  try{GL.r.render(GL.scene,GL.cam);ov.getContext("2d").drawImage(src,0,0);}catch(e){ov.style.opacity="0";return null;}ov.classList.add("on");return ov;}
+function kdUnveil(ov){if(!ov)return;let n=0;const go=()=>{if(++n<4){requestAnimationFrame(go);return;}ov.style.transition=`opacity ${KD_FADE}ms ease-in-out`;ov.style.opacity="0";setTimeout(()=>{if(ov.style.opacity==="0")ov.classList.remove("on");},KD_FADE+80);};requestAnimationFrame(go);}
+/* Ort wechseln (weich). tod nur in der Diashow erzwungen */
+function kdSwitch(id,tod){MB.loc=id;MB.seed=1+Math.floor(Math.random()*99999);MB.recent=true;MB.base=(Math.random()-.5)*.7;MB.t=Math.random()*40;
+  KD.tod=tod?{k:id+":"+MB.seed,t:tod}:null;try{menuBgStart();}catch(e){console.warn("kd",e);}KD.lastTod=GL&&GL.loc?GL.loc.tod:null;}
+/* gewählte Tageszeit bleibt, auch wenn der Ort neu aufgebaut wird (z. B. Grafikstufe „Auto“ passt sich an) */
+(()=>{const _bk=buildKanto;buildKanto=function(locId,seed){const T=KD.tod;if(!T||T.k!==locId+":"+seed||window.__kTod)return _bk.apply(this,arguments);
+  window.__kTod=T.t;try{return _bk.apply(this,arguments);}finally{window.__kTod=undefined;}};})();
+mbNext=function(force){if(typeof MB==="undefined"||!MB.on||KD.busy)return;if(KD.on&&force!==KD)return;KD.busy=true;MBA.last=Date.now();
+  const ov=kdSnap();setTimeout(()=>{try{const id=KD.on?kdPick():(()=>{const p=kdPool().filter(k=>k!==MB.loc);return p[Math.floor(Math.random()*p.length)]||MB.loc;})();
+      if(KD.on)KD.shot=kdShot();kdSwitch(id,KD.on?kdTod(id):null);if(KD.on){kdFx();kdCap();}}catch(e){console.warn("kd",e);}
+    kdUnveil(ov);KD.busy=false;},30);};
+/* ---------------- Kamerafahrten ---------------- */
+const KD_SHOTS=["orbit","dolly","crane","low","high","orbit","dolly"];
+function kdShot(){let ty;do{ty=KD_SHOTS[Math.floor(Math.random()*KD_SHOTS.length)];}while(KD.shot&&ty===KD.shot.ty&&Math.random()<.8);
+  return {ty,t:0,dur:KD_DUR+KD_FADE/1000+.6,b:(Math.random()-.5)*.8,s:Math.random()<.5?-1:1};}
+function kdCam(s){const k=Math.min(1,s.t/s.dur),e=k*.65+(k*k*(3-2*k))*.35,b=s.b,P=GL.camOv.pos,Lk=GL.camOv.look;let a=b,R=12.5,h=5.2,ly=.9,lx=1.5;
+  if(s.ty==="orbit"){a=b+s.s*(-.24+.48*e);}
+  else if(s.ty==="dolly"){R=15.2-4.2*e;h=6.3-1.5*e;}
+  else if(s.ty==="crane"){R=12;h=2.9+4.6*e;ly=1.35-.55*e;}
+  else if(s.ty==="low"){a=b+s.s*(.16-.32*e);R=11.4+.8*e;h=2.6+.5*e;ly=1.55;}
+  else if(s.ty==="high"){a=b+s.s*(-.12+.24*e);R=13.6;h=8.6-1.2*e;ly=.25;lx=.6;}
+  P.set(Math.sin(a)*R,h,Math.cos(a)*R-1.5);Lk.set(Math.sin(a)*lx,ly,-4.2);GL.camOv.k=1;GL.camOv.cur=1;}
+(()=>{const _mc=menuCam;menuCam=function(dt){if(!KD.on||!KD.shot||!MB.on||typeof GL==="undefined"||!GL||!GL.camOv)return _mc.apply(this,arguments);
+  KD.shot.t+=dt||0;if(MB.flyT!=null)return _mc.apply(this,arguments);kdCam(KD.shot);try{kdFxTick(dt||0);}catch(e){}};})();
+/* ---------------- Stimmung: Teilchen und Lichtstrahlen je Tageszeit ---------------- */
+function kdDot(){if(KD.tex)return KD.tex;const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d"),gr=g.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.25,"rgba(255,255,255,.85)");gr.addColorStop(.6,"rgba(255,255,255,.18)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,64,64);
+  KD.tex=new THREE.CanvasTexture(c);return KD.tex;}
+function kdRay(){if(KD.rtex)return KD.rtex;const c=document.createElement("canvas");c.width=64;c.height=256;const g=c.getContext("2d");
+  const v=g.createLinearGradient(0,0,0,256);v.addColorStop(0,"rgba(255,255,255,0)");v.addColorStop(.25,"rgba(255,255,255,.9)");v.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=v;g.fillRect(0,0,64,256);
+  g.globalCompositeOperation="destination-in";const h=g.createLinearGradient(0,0,64,0);h.addColorStop(0,"rgba(0,0,0,0)");h.addColorStop(.5,"rgba(0,0,0,1)");h.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=h;g.fillRect(0,0,64,256);
+  KD.rtex=new THREE.CanvasTexture(c);return KD.rtex;}
+function kdFxClear(){const F=KD.fx;if(!F)return;try{GL.scene.remove(F.grp);F.grp.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}catch(e){}KD.fx=null;}
+function kdFx(){kdFxClear();if(!KD.on||typeof GL==="undefined"||!GL||!GL.loc||(typeof SPAR!=="undefined"&&SPAR.on))return;const tod=GL.loc.tod||"day",grp=new THREE.Group();
+  const cfg=tod==="night"?{n:70,col:[.78,1,.45],size:.16,op:1,sp:.25,blink:1}:tod==="sunset"?{n:110,col:[1,.78,.42],size:.085,op:.75,sp:.18}:{n:120,col:[1,.97,.86],size:.06,op:.55,sp:.12};
+  const N=cfg.n,pos=new Float32Array(N*3),col=new Float32Array(N*3),seed=[];
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*26;pos[i*3+1]=.3+Math.random()*(tod==="night"?3.2:6);pos[i*3+2]=-13+Math.random()*18;seed.push([Math.random()*6.28,.4+Math.random()*.8,Math.random()*6.28]);}
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+  const mat=new THREE.PointsMaterial({size:cfg.size,map:kdDot(),transparent:true,opacity:cfg.op,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,sizeAttenuation:true});
+  const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;grp.add(pts);const rays=[];
+  if(tod!=="night"){const rc=tod==="sunset"?0xffc27a:0xfff2d0,n=tod==="sunset"?4:3;
+    for(let i=0;i<n;i++){const m=new THREE.MeshBasicMaterial({map:kdRay(),color:rc,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+      const r=new THREE.Mesh(new THREE.PlaneGeometry(2.2+Math.random()*2.4,26),m);r.position.set(-9+i*(18/(n-1||1))+(Math.random()-.5)*3,7,-11-Math.random()*4);r.rotation.z=-.42+(Math.random()-.5)*.12;r.userData={ph:Math.random()*6.28,op:(tod==="sunset"?.13:.075)*(.7+Math.random()*.6)};grp.add(r);rays.push(r);}}
+  GL.scene.add(grp);KD.fx={grp,pts,pos,col,seed,cfg,rays,t:0};kdFxTick(0);}
+function kdFxTick(dt){const F=KD.fx;if(!F)return;F.t+=dt;const t=F.t,{pos,col,seed,cfg}=F,N=seed.length;
+  for(let i=0;i<N;i++){const s=seed[i],j=i*3;pos[j]+=Math.sin(t*.3*s[1]+s[0])*dt*cfg.sp;pos[j+1]+=(Math.sin(t*.5*s[1]+s[2])*.6+(cfg.blink?0:.25))*dt*cfg.sp;pos[j+2]+=Math.cos(t*.27*s[1]+s[2])*dt*cfg.sp;
+    if(pos[j+1]>(cfg.blink?3.6:6.6))pos[j+1]=.3;const fadeIn=Math.min(1,t/1.5);
+    const a=(cfg.blink?Math.max(0,Math.sin(t*(1.1+s[1])+s[0]*3))**3:.55+.45*Math.sin(t*.8*s[1]+s[0]))*fadeIn;col[j]=cfg.col[0]*a;col[j+1]=cfg.col[1]*a;col[j+2]=cfg.col[2]*a;}
+  F.pts.geometry.attributes.position.needsUpdate=true;F.pts.geometry.attributes.color.needsUpdate=true;
+  for(const r of F.rays)r.material.opacity=r.userData.op*Math.min(1,t/2.5)*(.65+.35*Math.sin(t*.35+r.userData.ph));}
+/* ---------------- Bildschirm: Balken, Ortsname, Hinweis ---------------- */
+const KD_TOD={day:"Tag",sunset:"Abenddämmerung",night:"Nacht"};
+function kdCap(){const c=$("kdCap");if(!c||!LOCS[MB.loc])return;const L=LOCS[MB.loc],R=REGIONS[L.region||"kanto"],tod=GL&&GL.loc?KD_TOD[GL.loc.tod]:"";
+  const h=`<b>${esc(L.n)}</b><small><span>${esc(R?R.n:"")}</span>${tod?`<span>${tod}</span>`:""}</small>`;c.classList.remove("on");clearTimeout(KD.capT);
+  KD.capT=setTimeout(()=>{if(!KD.on)return;c.innerHTML=h;c.classList.add("on");KD.capT=setTimeout(()=>c.classList.remove("on"),5200);},KD_FADE*.8);}
+function kdHint(){const h=$("kdHint");if(!h)return;h.classList.add("on");clearTimeout(KD.hintT);KD.hintT=setTimeout(()=>h.classList.remove("on"),3200);}
+function kdWake(){document.body.classList.remove("kdIdle");clearTimeout(KD.idle);KD.idle=setTimeout(()=>{if(KD.on)document.body.classList.add("kdIdle");},2200);}
+mbShowStart=function(){try{closeModal();}catch(e){}if(!$("menu").classList.contains("show")||typeof MB==="undefined"||!MB.on){toast("Die Diashow läuft im Hauptmenü","play");return;}
+  if(KD.on)return;KD.on=true;MBS.on=false;KD.bag=[];document.body.classList.add("mbShow","kdShow");
+  for(const [id,html] of [["kdBars",'<i></i><i></i>'],["kdCap",""],["kdHint","Klick oder Esc beendet die Diashow"]]){let e=$(id);if(!e){e=document.createElement("div");e.id=id;document.body.appendChild(e);}e.innerHTML=html;}
+  requestAnimationFrame(()=>{const b=$("kdBars");if(b)b.classList.add("on");});kdHint();kdWake();
+  mbNext(KD);KD.timer=setInterval(()=>{if(!KD.on)return;if(!$("menu").classList.contains("show")){mbShowStop();return;}if(Date.now()-MBA.last>=KD_DUR*1000)mbNext(KD);},500);
+  const stop=e=>{if(e&&e.type==="keydown"&&e.key!=="Escape"&&e.key!==" "&&e.key!=="Enter")return;if(e&&e.type==="pointermove"){kdWake();kdHint();return;}if(e&&e.preventDefault)e.preventDefault();mbShowStop();};KD.stop=stop;
+  setTimeout(()=>{if(!KD.on)return;addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);addEventListener("pointermove",stop,true);},400);};
+mbShowStop=function(){if(!KD.on)return;KD.on=false;KD.shot=null;KD.tod=null;clearInterval(KD.timer);clearTimeout(KD.capT);clearTimeout(KD.idle);kdFxClear();
+  document.body.classList.remove("mbShow","kdShow","kdIdle");["kdCap","kdHint"].forEach(id=>{const e=$(id);if(e)e.remove();});const b=$("kdBars");if(b){b.classList.remove("on");setTimeout(()=>{if(!KD.on&&b.parentNode)b.remove();},600);}
+  removeEventListener("pointerdown",KD.stop,true);removeEventListener("keydown",KD.stop,true);removeEventListener("pointermove",KD.stop,true);MBA.last=Date.now();try{menuFit();}catch(e){}};
+/* Teilchen nicht in andere Ansichten mitnehmen */
+(()=>{const _bs=menuBgStop;menuBgStop=function(){kdFxClear();const ov=$("kdFade");if(ov){ov.style.transition="none";ov.style.opacity="0";ov.classList.remove("on");}return _bs.apply(this,arguments);};})();
 
 /* v1.39.0: Edelsteine pro Lauf gesenkt – mehr Läufe nötig */
 const GEM_RUN_MUL=.6;
