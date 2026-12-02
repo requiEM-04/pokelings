@@ -5907,6 +5907,15 @@ body.spar.kdShow #c3d,body.spar.kdShow #kdFade{filter:none}
 body.kdShow .fanNote,body.kdShow #tagBar,body.kdShow #menuLoc,body.kdShow #mbFade,body.kdShow #mbCap{opacity:0!important;transition:opacity .5s}
 body.kdIdle,body.kdIdle *{cursor:none!important}
 @media (prefers-reduced-motion:reduce){#kdBars i,#kdCap{transition:none}}
+/* ================= v1.69.0.5: Weihnachts-Deko im Menü ================= */
+/* Lichterkette hängt unter dem Schneedach (Position kommt aus xmGarland), Schneedach liegt darüber */
+.xmGar{left:-12px;top:0;height:auto;z-index:5}
+.xmLedge{top:-13px;height:30px;z-index:6}
+/* Platz für die herabhängenden Birnen */
+#menuBtns.xmDeck{padding-top:22px}
+#mLb.xmDeck{padding-top:26px}
+/* Titel: Schneekappe ohne Haarlinie. Der Hintergrund der Kappe endet jetzt knapp über der Maskenkante, vorher blitzte dort eine dünne blaue Linie zwischen K, É und L durch */
+.big1 .lg.xmSnowLg::after{background-image:linear-gradient(#ffffff 0 .13em,#d8e8ff .13em .175em,transparent .175em)}
 </style>
 <script>/* Große Monitore: alles proportional hochskalieren (Referenz 1920×1080). Bis 1920×1080 bleibt alles exakt wie es ist. */
 window.UIZ=1;function uiScale(){var off=false;try{off=localStorage.getItem("pokelings_uiz")==="off";}catch(e){}var z0=Math.min(innerWidth/1920,innerHeight/1080),z=!off&&z0>=1.04?Math.min(2,z0):1,b=document.body,r=document.documentElement.style;window.UIZ=z;
@@ -19557,7 +19566,7 @@ addEventListener("pagehide",()=>autoSave("hide"));addEventListener("beforeunload
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")autoSave("hide");});
 
 /* ================================ VERSION & PATCHNOTES ================================ */
-const GAME_VER="1.69.0"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
+const GAME_VER="1.69.0.5"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
 const PATCH=[
  {v:"1.69.0",d:"02.12.2026",t:"Kino-Diashow im Hauptmenü",items:[
   ["play", "Die Hintergrund-Diashow ist jetzt eine Kino-Diashow: Das Menü verschwindet, die Orte blenden weich ineinander über, die Kamera fährt langsam durch jede Szene und die Tageszeit wechselt mit. Dazu Glühwürmchen in der Nacht, goldene Funken und Lichtstrahlen in der Abenddämmerung und schmale Kinobalken. Zu finden unter Einstellungen → Spiel → Hintergrund-Diashow."],
@@ -21347,15 +21356,26 @@ function xmSnowIn(host,n){const cv=document.createElement("canvas");cv.className
     for(const f of F){f.y+=f.v*dt;f.x+=Math.sin(t/900+f.ph)*f.z*8*dt;if(f.y>Ht+4){f.y=-4;f.x=Math.random()*Wd;}g.fillStyle=`rgba(255,255,255,${.3+f.z*.5})`;g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill();}};requestAnimationFrame(loop);}
 
 /* ---------------- Menü-Deko ---------------- */
+/* v1.69.0.5: Die Lichterkette liegt nicht mehr frei über dem Panel. Sie hängt an kleinen Haken unter dem Schneedach, schwingt in Bögen durch,
+   läuft an beiden Ecken um die Kante und hängt seitlich ein Stück herab. Bögen und Neigung der Birnen sind pro Panel fest ausgewürfelt. */
 let __xmG=0;
-function xmGarland(el,opt){opt=Object.assign({seg:84,sag:7,top:-10},opt||{});if(getComputedStyle(el).position==="static")el.style.position="relative";
-  const Wd=el.offsetWidth+24;if(Wd<60)return null;const n=Math.max(2,Math.round(Wd/opt.seg)),sw=Wd/n,id="xmgl"+(__xmG++);let wire="",bulbs="",k=0;
-  for(let i=0;i<n;i++){const x0=i*sw,x1=x0+sw,mx=x0+sw/2,y0=5,ym=5+opt.sag*2;wire+=`M${x0.toFixed(1)} ${y0}Q${mx.toFixed(1)} ${ym} ${x1.toFixed(1)} ${y0}`;
-    bulbs+=`<circle cx="${x0.toFixed(1)}" cy="${y0}" r="2.2" fill="#1a2a1a"/>`;
-    [.22,.5,.78].forEach(t=>{const x=(1-t)*(1-t)*x0+2*(1-t)*t*mx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*ym+t*t*y0,c=XMC[k%5];
-      bulbs+=`<g class="bl" style="--dl:-${((k*.73)%2.6).toFixed(2)}s;--d:${(2.2+(k%3)*.5).toFixed(1)}s"><circle cx="${x.toFixed(1)}" cy="${(y+8).toFixed(1)}" r="9" fill="${c}" opacity=".55" filter="url(#${id})"/><rect x="${(x-2.4).toFixed(1)}" y="${(y-.5).toFixed(1)}" width="4.8" height="4" rx="1" fill="#24322a" stroke="#0b1410" stroke-width=".8"/><ellipse cx="${x.toFixed(1)}" cy="${(y+7.2).toFixed(1)}" rx="3.4" ry="5" fill="${c}" stroke="rgba(0,0,0,.45)" stroke-width=".8"/><ellipse cx="${(x-1.1).toFixed(1)}" cy="${(y+5.8).toFixed(1)}" rx="1" ry="1.7" fill="#fff" opacity=".8"/></g>`;k++;});}
-  bulbs+=`<circle cx="${Wd}" cy="5" r="2.2" fill="#1a2a1a"/>`;
-  el.insertAdjacentHTML("beforeend",`<svg class="xmGar xmX" width="${Wd}" viewBox="0 0 ${Wd} 44" style="width:${Wd}px;height:44px;top:${opt.top}px"><defs><filter id="${id}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="${wire}" fill="none" stroke="#0e1c12" stroke-width="2.6"/>${bulbs}</svg>`);return el.lastElementChild;}
+function xmGarland(el,opt){opt=Object.assign({seg:84,sag:7,tail:38,seed:3},opt||{});if(getComputedStyle(el).position==="static")el.style.position="relative";
+  const w=el.offsetWidth;if(w<60)return null;const R=_rnd(opt.seed),P=12,Wd=w+P*2,yh=7,H=yh+opt.tail+22,id="xmgl"+(__xmG++);
+  const n=Math.max(2,Math.round((w-28)/opt.seg)),xa=P+14,xb=P+w-14,sw=(xb-xa)/n;let k=0,wire="",hooks="",bulbs="";
+  const f=v=>v.toFixed(1);
+  const bulb=(x,y,ang)=>{const c=XMC[k%5];const s=`<g class="bl" style="--dl:-${((k*.73)%2.6).toFixed(2)}s;--d:${(2.2+(k%3)*.5).toFixed(1)}s"><g transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})"><circle cy="8.5" r="8" fill="${c}" opacity=".5" filter="url(#${id})"/><rect x="-2.3" y="-.6" width="4.6" height="3.8" rx="1" fill="#24322a" stroke="#0b1410" stroke-width=".8"/><path d="M0 2.8C3 2.8 3.7 6.2 3.3 8.6 2.9 11.2 1.4 12.8 0 13.2-1.4 12.8-2.9 11.2-3.3 8.6-3.7 6.2-3 2.8 0 2.8Z" fill="${c}" stroke="rgba(0,0,0,.45)" stroke-width=".8"/><ellipse cx="-1.1" cy="6.4" rx=".9" ry="1.9" fill="#fff" opacity=".8"/></g></g>`;k++;return s;};
+  const hook=x=>`<path d="M${f(x)} ${yh-5}V${yh}" stroke="#1d2430" stroke-width="1.6"/><circle cx="${f(x)}" cy="${yh}" r="2" fill="#1d2430"/>`;
+  /* Bögen zwischen den Haken */
+  wire+=`M${f(xa)} ${yh}`;for(let i=0;i<=n;i++)hooks+=hook(xa+i*sw);
+  for(let i=0;i<n;i++){const x0=xa+i*sw,x1=x0+sw,mx=(x0+x1)/2,cy=yh+2*opt.sag*(.8+R()*.4);wire+=`Q${f(mx)} ${f(cy)} ${f(x1)} ${yh}`;
+    const ts=sw>66?[.24,.5,.76]:[.32,.68];
+    ts.forEach(t=>{const x=(1-t)*(1-t)*x0+2*(1-t)*t*mx+t*t*x1,y=(1-t)*(1-t)*yh+2*(1-t)*t*cy+t*t*yh,a=Math.atan2(2*(cy-yh)*(1-2*t),sw)*57.3;bulbs+=bulb(x,y,a*.5+(R()-.5)*10);});}
+  /* um die Ecken herum und seitlich herabhängend */
+  const tl=opt.tail;
+  [[xa,P,-1],[xb,P+w,1]].forEach(([x0,xe,s])=>{const ex=xe+s*3,ty=yh+tl;
+    wire+=`M${f(x0)} ${yh}Q${f(xe-s*4)} ${yh-1} ${f(ex)} ${yh+7}Q${f(ex+s*3)} ${f(yh+tl*.55)} ${f(ex+s*1)} ${f(ty)}`;
+    [[.42,8],[1,4]].forEach(([t,tilt])=>{const y0=yh+7,x=(1-t)*(1-t)*ex+2*(1-t)*t*(ex+s*3)+t*t*(ex+s),y=(1-t)*(1-t)*y0+2*(1-t)*t*(yh+tl*.55)+t*t*ty;bulbs+=bulb(x,y,-s*tilt+(R()-.5)*6);});});
+  el.insertAdjacentHTML("beforeend",`<svg class="xmGar xmX" width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" style="left:-${P+(parseFloat(getComputedStyle(el).borderLeftWidth)||0)}px;top:-${parseFloat(getComputedStyle(el).borderTopWidth)||0}px;width:${Wd}px;height:${H}px"><defs><filter id="${id}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="${wire}" fill="none" stroke="#0e1c12" stroke-width="2.4" stroke-linecap="round"/>${hooks}${bulbs}</svg>`);return el.lastElementChild;}
 const XM_HAT=`<svg viewBox="0 0 100 82"><g transform="rotate(-12 46 62)" stroke="#2a0710" stroke-width="2.4" stroke-linejoin="round">
  <path d="M14 58 C10 34 22 10 46 8 C64 7 78 16 84 34 C80 30 72 28 68 33 C64 40 66 50 72 58 Z" fill="#e2303e"/>
  <path d="M46 8 C64 7 78 16 84 34 C80 30 72 28 68 33 C64 40 66 50 72 58 L58 58 C54 46 56 30 62 22 C58 15 52 10 46 8Z" fill="#b01c30" stroke="none"/>
@@ -21367,18 +21387,23 @@ function xmLogo(root){const big=root&&root.querySelector(".big1");if(!big||big.q
   const ic0=big.querySelector("svg.ic");if(!ic0)return;const br=big.getBoundingClientRect(),ir=ic0.getBoundingClientRect(),z=br.width/big.offsetWidth||1;if(!ir.width)return;
   const x=(ir.left-br.left)/z,y=(ir.top-br.top)/z,w=ir.width/z;
   big.insertAdjacentHTML("beforeend",`<i class="xmHat xmX" style="left:${(x-w*.22).toFixed(1)}px;top:${(y-w*.70).toFixed(1)}px;width:${(w*1.46).toFixed(1)}px">${XM_HAT}</i>`);
-  const lg=big.querySelector(".lg");if(lg&&!lg.classList.contains("xmSnowLg")){lg.dataset.t=lg.textContent;lg.classList.add("xmSnowLg");[.09,.47,.86].forEach((f,k)=>lg.insertAdjacentHTML("beforeend",`<i class="xmIc xmX" style="left:${(f*100).toFixed(0)}%;height:${[.3,.24,.34][k]}em"></i>`));}
+  const lg=big.querySelector(".lg");if(lg&&!lg.classList.contains("xmSnowLg")){lg.dataset.t=lg.textContent;lg.classList.add("xmSnowLg");}
   const tg=root.querySelector(".tagline");if(tg&&!tg.classList.contains("xmTag")){const sp=tg.querySelector("span");if(sp){tg.dataset.xo=sp.textContent;sp.textContent="FROHE FESTTAGE";}tg.classList.add("xmTag");}}
-function xmLedge(el,seed){if(getComputedStyle(el).position==="static")el.style.position="relative";const Wd=el.offsetWidth+18;if(Wd<60)return;const R=_rnd(seed||7),q=v=>Math.round(v/3)*3;
-  const xs=[];for(let x=0;x<Wd-14;x+=12+Math.round(R())*6)xs.push(x);xs.push(Wd);const n=xs.length-1;
-  const ty=Array.from({length:n},(_,i)=>i===0||i===n-1?12:i===1||i===n-2?9:[6,6,9,3][Math.floor(R()*4)]),by=Array.from({length:n},(_,i)=>i===0||i===n-1?18:R()<.22?21:18);
+/* v1.69.0.5: Schneedach in voller Panelbreite (vorher wurde es auf etwa 2/3 zusammengestaucht und schwebte mittig), mit kurzen Eiszapfen.
+   Koordinaten: y=13 ist die Außenkante oben am Panel, die Unterkante vom Schnee liegt knapp darunter und verdeckt die Haken der Lichterkette. */
+function xmLedge(el,seed){if(getComputedStyle(el).position==="static")el.style.position="relative";const w=el.offsetWidth,O=6,Wd=w+O*2;if(w<60)return;const R=_rnd(seed||7),H=30,E=13;
+  const bl=parseFloat(getComputedStyle(el).borderLeftWidth)||0,bt=parseFloat(getComputedStyle(el).borderTopWidth)||0;
+  const xs=[];for(let x=0;x<Wd-14;x+=12+Math.round(R()*6))xs.push(x);xs.push(Wd);const n=xs.length-1;
+  const ty=Array.from({length:n},(_,i)=>i===0||i===n-1?E-3:i===1||i===n-2?E-6:[E-8,E-8,E-6,E-10][Math.floor(R()*4)]),by=Array.from({length:n},(_,i)=>i===0||i===n-1?E+4:R()<.22?E+8:E+6);
   let p=`M0 ${ty[0]}`;for(let i=0;i<n;i++){p+=` H${xs[i+1]}`;if(i<n-1)p+=` V${ty[i+1]}`;}p+=` V${by[n-1]}`;for(let i=n-1;i>=0;i--){p+=` H${xs[i]}`;if(i>0)p+=` V${by[i-1]}`;}p+="Z";
-  let ice="";for(let i=2;i<n-2;i++)if(R()<.16){const x0=xs[i]+1,y0=by[i]-1,L=q(6+R()*9);ice+=`<path d="M${x0} ${y0} H${x0+4} V${y0+L*.55} H${x0+3} V${y0+L} H${x0+1} V${y0+L*.55} H${x0}Z" fill="url(#xmIce${seed})" stroke="#5a78b0" stroke-width="1"/>`;}
-  el.insertAdjacentHTML("beforeend",`<svg class="xmLedge xmX" width="${Wd}" height="44" viewBox="0 0 ${Wd} 44" style="width:${Wd}px" shape-rendering="crispEdges"><defs><linearGradient id="xmIce${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd4ff"/></linearGradient><linearGradient id="xmSn${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f2f7ff"/><stop offset=".72" stop-color="#d4e3f8"/><stop offset="1" stop-color="#b6cbea"/></linearGradient></defs>${ice}<path d="${p}" fill="url(#xmSn${seed})" stroke="#5a78b0" stroke-width="2"/></svg>`);}
-function xmPanels(){document.querySelectorAll("#menu .xmGar,#menu .xmLedge").forEach(e=>e.remove());if(!xmTheme())return;
-  const mb=$("menuBtns");if(mb&&mb.offsetWidth){xmLedge(mb,11);xmGarland(mb);}
-  const lb=$("mLb");if(lb&&lb.offsetWidth&&getComputedStyle(lb).display!=="none"){xmLedge(lb,23);xmGarland(lb,{seg:70});}}
-function xmMenuClear(){const M=$("menu");if(!M)return;M.querySelectorAll(".xmX").forEach(e=>e.remove());const lg=M.querySelector(".lg.xmSnowLg");if(lg)lg.classList.remove("xmSnowLg");
+  let ice="";for(let i=2;i<n-2;i++)if(R()<.2){const x0=xs[i]+2,y0=by[i]-1,L=4+Math.round(R()*5);ice+=`<path d="M${x0} ${y0} H${x0+4} V${y0+Math.round(L*.5)} H${x0+3} V${y0+L} H${x0+1} V${y0+Math.round(L*.5)} H${x0}Z" fill="url(#xmIce${seed})" stroke="#5a78b0" stroke-width="1"/>`;}
+  el.insertAdjacentHTML("beforeend",`<svg class="xmLedge xmX" width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" style="left:-${O+bl}px;top:-${E+bt}px;width:${Wd}px;height:${H}px" shape-rendering="crispEdges"><defs><linearGradient id="xmIce${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd4ff"/></linearGradient><linearGradient id="xmSn${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f2f7ff"/><stop offset=".72" stop-color="#d4e3f8"/><stop offset="1" stop-color="#b6cbea"/></linearGradient></defs>${ice}<path d="${p}" fill="url(#xmSn${seed})" stroke="#5a78b0" stroke-width="2"/></svg>`);}
+/* Panels mit Schneedach + Lichterkette bekommen oben etwas mehr Platz (Klasse xmDeck), damit die Birnen nicht in den ersten Knopf hängen */
+function xmPanels(){document.querySelectorAll("#menu .xmGar,#menu .xmLedge").forEach(e=>e.remove());document.querySelectorAll("#menu .xmDeck").forEach(e=>e.classList.remove("xmDeck"));if(!xmTheme())return;
+  const mb=$("menuBtns");if(mb&&mb.offsetWidth){mb.classList.add("xmDeck");xmGarland(mb,{seed:5});xmLedge(mb,11);}
+  const lb=$("mLb");if(lb&&lb.offsetWidth&&getComputedStyle(lb).display!=="none"){lb.classList.add("xmDeck");xmGarland(lb,{seg:70,seed:9,tail:30});xmLedge(lb,23);}
+  try{menuFit();}catch(e){}}
+function xmMenuClear(){const M=$("menu");if(!M)return;M.querySelectorAll(".xmX").forEach(e=>e.remove());M.querySelectorAll(".xmDeck").forEach(e=>e.classList.remove("xmDeck"));const lg=M.querySelector(".lg.xmSnowLg");if(lg)lg.classList.remove("xmSnowLg");
   const tg=M.querySelector(".tagline.xmTag");if(tg){const sp=tg.querySelector("span");if(sp&&tg.dataset.xo)sp.textContent=tg.dataset.xo;tg.classList.remove("xmTag");}const b=$("mAdv");if(b)b.remove();}
 function xmMenu(){const M=$("menu");if(!M||!M.classList.contains("show"))return;if(!xmTheme()){xmMenuClear();if(xmOn())try{xmAdvBtn();}catch(e){}return;}
   try{xmLogo(M);}catch(e){}try{xmAdvBtn();}catch(e){}requestAnimationFrame(()=>{try{xmPanels();}catch(e){}});}
