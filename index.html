@@ -5919,6 +5919,30 @@ body.kdIdle,body.kdIdle *{cursor:none!important}
 /* ================= v1.69.0.6: Rang-Schriftzug am Ruhm-Knopf durchsichtig ================= */
 /* Colin: „der Schriftzug Saphir ist schwarz und sollte eher transparent sein“ → leichter Hauch der Rangfarbe statt dunkler Pille, Schrift in der dunklen Rangfarbe (lesbar auf dem hellen Menü) */
 .mbtn.mFame.fv .fvMn{background:color-mix(in srgb,var(--fc) 20%,transparent);color:var(--fd);text-shadow:none}
+/* ================= v1.69.0.7: eigene Abzeichen auf Stufe VI in der Farbe ihres Designs ================= */
+/* Colin: Auf Bernstein sollen eigene Abzeichen einen andersfarbigen Effekt drumherum und eine andersfarbige Krone haben. Bisher bekam jedes die orange Bernstein-Glut.
+   Jetzt kommen Ring, Glut, Strahlenkranz, Funken, Schimmer und Krone in der Designfarbe (--bc). Regenbogen, Galaxie, Frost, Advent, Abgrund und Amethyst bekommen wie auf Stufe V ihren eigenen Verlauf. */
+.bdg.cst.t6::before{background:conic-gradient(from var(--bga),color-mix(in srgb,var(--bc) 30%,#000) 0,color-mix(in srgb,var(--bc) 45%,#fff) 10%,var(--bc) 20%,color-mix(in srgb,var(--bc) 30%,#000) 32%,color-mix(in srgb,var(--bc) 30%,#000) 50%,#fff 60%,var(--bc) 70%,color-mix(in srgb,var(--bc) 30%,#000) 82%)}
+.bdg.cst.t6::after{background:radial-gradient(circle,color-mix(in srgb,var(--bc) 70%,transparent),color-mix(in srgb,var(--bc) 28%,transparent) 45%,transparent 68%)}
+.bdg.cst.t6>i::before{background:conic-gradient(from var(--bga),transparent 0,color-mix(in srgb,var(--bc) 50%,transparent) 16%,transparent 34%,color-mix(in srgb,color-mix(in srgb,var(--bc) 60%,#fff) 45%,transparent) 58%,transparent 78%)}
+.bdg.cst.t6 .bRy{background:repeating-conic-gradient(from 0deg,color-mix(in srgb,color-mix(in srgb,var(--bc) 55%,#fff) 85%,transparent) 0 3.5deg,transparent 3.5deg 22.5deg)}
+.bdg.cst.t6 .bPx s{background:color-mix(in srgb,var(--bc) 35%,#fff);box-shadow:0 0 4px var(--bc),0 0 9px var(--bc)}
+.bdg.cst.t6 .bCr{filter:drop-shadow(0 1px 0 color-mix(in srgb,var(--bc) 25%,#000)) drop-shadow(0 0 5px var(--bc))}
+.bdg.cst.t6 .bCr::before{background:linear-gradient(180deg,#fff 0,color-mix(in srgb,var(--bc) 50%,#fff) 40%,color-mix(in srgb,var(--bc) 70%,#000) 100%)}
+.bdg.cs-regenbogen.t6::before{background:conic-gradient(from var(--bga),#ff4d6d,#ffb03a,#ffe14d,#4dffa6,#5cf2ff,#8a72e6,#ff7ad8,#ff4d6d)}
+.bdg.cs-regenbogen.t6::after{background:radial-gradient(circle,rgba(255,160,220,.6),rgba(92,242,255,.28) 45%,transparent 68%);animation:bdgAura 1.7s ease-in-out infinite,csHue 3s linear infinite}
+.bdg.cs-regenbogen.t6 .bRy{animation:cbSpin 16s linear infinite,csHue 3s linear infinite}
+.bdg.cs-regenbogen.t6 .bCr::before{background:linear-gradient(90deg,#ff4d6d,#ffb03a,#ffe14d,#4dffa6,#5cf2ff,#8a72e6,#ff7ad8)}
+.bdg.cs-galaxie.t6::before{background:conic-gradient(from var(--bga),#2a1270,#8a5aff,#ff7ad8,#5cf2ff,#2a1270)}
+.bdg.cs-galaxie.t6::after{background:radial-gradient(circle,rgba(138,90,255,.65),rgba(92,242,255,.24) 45%,transparent 68%)}
+.bdg.cs-frost.t6::before{background:conic-gradient(from var(--bga),#ffffff,#9fdcff,#2a6ab8,#9fdcff,#ffffff)}
+.bdg.cs-frost.t6::after{background:radial-gradient(circle,rgba(190,235,255,.7),rgba(120,200,255,.26) 45%,transparent 68%)}
+.bdg.cs-advent.t6::before{background:conic-gradient(from var(--bga),#ffd24a,#e8283a,#1c7a48,#ffd24a)}
+.bdg.cs-advent.t6::after{background:radial-gradient(circle,rgba(255,120,120,.6),rgba(255,210,74,.26) 45%,transparent 68%)}
+.bdg.cs-abgrund.t6::before{background:conic-gradient(from var(--bga),#ff3b6b,#c27cff,#5a0a2a,#ff3b6b)}
+.bdg.cs-abgrund.t6::after{background:radial-gradient(circle,rgba(255,59,107,.65),rgba(194,124,255,.24) 45%,transparent 68%)}
+.bdg.cs-amethyst.t6::before{background:conic-gradient(from var(--bga),#34106e,#a85cff,#e8c8ff,#7a2ad6,#34106e)}
+.bdg.cs-amethyst.t6::after{background:radial-gradient(circle,rgba(194,124,255,.65),rgba(122,42,214,.26) 45%,transparent 68%)}
 </style>
 <script>/* Große Monitore: alles proportional hochskalieren (Referenz 1920×1080). Bis 1920×1080 bleibt alles exakt wie es ist. */
 window.UIZ=1;function uiScale(){var off=false;try{off=localStorage.getItem("pokelings_uiz")==="off";}catch(e){}var z0=Math.min(innerWidth/1920,innerHeight/1080),z=!off&&z0>=1.04?Math.min(2,z0):1,b=document.body,r=document.documentElement.style;window.UIZ=z;
@@ -19569,7 +19593,7 @@ addEventListener("pagehide",()=>autoSave("hide"));addEventListener("beforeunload
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")autoSave("hide");});
 
 /* ================================ VERSION & PATCHNOTES ================================ */
-const GAME_VER="1.69.0.6"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
+const GAME_VER="1.69.0.7"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
 const PATCH=[
  {v:"1.69.0",d:"02.12.2026",t:"Kino-Diashow im Hauptmenü",items:[
   ["play", "Die Hintergrund-Diashow ist jetzt eine Kino-Diashow: Das Menü verschwindet, die Orte blenden weich ineinander über, die Kamera fährt langsam durch jede Szene und die Tageszeit wechselt mit. Dazu Glühwürmchen in der Nacht, goldene Funken und Lichtstrahlen in der Abenddämmerung und schmale Kinobalken. Zu finden unter Einstellungen → Spiel → Hintergrund-Diashow."],
