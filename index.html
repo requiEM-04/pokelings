@@ -5943,6 +5943,8 @@ body.kdIdle,body.kdIdle *{cursor:none!important}
 .bdg.cs-abgrund.t6::after{background:radial-gradient(circle,rgba(255,59,107,.65),rgba(194,124,255,.24) 45%,transparent 68%)}
 .bdg.cs-amethyst.t6::before{background:conic-gradient(from var(--bga),#34106e,#a85cff,#e8c8ff,#7a2ad6,#34106e)}
 .bdg.cs-amethyst.t6::after{background:radial-gradient(circle,rgba(194,124,255,.65),rgba(122,42,214,.26) 45%,transparent 68%)}
+/* ================= v1.69.5: Aufstieg nach Klassenwechsel ================= */
+.lead .brOld{opacity:.7;text-decoration:line-through}
 </style>
 <script>/* Große Monitore: alles proportional hochskalieren (Referenz 1920×1080). Bis 1920×1080 bleibt alles exakt wie es ist. */
 window.UIZ=1;function uiScale(){var off=false;try{off=localStorage.getItem("pokelings_uiz")==="off";}catch(e){}var z0=Math.min(innerWidth/1920,innerHeight/1080),z=!off&&z0>=1.04?Math.min(2,z0):1,b=document.body,r=document.documentElement.style;window.UIZ=z;
@@ -14247,9 +14249,9 @@ function showFusion(){
   fuseNote();
   const so=fuseOpts(u);
   if(so.length){const lvl=(u.spec||[]).length,sp=SPECIES[u.sp],evo=q.from!==u.sp,R=ROLES[roleOf(u)];
-    const applyS=s=>{u.spec=(u.spec||[]).concat(s.id);S.fuseQ.shift();save();};
+    const applyS=s=>{delete u.brOld;u.spec=(u.spec||[]).concat(s.id);S.fuseQ.shift();save();};
     if(window.__autoPick){applyS(so[0]);return showFusion();}{const pi=typeof aiSubPick==="function"?aiSubPick(u,lvl,so):null;if(pi!=null&&so[pi]){const s0=so[pi];applyS(s0);toast(`${sp.name}: ${lvl?"Aufstieg":"Unterklasse"} ${specN(s0.id,u)} (Vorgabe)`,s0.ic);render();return showFusion();}}
-    openModal(`<h2>${ic(lvl?"crown":"school")} ${lvl?"AUFSTIEG":"UNTERKLASSE"} WÄHLEN</h2><div class="lead">${evo?`${SPECIES[q.from].name} entwickelt sich zu <b style="color:#fff">${sp.name}</b>.`:`${sp.name} steigt auf <b style="color:var(--amber)">${"★".repeat(u.stars)}</b> (+60 % Werte).`} ${lvl?`Als <b style="color:${R.col}">${specN(u.spec[0],u)}</b> wählst du jetzt einen Aufstieg:`:`Spezialisiere den <b style="color:${R.col}">${R.n}</b>, die Wahl ist dauerhaft:`}</div>
+    openModal(`<h2>${ic(lvl?"crown":"school")} ${lvl?"AUFSTIEG":"UNTERKLASSE"} WÄHLEN</h2><div class="lead">${evo?`${SPECIES[q.from].name} entwickelt sich zu <b style="color:#fff">${sp.name}</b>.`:`${sp.name} steigt auf <b style="color:var(--amber)">${"★".repeat(u.stars)}</b> (+60 % Werte).`} ${lvl?(u.brOld&&SPECS[u.brOld]?`Neue Klasse <b style="color:${R.col}">${R.n}</b>: <span class="brOld">${specN(u.brOld,u)}</span> → <b style="color:${R.col}">${specN(u.spec[0],u)}</b>. Wähle einen Aufstieg:`:`Als <b style="color:${R.col}">${specN(u.spec[0],u)}</b> wählst du jetzt einen Aufstieg:`):`Spezialisiere den <b style="color:${R.col}">${R.n}</b>, die Wahl ist dauerhaft:`}</div>
      <div class="fuse"><div class="fp" data-sp="${q.from}" data-sh="${q.shy?(q.shy[0]==="a"?"a":q.shy[0]?1:""):(u.shiny==="a"?"a":u.shiny?1:"")}"></div><div class="fp" data-sp="${q.from}" data-sh="${q.shy?(q.shy[1]==="a"?"a":q.shy[1]?1:""):(u.shiny==="a"?"a":u.shiny?1:"")}"></div><span class="arr">${ic("arrow")}</span><div class="fp new" data-sp="${u.sp}"></div></div>
      <div class="choices specC">${so.map((s,i)=>{const nsp=(u.spec||[]).concat(s.id).join(),mate=allUnits().filter(o=>o!==u&&o.sp===u.sp&&o.stars===u.stars&&(o.spec||[]).join()===nsp).length,rec=specRec(u,lvl,s.id);return `<button class="choice spec${rec?" rec":""}" data-i="${i}" style="--dc:${R.col}">${rec?`<span class="srec">${ic("star")} EMPFOHLEN · wie dein ${esc(rec)}</span>`:""}<span class="stier">${lvl?"AUFSTIEG":"UNTERKLASSE"}</span>${s.sig?`<span class="fbadge sigB">${ic("star")} SIGNATUR</span>`:""}${typeof FORM!=="undefined"&&Object.keys(s.fx||{}).some(k=>FORM[k])?`<span class="fbadge">${ic("grid")} FORMATION</span>`:""}${mate?`<span class="smate">${ic("merge")} passt zu ${mate}× ${sp.name}</span>`:""}<div class="ci">${ic(s.ic)}</div><h4>${lvl?`<small>${specN(u.spec[0],u)} ›</small> `:""}${specN(s.id,u)}</h4><p>${specD(s.id,u)}</p></button>`;}).join("")}</div>
 `);
@@ -16309,6 +16311,8 @@ if(typeof EN!=="undefined")Object.assign(EN,{"Ruhm in neuer Optik: Der Ruhm-Reit
 if(typeof EN!=="undefined")Object.assign(EN,{"Der Adventskalender lohnt sich mehr: Türen mit Edelsteinen geben jetzt 80 statt 8, die großen Türen 6, 12, 19 und 23 sogar 200 statt 20. Zusammen sind es 2.000 Edelsteine. Wer Tür 1 oder 2 schon geöffnet hat, bekommt den Unterschied beim nächsten Start gutgeschrieben.": "The Advent calendar is more rewarding: doors with gems now give 80 instead of 8, the big doors 6, 12, 19 and 23 even 200 instead of 20. That adds up to 2,000 gems. If you already opened door 1 or 2, you get the difference on your next start.", "Garderobe aufgeräumt: Namensfarbe, Rang-Effekt, Kartenrand und Bestenliste-Rand haben jetzt gleich große Kacheln mit kurzer Beschriftung, gesperrte zeigen nur, ab welcher Stufe es sie gibt. „Wie Karte“ beim Bestenliste-Rand fällt weg, dein bisheriger Rand bleibt eingestellt.": "Wardrobe tidied up: name colour, rank effect, card frame and leaderboard frame now use tiles of the same size with a short label; locked ones only show from which rank they unlock. “Like card” for the leaderboard frame is gone, your current frame stays selected.", "Adventskalender mit mehr Edelsteinen und aufgeräumte Garderobe": "Advent calendar with more gems and a tidier wardrobe", "Edelsteine für dein Konto! Sie fließen automatisch in deinen Ruhm. Du findest ihn hier:": "Gems for your account! They flow into your fame automatically. You can find it here:", "Einsammeln": "Collect", "Zum Ruhm": "To fame", "Forschungslabor → Ruhm": "Research lab → Fame"});
 /* v1.69.0 */
 if(typeof EN!=="undefined")Object.assign(EN,{"Die Hintergrund-Diashow ist jetzt eine Kino-Diashow: Das Menü verschwindet, die Orte blenden weich ineinander über, die Kamera fährt langsam durch jede Szene und die Tageszeit wechselt mit. Dazu Glühwürmchen in der Nacht, goldene Funken und Lichtstrahlen in der Abenddämmerung und schmale Kinobalken. Zu finden unter Einstellungen → Spiel → Hintergrund-Diashow.": "The background slideshow is now a cinema slideshow: the menu disappears, locations blend smoothly into each other, the camera glides slowly through every scene and the time of day changes too. Plus fireflies at night, golden sparks and light rays at dusk and slim cinema bars. Find it under Settings → Game → Background slideshow.", "Auch das automatische Wechseln des Menü-Hintergrunds und der Klick auf den Ortsnamen blenden jetzt weich über statt kurz schwarz.": "Changing the menu background automatically and clicking the location name now blend smoothly instead of briefly going black.", "Kino-Diashow im Hauptmenü": "Cinema slideshow in the main menu", "Tag": "Day"});
+/* v1.69.5 */
+if(typeof EN!=="undefined")Object.assign(EN,{"Galagladi, Blubella und Alola-Raichu bekommen beim Aufstieg jetzt die Aufstiege ihrer eigenen Klasse statt der von Guardevoir, Giflor oder Raichu. Die Unterklasse aus Kirlia, Duflor oder Pikachu geht bei der Entwicklung auf die passende Unterklasse der neuen Klasse über. Pokémon in laufenden Spielständen werden automatisch umgestellt.": "Gallade, Bellossom and Alolan Raichu now get the ascensions of their own class instead of those of Gardevoir, Vileplume or Raichu. The subclass from Kirlia, Gloom or Pikachu carries over to the matching subclass of the new class when it evolves. Pokémon in running saves are switched over automatically.", "Wer ein Lauf-Ziel bricht, wird nicht mehr extra gefragt. Es erscheint nur noch kurz ein Hinweis. Bei den Pflichten im Wochenlauf bleibt die Nachfrage, weil der Lauf dann sofort endet.": "Breaking a run goal no longer asks for confirmation. Only a short notice appears. Weekly-run duties still ask, because the run ends at once.", "Eigene Aufstiege für Galagladi & Co.": "Own ascensions for Gallade & co.", "Neue Klasse": "New class", ". Wähle einen Aufstieg:": ". Choose an ascension:", "Als": "As"});
 
 /* ================================ CLOUD (Supabase) ================================
    Konten + Spielstände + globale Bestenliste. Ohne Netz läuft alles lokal weiter.
@@ -18955,7 +18959,7 @@ setTimeout(()=>aurTry(0),3000);
    Tagesherausforderung (gleicher Start für alle, ein gewerteter Versuch pro Tag),
    Geisterkämpfe (echte Teams anderer Spieler als Gegner), Live-Duell (Testphase, Raumcode).
    Ohne Netz bleibt alles lokal spielbar. Kein Werbe-/Tracking-Code, nur das eigene Supabase-Projekt. */
-const MP_VER="1.69.0",DUEL_HP=30;
+const MP_VER="1.69.5",DUEL_HP=30;
 /* Täglicher Run: Tageswechsel um 0 Uhr deutscher Zeit. Die Uhrzeit kommt beim Laden der Seite vom Server (falsche Geräte-Uhr egal),
    ohne Server zählt die Geräte-Uhr. Der Tag wird jedes Mal neu berechnet, ein Neustart der Seite holt also immer den aktuellen Tag. */
 const SRVT={off:0,ok:false};
@@ -19593,8 +19597,11 @@ addEventListener("pagehide",()=>autoSave("hide"));addEventListener("beforeunload
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")autoSave("hide");});
 
 /* ================================ VERSION & PATCHNOTES ================================ */
-const GAME_VER="1.69.0.7"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
+const GAME_VER="1.69.5"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
 const PATCH=[
+ {v:"1.69.5",d:"07.12.2026",t:"Eigene Aufstiege für Galagladi & Co.",items:[
+  ["merge", "Galagladi, Blubella und Alola-Raichu bekommen beim Aufstieg jetzt die Aufstiege ihrer eigenen Klasse statt der von Guardevoir, Giflor oder Raichu. Die Unterklasse aus Kirlia, Duflor oder Pikachu geht bei der Entwicklung auf die passende Unterklasse der neuen Klasse über. Pokémon in laufenden Spielständen werden automatisch umgestellt."],
+  ["check", "Wer ein Lauf-Ziel bricht, wird nicht mehr extra gefragt. Es erscheint nur noch kurz ein Hinweis. Bei den Pflichten im Wochenlauf bleibt die Nachfrage, weil der Lauf dann sofort endet."]]},
  {v:"1.69.0",d:"02.12.2026",t:"Kino-Diashow im Hauptmenü",items:[
   ["play", "Die Hintergrund-Diashow ist jetzt eine Kino-Diashow: Das Menü verschwindet, die Orte blenden weich ineinander über, die Kamera fährt langsam durch jede Szene und die Tageszeit wechselt mit. Dazu Glühwürmchen in der Nacht, goldene Funken und Lichtstrahlen in der Abenddämmerung und schmale Kinobalken. Zu finden unter Einstellungen → Spiel → Hintergrund-Diashow."],
   ["route", "Auch das automatische Wechseln des Menü-Hintergrunds und der Klick auf den Ortsnamen blenden jetzt weich über statt kurz schwarz."]]},
@@ -23739,7 +23746,8 @@ function lzOk(id){if(!S||!S.lz||!S.lz.ids.includes(id)||S.lz.ok[id]||S.lz.br[id]
 function lzWkEnd(id){if(!S||S.lzEnd||S.phase==="over"||S.tower)return;S.lzEnd=id||1;try{closeModal();}catch(e){}if(B&&!B.done){B.done=true;B.userPause=false;}try{$("result").classList.remove("show");$("vs").classList.remove("show");}catch(e){}if(typeof cineStop==="function")try{cineStop();}catch(e){}finish(false);}
 /* Nachfrage vor einem Schritt, der ein Ziel bricht. true = abgefangen (Aufrufer macht nichts) */
 function lzGuard(id,go){if(!lzOn(id))return false;const wk=lzWk(),G=LZ[id];
-  if(window.__autoPick||(typeof aiOn==="function"&&aiOn())){lzBreak(id);if(wk){setTimeout(()=>lzWkEnd(id),50);return true;}return false;}
+  /* v1.69.5: Lauf-Ziele brechen ohne Nachfrage (nur Hinweis unten), Pflicht-Ziele im Wochenlauf fragen weiter, weil der Lauf dann endet */
+  if(!wk||window.__autoPick||(typeof aiOn==="function"&&aiOn())){lzBreak(id);if(wk){setTimeout(()=>lzWkEnd(id),50);return true;}return false;}
   openModal(`<h2>${ic("close")} ${wk?"PFLICHT BRECHEN?":"ZIEL BRECHEN?"}</h2><div class="lzAsk"><span class="lzAskI">${ic(G.ic)}</span><div><b>${G.n}</b><small>${G.d}</small></div></div>
     <div class="lead">${wk?"Das bricht eine Pflicht der Wochen-Checkliste. <b>Der Wochenlauf endet dann sofort.</b>":`Damit brichst du dieses Lauf-Ziel. Als Champion gäbe es dafür <b style="color:var(--gem)">+${G.g}</b> Edelsteine.`}</div>
     <div class="rbtns" style="margin-top:14px"><button class="pri" id="lzNo">${ic("back")} Doch nicht</button><button class="btn" id="lzYes">${ic("close")} ${wk?"Lauf beenden":"Trotzdem"}</button></div>`,"narrow lzM",true);
@@ -24200,6 +24208,20 @@ mbShowStop=function(){if(!KD.on)return;KD.on=false;KD.shot=null;KD.tod=null;clea
   removeEventListener("pointerdown",KD.stop,true);removeEventListener("keydown",KD.stop,true);removeEventListener("pointermove",KD.stop,true);MBA.last=Date.now();try{menuFit();}catch(e){}};
 /* Teilchen nicht in andere Ansichten mitnehmen */
 (()=>{const _bs=menuBgStop;menuBgStop=function(){kdFxClear();const ov=$("kdFade");if(ov){ov.style.transition="none";ov.style.opacity="0";ov.classList.remove("on");}return _bs.apply(this,arguments);};})();
+
+/* ================================ v1.69.5 ================================
+   Zweig-Entwicklungen mit eigener Klasse (Kirlia → Galagladi, Duflor → Blubella, Pikachu → Alola-Raichu):
+   Die Unterklasse wird bei der 1. Fusion noch in der alten Linie gewählt. Entwickelt sich das Pokémon danach in einen Zweig mit eigener Linie,
+   geht die Unterklasse auf den gleichen Platz der neuen Linie über (a → a, b → b, c → c, Aufstiege genauso). So bekommt Galagladi die
+   Krieger-Aufstiege statt der Magier-Aufstiege von Guardevoir. Bestehende Pokémon werden beim Laden umgestellt. */
+function brSpecLk(u){const s=u&&SPECIES[u.sp];return s?(s.lk||(s.line&&s.line.k)):null;}
+function brSpecFix(u){try{if(!u||!u.spec||!u.spec.length||typeof LSPEC==="undefined")return null;const lk=brSpecLk(u);if(!lk||!LSPEC[lk])return null;
+    const s0=SPECS[u.spec[0]];if(!s0||!s0.line||s0.line===lk)return null;
+    const old=u.spec[0],out=[];for(const k of u.spec){const sk=SPECS[k];if(!sk||!sk.line||k.indexOf(sk.line+"_")!==0)break;const nk=lk+k.slice(sk.line.length);if(!SPECS[nk])break;out.push(nk);}
+    if(!out.length)return null;u.spec=out;if(out.length===1)u.brOld=old;else delete u.brOld;return old;}catch(e){return null;}}
+{const _fo=fuseOpts;fuseOpts=function(u){brSpecFix(u);return _fo.apply(this,arguments);};}
+{const _as=autoSpec;autoSpec=function(u){brSpecFix(u);return _as.apply(this,arguments);};}
+{const _mi=migrateItems;migrateItems=function(){const r=_mi.apply(this,arguments);try{if(S)for(const u of allUnits())brSpecFix(u);}catch(e){}return r;};}
 
 /* v1.39.0: Edelsteine pro Lauf gesenkt – mehr Läufe nötig */
 const GEM_RUN_MUL=.6;
