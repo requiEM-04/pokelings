@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokélings · Version 1 (26.10.2026)</title>
+<style>@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}</style>
+<style>
+:root{
+  --bg:#0f1424; --panel:#171e33; --panel2:#1f2843; --line:#2c3858; --text:#e9edf7; --muted:#8e9bbd;
+  --gold:#ffcf3f; --red:#ff5d6c; --green:#4fd48b; --blue:#5aa7ff; --accent:#ffcb05;
+  --t1:#9aa3b5; --t2:#4fd48b; --t3:#5aa7ff; --t4:#c27cff; --t5:#ffb020;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 600px at 50% -10%,#24305a 0%,var(--bg) 60%);color:var(--text);font-family:Nunito,system-ui,sans-serif;overflow-x:hidden;user-select:none}
+.pix{font-family:"Press Start 2P",monospace;letter-spacing:.5px}
+button{font-family:inherit;cursor:pointer}
+#app{max-width:1380px;margin:0 auto;padding:12px 16px 24px;display:flex;flex-direction:column;gap:10px}
+
+/* Top bar */
+#top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+#logo{font-size:16px;color:var(--accent);text-shadow:3px 3px 0 #2a4b9b;margin-right:6px}
+.stat{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800}
+.stat small{color:var(--muted);font-weight:700}
+#roundStat.boss{border-color:var(--t5);color:var(--t5)}
+.grow{flex:1}
+.btn{background:var(--panel2);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:800}
+.btn:hover{border-color:#4a5c8c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(#ff5d6c,#d63a4b);border-color:#ff8a95;color:#fff;font-size:16px;padding:12px 22px;box-shadow:0 4px 0 #8f2030}
+.btn.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #8f2030}
+.btn.on{border-color:var(--accent);color:var(--accent)}
+
+/* Layout */
+#main{display:grid;grid-template-columns:1fr 300px;gap:10px;align-items:start}
+@media (max-width:1050px){#main{grid-template-columns:1fr}}
+#left{display:flex;flex-direction:column;gap:10px;min-width:0}
+
+/* Field */
+#fieldWrap{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px}
+#field{position:relative;width:100%;aspect-ratio:2/1;border-radius:10px;overflow:hidden;
+  background:
+   linear-gradient(90deg,rgba(90,167,255,.10) 0 50%,rgba(255,93,108,.10) 50% 100%),
+   repeating-conic-gradient(#3f8f4a 0 25%,#46994f 0 50%) 0 0/25% 50%;
+}
+#grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(4,1fr)}
+.cell{border:1px solid rgba(0,0,0,.08)}
+.cell.mine.drop{background:rgba(255,255,255,.18);outline:2px dashed rgba(255,255,255,.7);outline-offset:-4px}
+#midline{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:rgba(255,255,255,.35)}
+#units,#fx{position:absolute;inset:0;pointer-events:none}
+#units .unit{pointer-events:auto}
+.fieldLabel{position:absolute;top:6px;font-size:9px;color:rgba(255,255,255,.75);text-shadow:1px 1px 0 #000;z-index:2}
+#lblMine{left:10px}#lblEnemy{right:10px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(10,14,28,.55);z-index:30;text-align:center}
+#banner.show{display:flex}
+#banner h2{margin:0;font-size:28px;text-shadow:4px 4px 0 #000}
+#banner p{margin:0;font-weight:800;font-size:16px}
+#timer{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:11px;background:rgba(0,0,0,.45);padding:5px 8px;border-radius:8px;z-index:3;display:none}
+
+/* Units */
+.unit{position:absolute;width:var(--cw,100px);height:var(--cw,100px);transform:translate(-50%,-50%);display:flex;align-items:flex-end;justify-content:center;cursor:grab;transition:filter .15s}
+.unit.battle{cursor:default;transition:none}
+.unit .spr{width:86%;height:86%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 4px 2px rgba(0,0,0,.35));pointer-events:none}
+.unit.mirror .spr{transform:scaleX(-1)}
+.unit .ph{width:62%;height:62%;margin-bottom:14%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:calc(var(--cw,100px)*.16);border:3px solid rgba(255,255,255,.7);text-shadow:1px 1px 0 #000}
+.unit .bars{position:absolute;top:2%;left:14%;right:14%;display:flex;flex-direction:column;gap:2px}
+.bar{height:6px;background:rgba(0,0,0,.55);border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;width:100%;background:var(--green);transition:width .12s}
+.bar.mana{height:4px}.bar.mana>i{background:#7cc6ff}
+.bar.shield>i{background:#e6eefc}
+.unit.enemy .bar.hp>i{background:var(--red)}
+.unit .stars{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);color:var(--gold);font-size:calc(var(--cw,100px)*.15);text-shadow:1px 1px 0 #000;line-height:1}
+.unit .lvl{position:absolute;bottom:3%;right:8%;font-size:8px;background:rgba(0,0,0,.6);padding:2px 4px;border-radius:4px}
+.unit.preview{opacity:.55;filter:grayscale(.35);cursor:help}
+.unit.dead{opacity:0;transition:opacity .5s}
+.unit.hit .spr{animation:hit .18s}
+.unit.cast .spr{animation:cast .4s}
+@keyframes hit{0%,100%{filter:none}50%{filter:brightness(3) drop-shadow(0 0 4px #fff)}}
+@keyframes cast{50%{filter:brightness(1.6) drop-shadow(0 0 10px #fff)}}
+.unit.sel{outline:3px solid var(--accent);outline-offset:-6px;border-radius:12px}
+.unit.evolve .spr{animation:evo 1s}
+@keyframes evo{0%{filter:brightness(1)}30%{filter:brightness(5)}60%{filter:brightness(5)}100%{filter:brightness(1)}}
+#ghost{position:fixed;z-index:100;pointer-events:none;width:90px;height:90px;transform:translate(-50%,-50%);opacity:.9}
+#ghost img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+
+/* FX */
+.proj{position:absolute;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px currentColor;background:currentColor}
+.pop{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:15px;text-shadow:1px 1px 0 #000,-1px -1px 0 #000;animation:pop .9s forwards;white-space:nowrap;z-index:5}
+.pop.small{font-size:11px}
+@keyframes pop{0%{opacity:0;margin-top:0}15%{opacity:1}100%{opacity:0;margin-top:-34px}}
+.ring{position:absolute;border-radius:50%;transform:translate(-50%,-50%);border:4px solid currentColor;animation:ring .45s forwards}
+@keyframes ring{from{opacity:.9;scale:.3}to{opacity:0;scale:1}}
+
+/* Bench */
+#benchWrap{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px}
+.secTitle{font-size:10px;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#bench{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.slot{position:relative;aspect-ratio:1;background:var(--panel2);border:2px dashed var(--line);border-radius:12px}
+.slot.drop{border-color:var(--accent);background:#2a3557}
+.slot .unit{left:50%;top:50%;width:100%;height:100%}
+
+/* Shop */
+#shopWrap{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px;position:relative}
+#shopRow{display:flex;gap:10px;align-items:stretch}
+#shop{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.card{position:relative;background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:6px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-height:150px;transition:transform .1s}
+.card:hover{transform:translateY(-3px)}
+.card.t1{border-color:var(--t1)}.card.t2{border-color:var(--t2)}.card.t3{border-color:var(--t3)}.card.t4{border-color:var(--t4)}.card.t5{border-color:var(--t5);box-shadow:0 0 16px rgba(255,176,32,.35)}
+.card.poor{opacity:.5}
+.card.empty{visibility:hidden}
+.card.merge{animation:glow 1.2s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 18px rgba(255,207,63,.75)}}
+.card .cimg{width:72px;height:72px;display:flex;align-items:center;justify-content:center}
+.card .cimg img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.card .cimg .ph{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.card .cname{font-weight:900;font-size:14px}
+.card .cost{position:absolute;top:6px;right:8px;color:var(--gold);font-weight:900}
+.card .mergeTag{position:absolute;top:6px;left:8px;font-size:10px;font-weight:900;color:var(--gold)}
+.types{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.tp{font-size:10px;font-weight:900;padding:2px 6px;border-radius:6px;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.45)}
+#shopSide{display:flex;flex-direction:column;gap:8px;width:170px}
+#shopSide .btn{width:100%}
+#sellZone{position:absolute;inset:0;border-radius:12px;background:rgba(255,93,108,.22);border:3px dashed var(--red);display:none;align-items:center;justify-content:center;font-size:14px;z-index:5}
+#sellZone.show{display:flex}
+#sellZone.drop{background:rgba(255,93,108,.4)}
+
+/* Side panel */
+#side{display:flex;flex-direction:column;gap:10px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px}
+#info .empty{color:var(--muted);font-size:13px}
+#info .head{display:flex;gap:10px;align-items:center}
+#info .head .pimg{width:80px;height:80px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--panel2);border-radius:10px}
+#info .head img{max-width:100%;max-height:100%;image-rendering:pixelated}
+#info h3{margin:0 0 4px;font-size:18px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px;margin-top:8px}
+.kv b{color:var(--muted);font-weight:700}
+.matchup{margin-top:8px;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.matchup .row{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.matchup .row>span:first-child{color:var(--muted);width:70px;font-weight:700}
+.evo{margin-top:8px;font-size:12px;color:var(--gold);font-weight:800}
+.syn{display:flex;align-items:center;gap:6px;font-size:12px;padding:4px 0;border-bottom:1px solid var(--line)}
+.syn:last-child{border-bottom:0}
+.syn .cnt{font-weight:900;width:34px;text-align:center;border-radius:6px;padding:2px 0;background:var(--panel2)}
+.syn.active .cnt{background:var(--gold);color:#222}
+.syn .desc{color:var(--muted)}
+.syn.active .desc{color:var(--text)}
+.emb{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:4px 0}
+.emb .ico{font-size:18px;line-height:1}
+#log{max-height:150px;overflow:auto;font-size:12px;color:var(--muted)}
+#log div{padding:2px 0}
+
+/* Modal */
+#modal{position:fixed;inset:0;background:rgba(5,8,18,.75);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+#modal.show{display:flex}
+#modalBox{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:20px;max-width:760px;width:100%;max-height:90vh;overflow:auto}
+#modalBox h2{margin:0 0 12px;font-size:16px;color:var(--accent)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.choice{background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;text-align:left;color:var(--text)}
+.choice:hover{border-color:var(--accent)}
+.choice .ico{font-size:28px}
+.choice h4{margin:6px 0 4px;font-size:15px}
+.choice p{margin:0;font-size:13px;color:var(--muted)}
+.help p,.help li{font-size:14px;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222b48;border:2px solid var(--accent);color:var(--text);padding:10px 16px;border-radius:12px;font-weight:800;z-index:150;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.show{opacity:1}
+@media (max-width:700px){
+  #shop{grid-template-columns:repeat(3,1fr)}
+  #shopRow{flex-direction:column}
+  #shopSide{width:100%;flex-direction:row}
+  #bench{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <div id="logo" class="pix">POKÉLINGS</div>
+    <div class="stat" id="roundStat"><small>Runde</small> <span id="sRound">1</span>/20</div>
+    <div class="stat"><small>Leben</small> <span id="sHearts">❤ 10</span></div>
+    <div class="stat"><small>Geld</small> <span id="sGold" style="color:var(--gold)">₽ 0</span></div>
+    <div class="stat"><small>Team</small> <span id="sTeam">0/3</span></div>
+    <div class="grow"></div>
+    <button class="btn" id="btnSpeed" title="Kampfgeschwindigkeit">Tempo 1×</button>
+    <button class="btn" id="btnHelp">? Regeln</button>
+    <button class="btn" id="btnRestart">Neustart</button>
+  </div>
+
+  <div id="main">
+    <div id="left">
+      <div id="fieldWrap">
+        <div id="field">
+          <div id="grid"></div>
+          <div id="midline"></div>
+          <div class="fieldLabel pix" id="lblMine">DEIN TEAM</div>
+          <div class="fieldLabel pix" id="lblEnemy">GEGNER</div>
+          <div id="timer" class="pix">45</div>
+          <div id="units"></div>
+          <div id="fx"></div>
+          <div id="banner"><h2 class="pix" id="bannerTitle"></h2><p id="bannerText"></p><button class="btn primary" id="bannerBtn">Weiter</button></div>
+        </div>
+      </div>
+
+      <div id="benchWrap">
+        <div class="secTitle pix"><span>BANK</span><span style="font-family:Nunito;font-size:12px">Ziehen zum Platzieren · 2 gleiche = Entwicklung</span></div>
+        <div id="bench"></div>
+      </div>
+
+      <div id="shopWrap">
+        <div class="secTitle pix"><span>SHOP</span><span id="oddsTxt" style="font-family:Nunito;font-size:12px"></span></div>
+        <div id="shopRow">
+          <div id="shop"></div>
+          <div id="shopSide">
+            <button class="btn" id="btnReroll">↻ Neu würfeln (₽1)</button>
+            <button class="btn" id="btnLock">🔓 Shop sperren</button>
+            <button class="btn primary" id="btnFight">Kampf!</button>
+          </div>
+        </div>
+        <div id="sellZone" class="pix">VERKAUFEN</div>
+      </div>
+    </div>
+
+    <div id="side">
+      <div class="panel" id="info"><div class="empty">Klicke auf ein Pokémon, um Werte, Typen und Schwächen zu sehen.</div></div>
+      <div class="panel"><div class="secTitle pix">SYNERGIEN</div><div id="syns"></div></div>
+      <div class="panel"><div class="secTitle pix">ORDEN</div><div id="embs"></div></div>
+      <div class="panel"><div class="secTitle pix">LOG</div><div id="log"></div></div>
+    </div>
+  </div>
+</div>
+<div id="modal"><div id="modalBox"></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ============================== DATEN ============================== */
+const TYPES={normal:["Normal","#9a9a7a"],fire:["Feuer","#ee8130"],water:["Wasser","#6390f0"],electric:["Elektro","#e6bf1f"],grass:["Pflanze","#62b83a"],ice:["Eis","#5ec8c4"],fighting:["Kampf","#c22e28"],poison:["Gift","#a33ea1"],ground:["Boden","#c9a24a"],flying:["Flug","#8f76e6"],psychic:["Psycho","#f95587"],bug:["Käfer","#a6b91a"],rock:["Gestein","#b6a136"],ghost:["Geist","#735797"],dragon:["Drache","#6f35fc"],dark:["Unlicht","#705746"],steel:["Stahl","#9a9ab8"],fairy:["Fee","#d685ad"]};
+const CHART={
+ normal:{rock:.5,ghost:0,steel:.5},
+ fire:{fire:.5,water:.5,grass:2,ice:2,bug:2,rock:.5,dragon:.5,steel:2},
+ water:{fire:2,water:.5,grass:.5,ground:2,rock:2,dragon:.5},
+ electric:{water:2,electric:.5,grass:.5,ground:0,flying:2,dragon:.5},
+ grass:{fire:.5,water:2,grass:.5,poison:.5,ground:2,flying:.5,bug:.5,rock:2,dragon:.5,steel:.5},
+ ice:{fire:.5,water:.5,grass:2,ice:.5,ground:2,flying:2,dragon:2,steel:.5},
+ fighting:{normal:2,ice:2,poison:.5,flying:.5,psychic:.5,bug:.5,rock:2,ghost:0,dark:2,steel:2,fairy:.5},
+ poison:{grass:2,poison:.5,ground:.5,rock:.5,ghost:.5,steel:0,fairy:2},
+ ground:{fire:2,electric:2,grass:.5,poison:2,flying:0,bug:.5,rock:2,steel:2},
+ flying:{electric:.5,grass:2,fighting:2,bug:2,rock:.5,steel:.5},
+ psychic:{fighting:2,poison:2,psychic:.5,dark:0,steel:.5},
+ bug:{fire:.5,grass:2,fighting:.5,poison:.5,flying:.5,psychic:2,ghost:.5,dark:2,steel:.5,fairy:.5},
+ rock:{fire:2,ice:2,fighting:.5,ground:.5,flying:2,bug:2,steel:.5},
+ ghost:{normal:0,psychic:2,ghost:2,dark:.5},
+ dragon:{dragon:2,steel:.5,fairy:0},
+ dark:{fighting:.5,psychic:2,ghost:2,dark:.5,fairy:.5},
+ steel:{fire:.5,water:.5,electric:.5,ice:2,rock:2,steel:.5,fairy:2},
+ fairy:{fire:.5,fighting:2,poison:.5,dragon:2,dark:2,steel:.5}
+};
+function eff(atk,defTypes){let m=1;for(const d of defTypes){const v=CHART[atk][d];if(v!==undefined)m*=v;}return m;}
+
+// role: melee/ranged · sp: Spezialattacke (aoe|burst|heal|shield)
+// stages: [id, Name, Typen, Attacke, AngriffsTyp?]
+const LINES=[
+ {k:"taubsi",tier:1,role:"melee",sp:"burst",b:[420,42,18,1.05],fly:1,atk:"flying",stages:[[16,"Taubsi",["normal","flying"],"Windstoß"],[17,"Tauboga",["normal","flying"],"Flügelschlag"],[18,"Tauboss",["normal","flying"],"Orkan"]]},
+ {k:"kleinstein",tier:1,role:"melee",sp:"shield",b:[600,34,40,.7],atk:"rock",stages:[[74,"Kleinstein",["rock","ground"],"Steinwurf"],[75,"Georok",["rock","ground"],"Steinhagel"],[76,"Geowaz",["rock","ground"],"Steinkante"]]},
+ {k:"machollo",tier:1,role:"melee",sp:"burst",b:[520,50,25,.85],atk:"fighting",stages:[[66,"Machollo",["fighting"],"Karateschlag"],[67,"Maschock",["fighting"],"Kreuzhieb"],[68,"Machomei",["fighting"],"Wuchtschlag"]]},
+ {k:"piepi",tier:1,role:"ranged",range:3,sp:"heal",b:[400,30,20,.8],atk:"fairy",stages:[[35,"Piepi",["fairy"],"Zauberschein"],[36,"Pixi",["fairy"],"Mondgewalt"]]},
+ {k:"sandan",tier:1,role:"melee",sp:"aoe",b:[500,44,35,.8],atk:"ground",stages:[[27,"Sandan",["ground"],"Sandwirbel"],[28,"Sandamer",["ground"],"Erdbeben"]]},
+ {k:"pichu",tier:2,role:"ranged",range:3,sp:"aoe",b:[380,48,15,1.1],atk:"electric",stages:[[172,"Pichu",["electric"],"Donnerschock"],[25,"Pikachu",["electric"],"Donnerblitz"],[26,"Raichu",["electric"],"Donner"]]},
+ {k:"bisasam",tier:2,role:"ranged",range:2.5,sp:"heal",b:[500,38,28,.8],atk:"grass",stages:[[1,"Bisasam",["grass","poison"],"Rankenhieb"],[2,"Bisaknosp",["grass","poison"],"Rasierblatt"],[3,"Bisaflor",["grass","poison"],"Solarstrahl"]]},
+ {k:"glumanda",tier:2,role:"ranged",range:2.5,sp:"aoe",b:[430,50,20,.9],atk:"fire",stages:[[4,"Glumanda",["fire"],"Glut"],[5,"Glutexo",["fire"],"Flammenwurf"],[6,"Glurak",["fire","flying"],"Feuersturm"]]},
+ {k:"schiggy",tier:2,role:"melee",sp:"shield",b:[560,40,38,.8],atk:"water",stages:[[7,"Schiggy",["water"],"Aquaknarre"],[8,"Schillok",["water"],"Aquawelle"],[9,"Turtok",["water"],"Hydropumpe"]]},
+ {k:"quapsel",tier:2,role:"melee",sp:"burst",b:[500,46,28,.9],atk:"water",stages:[[60,"Quapsel",["water"],"Blubber"],[61,"Quaputi",["water"],"Aquaknarre"],[62,"Quappo",["water","fighting"],"Kreuzhieb","fighting"]]},
+ {k:"abra",tier:3,role:"ranged",range:3.2,sp:"aoe",b:[360,62,14,.75],atk:"psychic",stages:[[63,"Abra",["psychic"],"Konfusion"],[64,"Kadabra",["psychic"],"Psychokinese"],[65,"Simsala",["psychic"],"Psychoschock"]]},
+ {k:"nebulak",tier:3,role:"ranged",range:3,sp:"burst",b:[380,56,16,.85],atk:"ghost",stages:[[92,"Nebulak",["ghost","poison"],"Schlecker"],[93,"Alpollo",["ghost","poison"],"Nachtnebel"],[94,"Gengar",["ghost","poison"],"Spukball"]]},
+ {k:"magnetilo",tier:3,role:"ranged",range:3,sp:"aoe",b:[450,50,40,.8],atk:"electric",stages:[[81,"Magnetilo",["electric","steel"],"Donnerschock"],[82,"Magneton",["electric","steel"],"Lichtkanone","steel"],[462,"Magnezone",["electric","steel"],"Blitzkanone"]]},
+ {k:"fukano",tier:3,role:"melee",sp:"burst",b:[560,56,28,.95],atk:"fire",stages:[[58,"Fukano",["fire"],"Feuerzahn"],[59,"Arkani",["fire"],"Flammenblitz"]]},
+ {k:"jurob",tier:3,role:"ranged",range:2.5,sp:"aoe",b:[560,44,32,.8],atk:"ice",stages:[[86,"Jurob",["water"],"Aquawelle","water"],[87,"Jugong",["water","ice"],"Blizzard"]]},
+ {k:"dratini",tier:4,role:"melee",sp:"burst",b:[560,60,30,.9],atk:"dragon",stages:[[147,"Dratini",["dragon"],"Drachenwut"],[148,"Dragonir",["dragon"],"Drachenklaue"],[149,"Dragoran",["dragon","flying"],"Wutanfall"]]},
+ {k:"mampfaxo",tier:4,role:"melee",sp:"shield",b:[900,50,45,.6],atk:"normal",stages:[[446,"Mampfaxo",["normal"],"Bodycheck"],[143,"Relaxo",["normal"],"Gigastoß"]]},
+ {k:"onix",tier:4,role:"melee",sp:"shield",b:[800,40,70,.6],atk:"rock",stages:[[95,"Onix",["rock","ground"],"Steinkante"],[208,"Stahlos",["steel","ground"],"Eisenschweif","steel"]]},
+ {k:"lapras",tier:4,role:"ranged",range:2.5,sp:"aoe",b:[1000,62,45,.8],atk:"ice",stages:[[131,"Lapras",["water","ice"],"Eisstrahl"]]},
+ {k:"arktos",tier:5,leg:1,role:"ranged",range:3,sp:"aoe",b:[1500,90,60,.8],fly:1,atk:"ice",stages:[[144,"Arktos",["ice","flying"],"Blizzard"]]},
+ {k:"zapdos",tier:5,leg:1,role:"ranged",range:3,sp:"aoe",b:[1400,100,50,.9],fly:1,atk:"electric",stages:[[145,"Zapdos",["electric","flying"],"Donner"]]},
+ {k:"lavados",tier:5,leg:1,role:"ranged",range:3,sp:"aoe",b:[1400,105,50,.85],fly:1,atk:"fire",stages:[[146,"Lavados",["fire","flying"],"Hitzekoller"]]},
+ {k:"mewtu",tier:5,leg:1,role:"ranged",range:3.5,sp:"burst",b:[1600,125,55,.9],atk:"psychic",stages:[[150,"Mewtu",["psychic"],"Psystrahl"]]},
+ {k:"mew",tier:5,leg:1,role:"ranged",range:3,sp:"heal",b:[1500,95,60,.9],atk:"psychic",stages:[[151,"Mew",["psychic"],"Psychokinese"]]}
+];
+const COST={1:1,2:2,3:3,4:4,5:6};
+const SPECIES={};
+for(const L of LINES){L.stages.forEach((s,i)=>{SPECIES[s[0]]={id:s[0],name:s[1],types:s[2],move:s[3],atk:s[4]||L.atk,line:L,stage:i,next:L.stages[i+1]?L.stages[i+1][0]:null};});}
+const STAGE_HP=[1,1.8,3.1],STAGE_DEF=[1,1.35,1.75];
+const SP_DESC={aoe:"Flächenangriff: 160 % Schaden am Ziel, 70 % an Gegnern in der Nähe",burst:"Volltreffer: 260 % Schaden gegen ein Ziel",heal:"Heilt den schwächsten Verbündeten um 220 % ANG",shield:"Schild über 25 % der KP und 140 % Schaden"};
+
+const SYN={
+ fire:{kind:"atk",v:.2,d:"Feuer-Pokémon +{v}% Angriff"},
+ water:{kind:"hp",v:.2,d:"Wasser-Pokémon +{v}% KP"},
+ grass:{kind:"regen",v:.015,d:"Pflanzen-Pokémon regenerieren {v}% KP/s"},
+ electric:{kind:"as",v:.2,d:"Elektro-Pokémon +{v}% Angriffstempo"},
+ psychic:{kind:"mana",v:30,d:"Psycho-Pokémon starten mit +{v} Energie",raw:1},
+ fighting:{kind:"atk",v:.2,d:"Kampf-Pokémon +{v}% Angriff"},
+ rock:{kind:"def",v:.3,d:"Gestein-Pokémon +{v}% Verteidigung"},
+ ground:{kind:"def",v:.3,d:"Boden-Pokémon +{v}% Verteidigung"},
+ steel:{kind:"def",v:.3,d:"Stahl-Pokémon +{v}% Verteidigung"},
+ ghost:{kind:"dodge",v:.15,d:"Geist-Pokémon weichen {v}% der Treffer aus"},
+ dragon:{kind:"both",v:.15,d:"Drachen +{v}% KP und Angriff"},
+ flying:{kind:"as",v:.15,d:"Flug-Pokémon +{v}% Angriffstempo"},
+ fairy:{kind:"heal",v:.3,d:"Fee-Heilung +{v}%"},
+ normal:{kind:"hp",v:.2,d:"Normal-Pokémon +{v}% KP"},
+ ice:{kind:"atk",v:.2,d:"Eis-Pokémon +{v}% Angriff"},
+ poison:{kind:"poison",v:.02,d:"Gift-Treffer vergiften: {v}% max. KP/s für 3 s"}
+};
+const EMBLEMS=[
+ {id:"leftovers",ico:"🍎",n:"Überreste",d:"Alle deine Pokémon regenerieren 1,5 % KP pro Sekunde."},
+ {id:"band",ico:"🎗️",n:"Wahlband",d:"+20 % Angriff für das ganze Team."},
+ {id:"claw",ico:"🦅",n:"Flinkklaue",d:"+20 % Angriffstempo für das ganze Team."},
+ {id:"focus",ico:"🥋",n:"Fokusgurt",d:"Jedes Pokémon überlebt einmal pro Kampf einen K.O.-Treffer mit 1 KP."},
+ {id:"shell",ico:"🔔",n:"Muschelglocke",d:"Deine Pokémon heilen sich um 15 % des verursachten Schadens."},
+ {id:"expert",ico:"🎯",n:"Expertengurt",d:"Sehr effektive Treffer machen +35 % Schaden."},
+ {id:"amulet",ico:"🪙",n:"Münzamulett",d:"+2 ₽ Einkommen pro Runde."},
+ {id:"slot",ico:"🎒",n:"Großer Rucksack",d:"+1 Platz für dein Team auf dem Feld."},
+ {id:"candy",ico:"🍬",n:"Sonderbonbon",d:"Ein zufälliges entwickelbares Pokémon deines Teams entwickelt sich sofort.",once:1},
+ {id:"vest",ico:"🦺",n:"Offensivweste",d:"+25 % KP für das ganze Team."}
+];
+const BOSSES={
+ 5:{name:"Arenaleiter Rocko",units:[[95,0,4,1,1.25],[75,0,4,2,1],[74,0,5,0,1],[27,0,5,3,1],[35,0,6,1,1]]},
+ 10:{name:"Legendär: Arktos",units:[[144,0,6,1,1.15],[87,0,6,2,1],[17,0,4,0,1],[9,0,4,2,1],[75,0,4,3,1],[64,0,7,3,1]]},
+ 15:{name:"Legendäre Vögel: Zapdos & Lavados",units:[[145,0,6,0,1.1],[146,0,6,3,1.1],[59,0,4,1,1.1],[26,0,7,2,1.1],[68,0,4,2,1.1],[148,0,5,1,1.1],[62,0,5,3,1.1]]},
+ 20:{name:"Finale: Mewtu",units:[[150,1,7,1,1.4],[151,0,7,2,1.2],[149,0,4,1,1.25],[6,0,6,0,1.25],[9,0,4,2,1.25],[3,0,6,3,1.25],[94,0,7,0,1.25],[143,0,5,2,1.25]]}
+};
+const REWARD_ROUNDS=[2,5,7,10,12,15,17];
+const ODDS=[[1,[100,0,0,0,0]],[3,[70,30,0,0,0]],[5,[50,35,15,0,0]],[8,[35,35,25,5,0]],[11,[25,30,30,13,2]],[14,[18,25,32,20,5]],[17,[12,20,33,27,8]]];
+const FIGHT_TIME=45;
+const DMG=1.9;
+
+/* ============================== SPRITES ============================== */
+const SPR_URLS=id=>[
+ `sprites/${id}.gif`,
+ `sprites/${id}.png`
+];
+const sprOk={};
+function spriteEl(id,cls){
+  const sp=SPECIES[id];
+  if(sprOk[id]==="ph") return phEl(sp,cls);
+  const img=document.createElement("img");img.className=cls||"spr";img.alt=sp.name;img.draggable=false;
+  const urls=SPR_URLS(id);let i=sprOk[id]!==undefined?sprOk[id]:0;
+  img.src=urls[i];
+  img.onload=()=>{sprOk[id]=i;};
+  img.onerror=()=>{i++;if(i<urls.length){img.src=urls[i];}else{sprOk[id]="ph";img.replaceWith(phEl(sp,cls));}};
+  return img;
+}
+function phEl(sp,cls){const d=document.createElement("div");d.className="ph";d.style.background=TYPES[sp.types[0]][1];d.textContent=sp.name.slice(0,2);return d;}
+function typePills(types){return `<div class="types">${types.map(t=>`<span class="tp" style="background:${TYPES[t][1]}">${TYPES[t][0]}</span>`).join("")}</div>`;}
+
+/* ============================== STATE ============================== */
+let S, uidC=1;
+const $=id=>document.getElementById(id);
+function newState(){
+  return {round:1,hearts:10,gold:6,board:{},bench:Array(8).fill(null),shop:[],locked:false,emblems:[],phase:"shop",enemies:[],log:[],streak:0,wins:0};
+}
+function mkUnit(sp,stars=0){return {uid:uidC++,sp,stars};}
+function capFor(){return Math.min(9,2+Math.ceil(S.round/2)+(S.emblems.filter(e=>e==="slot").length));}
+function boardUnits(){return Object.values(S.board);}
+function allUnits(){return [...boardUnits(),...S.bench.filter(Boolean)];}
+function unitCost(u){const sp=SPECIES[u.sp];return COST[sp.line.tier]*Math.pow(2,sp.stage)*Math.pow(2,u.stars);}
+function oddsFor(r){let o=ODDS[0][1];for(const [from,arr] of ODDS){if(r>=from)o=arr;}return o;}
+function rnd(a,b){return a+Math.random()*(b-a);}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+/* ============================== STATS ============================== */
+function baseStats(u){
+  const sp=SPECIES[u.sp],L=sp.line,st=sp.stage;
+  const tierMul=L.leg?1:(1+.12*(L.tier-1));
+  const starMul=1+.6*u.stars;
+  return {
+    hp:Math.round(L.b[0]*STAGE_HP[st]*tierMul*starMul),
+    atk:Math.round(L.b[1]*STAGE_HP[st]*tierMul*starMul),
+    def:Math.round(L.b[2]*STAGE_DEF[st]*(1+.2*u.stars)),
+    as:L.b[3],range:L.role==="melee"?1.15:L.range,move:L.fly?2.3:1.8
+  };
+}
+function synergyCounts(units){
+  const lines={};for(const u of units){const sp=SPECIES[u.sp];for(const t of sp.types){(lines[t]=lines[t]||new Set()).add(sp.line.k);}}
+  const out={};for(const t in lines)out[t]=lines[t].size;return out;
+}
+function synLevel(c){return c>=4?2:c>=2?1:0;}
+
+/* ============================== RENDER ============================== */
+function buildGrid(){
+  const g=$("grid");g.innerHTML="";
+  for(let y=0;y<4;y++)for(let x=0;x<8;x++){const c=document.createElement("div");c.className="cell"+(x<4?" mine":"");c.dataset.x=x;c.dataset.y=y;g.appendChild(c);}
+  const b=$("bench");b.innerHTML="";
+  for(let i=0;i<8;i++){const s=document.createElement("div");s.className="slot";s.dataset.bench=i;b.appendChild(s);}
+}
+function sizeField(){const f=$("field");const cw=f.clientWidth/8;f.style.setProperty("--cw",cw+"px");document.querySelectorAll(".slot").forEach(s=>s.style.setProperty("--cw",s.clientWidth+"px"));}
+function unitEl(u,side,opts={}){
+  const sp=SPECIES[u.sp];
+  const el=document.createElement("div");el.className="unit "+side+(side==="mine"?" mirror":"");el.dataset.uid=u.uid;
+  el.appendChild(spriteEl(u.sp));
+  const bars=document.createElement("div");bars.className="bars";
+  bars.innerHTML=opts.battle?`<div class="bar shield" style="display:none"><i style="width:0"></i></div><div class="bar hp"><i></i></div><div class="bar mana"><i style="width:0"></i></div>`:"";
+  el.appendChild(bars);
+  if(u.stars){const s=document.createElement("div");s.className="stars";s.textContent="★".repeat(u.stars);el.appendChild(s);}
+  return el;
+}
+function pos(el,x,y){el.style.left=((x+.5)/8*100)+"%";el.style.top=((y+.5)/4*100)+"%";}
+let selUid=null;
+function render(){
+  $("sRound").textContent=S.round;
+  $("roundStat").classList.toggle("boss",!!BOSSES[S.round]);
+  $("sHearts").textContent="❤ "+S.hearts;
+  $("sGold").textContent="₽ "+S.gold;
+  $("sTeam").textContent=boardUnits().length+"/"+capFor();
+  $("sTeam").style.color=boardUnits().length>=capFor()?"var(--gold)":"";
+  const shopPhase=S.phase==="shop";
+  $("btnFight").disabled=!shopPhase||boardUnits().length===0;
+  $("btnReroll").disabled=!shopPhase||S.gold<1;
+  $("btnLock").textContent=S.locked?"🔒 Gesperrt":"🔓 Shop sperren";$("btnLock").classList.toggle("on",S.locked);
+  const o=oddsFor(S.round);$("oddsTxt").textContent="Chancen: "+o.map((v,i)=>v?`T${i+1} ${v}%`:"").filter(Boolean).join(" · ");
+  if(shopPhase){
+    const layer=$("units");layer.innerHTML="";
+    for(const k in S.board){const [x,y]=k.split(",").map(Number);const u=S.board[k];const el=unitEl(u,"mine");pos(el,x,y);if(u.uid===selUid)el.classList.add("sel");layer.appendChild(el);}
+    for(const e of S.enemies){const el=unitEl(e,"enemy");el.classList.add("preview");pos(el,e.x,e.y);el.dataset.enemy=1;layer.appendChild(el);}
+    document.querySelectorAll(".slot").forEach((s,i)=>{s.innerHTML="";const u=S.bench[i];if(u){const el=unitEl(u,"mine");if(u.uid===selUid)el.classList.add("sel");s.appendChild(el);}});
+  }
+  renderShop();renderSyn();renderEmb();sizeField();
+}
+function renderShop(){
+  const sh=$("shop");sh.innerHTML="";
+  const owned={};for(const u of allUnits())if(u.stars===0)owned[u.sp]=(owned[u.sp]||0)+1;
+  S.shop.forEach((id,i)=>{
+    const c=document.createElement("div");
+    if(id==null){c.className="card empty";sh.appendChild(c);return;}
+    const sp=SPECIES[id],cost=COST[sp.line.tier];
+    c.className=`card t${sp.line.tier}`+(S.gold<cost?" poor":"")+(owned[id]?" merge":"");
+    c.innerHTML=`<div class="cost">₽${cost}</div>${owned[id]?`<div class="mergeTag">×${owned[id]} ⇧</div>`:""}<div class="cimg"></div><div class="cname">${sp.name}</div>${typePills(sp.types)}`;
+    c.querySelector(".cimg").appendChild(spriteEl(id,""));
+    c.onclick=()=>buy(i);
+    c.onmouseenter=()=>showInfo({sp:id,stars:0},"shop");
+    sh.appendChild(c);
+  });
+}
+function renderSyn(){
+  const counts=synergyCounts(boardUnits());
+  const keys=Object.keys(counts).filter(t=>SYN[t]).sort((a,b)=>counts[b]-counts[a]);
+  $("syns").innerHTML=keys.length?keys.map(t=>{const c=counts[t],lv=synLevel(c),s=SYN[t];const v=s.raw?s.v*Math.max(lv,1):Math.round(s.v*100*Math.max(lv,1)*10)/10;
+    return `<div class="syn ${lv?"active":""}"><span class="cnt">${c}/${c>=2?4:2}</span><span class="tp" style="background:${TYPES[t][1]}">${TYPES[t][0]}</span><span class="desc">${s.d.replace("{v}",v)}</span></div>`;}).join(""):`<div class="empty" style="color:var(--muted);font-size:12px">Stelle 2 verschiedene Pokémon eines Typs auf, um Boni zu aktivieren (4 = doppelt).</div>`;
+}
+function renderEmb(){
+  $("embs").innerHTML=S.emblems.length?S.emblems.map(id=>{const e=EMBLEMS.find(x=>x.id===id);return `<div class="emb"><span class="ico">${e.ico}</span><div><b>${e.n}</b><br><span style="color:var(--muted)">${e.d}</span></div></div>`;}).join(""):`<div style="color:var(--muted);font-size:12px">Gewinne Runde 2, 5, 7, 10, 12, 15 und 17, um Orden zu wählen.</div>`;
+}
+function matchupHtml(types){
+  const w4=[],w2=[],r=[],im=[];
+  for(const t in TYPES){const m=eff(t,types);if(m===0)im.push(t);else if(m>=4)w4.push(t);else if(m>=2)w2.push(t);else if(m<1)r.push(t);}
+  const row=(lab,arr)=>arr.length?`<div class="row"><span>${lab}</span>${arr.map(t=>`<span class="tp" style="background:${TYPES[t][1]}">${TYPES[t][0]}</span>`).join("")}</div>`:"";
+  return `<div class="matchup">${row("Schwach ×4",w4)}${row("Schwach ×2",w2)}${row("Resistent",r)}${row("Immun",im)}</div>`;
+}
+function showInfo(u,ctx){
+  const sp=SPECIES[u.sp],st=baseStats(u),L=sp.line;
+  const strong=Object.keys(TYPES).filter(t=>CHART[sp.atk][t]===2);
+  const noEff=Object.keys(TYPES).filter(t=>CHART[sp.atk][t]===0);
+  let evo="";
+  if(sp.next)evo=`2× ${sp.name} → ${SPECIES[sp.next].name}`;else if(u.stars<2)evo=`2× ${sp.name}${u.stars?" "+"★".repeat(u.stars):""} → ${"★".repeat(u.stars+1)} (+60 % Werte)`;else evo="Maximale Stufe erreicht";
+  const box=$("info");
+  box.innerHTML=`<div class="head"><div class="pimg"></div><div><h3>${sp.name} ${u.stars?`<span style="color:var(--gold)">${"★".repeat(u.stars)}</span>`:""}</h3>${typePills(sp.types)}<div style="font-size:12px;color:var(--muted);margin-top:4px">${L.leg?"Legendär · ":""}Stufe ${L.tier} · ${L.role==="melee"?"Nahkampf":"Fernkampf"}${ctx==="enemy"?" · Gegner":""}</div></div></div>
+   <div class="kv"><b>KP</b><span>${st.hp}</span><b>Angriff</b><span>${st.atk}</span><b>Verteidigung</b><span>${st.def}</span><b>Tempo</b><span>${st.as.toFixed(2)} /s</span><b>Reichweite</b><span>${st.range}</span>
+   <b>Attacke</b><span>${sp.move} <span class="tp" style="background:${TYPES[sp.atk][1]}">${TYPES[sp.atk][0]}</span></span><b>Spezial</b><span>${SP_DESC[L.sp]}</span>
+   ${strong.length?`<b>Stark gegen</b><span>${strong.map(t=>TYPES[t][0]).join(", ")}</span>`:""}${noEff.length?`<b>Wirkungslos</b><span>${noEff.map(t=>TYPES[t][0]).join(", ")}</span>`:""}</div>
+   ${matchupHtml(sp.types)}${ctx!=="enemy"?`<div class="evo">${evo}</div>`:""}${ctx==="own"?`<div style="font-size:12px;color:var(--muted);margin-top:6px">Verkaufswert: ₽${unitCost(u)} · zum Verkaufen in den Shop ziehen</div>`:""}`;
+  box.querySelector(".pimg").appendChild(spriteEl(u.sp,""));
+}
+
+/* ============================== SHOP ============================== */
+function rollShop(){
+  const o=oddsFor(S.round);
+  S.shop=[];
+  for(let i=0;i<5;i++){
+    let r=Math.random()*100,tier=1;for(let t=0;t<5;t++){if(r<o[t]){tier=t+1;break;}r-=o[t];}
+    const pool=LINES.filter(L=>L.tier===tier);
+    S.shop.push(pick(pool).stages[0][0]);
+  }
+}
+function buy(i){
+  if(S.phase!=="shop")return;
+  const id=S.shop[i];if(id==null)return;const cost=COST[SPECIES[id].line.tier];
+  if(S.gold<cost){toast("Nicht genug Geld");return;}
+  const u=mkUnit(id);
+  const free=S.bench.indexOf(null);
+  if(free>=0){S.bench[free]=u;}
+  else{
+    const twin=allUnits().find(x=>x.sp===id&&x.stars===0);
+    if(!twin){toast("Bank ist voll");return;}
+    evolveUnit(twin);
+    S.gold-=cost;S.shop[i]=null;checkMerges();render();return;
+  }
+  S.gold-=cost;S.shop[i]=null;
+  checkMerges();render();
+}
+function locate(u){
+  for(const k in S.board)if(S.board[k]===u)return {where:"board",k};
+  const i=S.bench.indexOf(u);if(i>=0)return {where:"bench",i};return null;
+}
+function removeUnit(u){const l=locate(u);if(!l)return;if(l.where==="board")delete S.board[l.k];else S.bench[l.i]=null;}
+const evolvedUids=new Set();
+function evolveUnit(u){
+  const sp=SPECIES[u.sp];
+  if(sp.next){u.sp=sp.next;u.stars=0;toast(`${sp.name} entwickelt sich zu ${SPECIES[u.sp].name}!`);addLog(`✨ ${sp.name} → ${SPECIES[u.sp].name}`);}
+  else{u.stars++;toast(`${sp.name} steigt auf ${"★".repeat(u.stars)}!`);addLog(`⭐ ${sp.name} ${"★".repeat(u.stars)}`);}
+  evolvedUids.add(u.uid);
+}
+function canMerge(u){const sp=SPECIES[u.sp];return !!sp.next||u.stars<2;}
+function checkMerges(){
+  let changed=true;
+  while(changed){
+    changed=false;
+    const groups={};
+    for(const u of allUnits()){if(!canMerge(u))continue;const k=u.sp+"_"+u.stars;(groups[k]=groups[k]||[]).push(u);}
+    for(const k in groups){
+      const g=groups[k];if(g.length<2)continue;
+      g.sort((a,b)=>(locate(a).where==="board"?0:1)-(locate(b).where==="board"?0:1));
+      const keep=g[0],eat=g[1];removeUnit(eat);evolveUnit(keep);changed=true;break;
+    }
+  }
+}
+function sell(u){S.gold+=unitCost(u);addLog(`💰 ${SPECIES[u.sp].name} verkauft (+₽${unitCost(u)})`);removeUnit(u);if(selUid===u.uid){selUid=null;$("info").innerHTML=`<div class="empty">Klicke auf ein Pokémon, um Werte zu sehen.</div>`;}render();}
+
+/* ============================== DRAG & DROP ============================== */
+let drag=null;
+document.addEventListener("pointerdown",e=>{
+  if(S.phase!=="shop")return;
+  const el=e.target.closest(".unit");if(!el)return;
+  if(el.dataset.enemy){const en=S.enemies.find(x=>x.uid==el.dataset.uid);if(en)showInfo(en,"enemy");return;}
+  const u=allUnits().find(x=>x.uid==el.dataset.uid);if(!u)return;
+  e.preventDefault();
+  drag={u,sx:e.clientX,sy:e.clientY,moved:false,el};
+});
+document.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6){
+    drag.moved=true;
+    const g=document.createElement("div");g.id="ghost";g.appendChild(spriteEl(drag.u.sp,""));document.body.appendChild(g);drag.ghost=g;
+    drag.el.style.opacity=.3;$("sellZone").classList.add("show");$("sellZone").textContent=`VERKAUFEN (+₽${unitCost(drag.u)})`;
+  }
+  if(drag.moved){
+    drag.ghost.style.left=e.clientX+"px";drag.ghost.style.top=e.clientY+"px";
+    document.querySelectorAll(".drop").forEach(d=>d.classList.remove("drop"));
+    const t=dropTarget(e.clientX,e.clientY);if(t)t.el.classList.add("drop");
+  }
+});
+document.addEventListener("pointerup",e=>{
+  if(!drag)return;
+  const d=drag;drag=null;
+  const t=d.moved?dropTarget(e.clientX,e.clientY):null;
+  document.querySelectorAll(".drop").forEach(x=>x.classList.remove("drop"));$("sellZone").classList.remove("show");
+  if(d.ghost)d.ghost.remove();
+  if(!d.moved){selUid=d.u.uid;showInfo(d.u,"own");render();return;}
+  if(!t){render();return;}
+  const from=locate(d.u);
+  if(t.type==="sell"){sell(d.u);return;}
+  if(t.type==="cell"){
+    const k=t.x+","+t.y,other=S.board[k];
+    if(other===d.u){render();return;}
+    if(!other&&from.where==="bench"&&boardUnits().length>=capFor()){toast(`Maximal ${capFor()} Pokémon auf dem Feld`);render();return;}
+    removeUnit(d.u);if(other)removeUnit(other);
+    S.board[k]=d.u;
+    if(other){if(from.where==="board")S.board[from.k]=other;else S.bench[from.i]=other;}
+  }else if(t.type==="bench"){
+    const other=S.bench[t.i];if(other===d.u){render();return;}
+    removeUnit(d.u);if(other)removeUnit(other);
+    S.bench[t.i]=d.u;
+    if(other){if(from.where==="board")S.board[from.k]=other;else S.bench[from.i]=other;}
+  }
+  checkMerges();render();
+});
+function dropTarget(x,y){
+  const els=document.elementsFromPoint(x,y);
+  for(const el of els){
+    if(el.id==="sellZone")return {type:"sell",el};
+    if(el.classList.contains("slot"))return {type:"bench",i:+el.dataset.bench,el};
+    if(el.classList.contains("cell")){if(+el.dataset.x>=4)return null;return {type:"cell",x:+el.dataset.x,y:+el.dataset.y,el};}
+  }
+  return null;
+}
+
+/* ============================== GEGNER ============================== */
+function genEnemies(){
+  const r=S.round,boss=BOSSES[r];let list=[];
+  if(boss){
+    list=boss.units.map(([sp,stars,x,y,m])=>Object.assign(mkUnit(sp,stars),{x,y,mult:m}));
+  }else{
+    const n=Math.min(8,2+Math.ceil(r/2)+(r>=9?1:0));
+    let budget=3+3.9*(r-1)*(r>10?1.12:1);
+    const o=oddsFor(r);const tiers=[1,2,3,4].filter(t=>o[t-1]>0);
+    const used=new Set();
+    for(let i=0;i<n;i++){
+      const per=budget/(n-i)*rnd(.8,1.25);
+      let tier=pick(tiers);while(tier>1&&COST[tier]>per)tier--;
+      const L=pick(LINES.filter(l=>l.tier===tier));
+      const c=COST[tier];let st=0;while(st<L.stages.length-1&&c*Math.pow(2,st+1)<=per)st++;
+      let stars=0;if(st===L.stages.length-1){while(stars<2&&c*Math.pow(2,st+stars+1)<=per)stars++;}
+      const u=mkUnit(L.stages[st][0],stars);budget-=unitCost(u);
+      const ranged=L.role==="ranged";
+      let x,y,tries=0;do{x=ranged?pick([6,7]):pick([4,5]);y=Math.floor(Math.random()*4);tries++;}while(used.has(x+","+y)&&tries<40);
+      if(used.has(x+","+y)){for(let xx=4;xx<8;xx++)for(let yy=0;yy<4;yy++)if(!used.has(xx+","+yy)){x=xx;y=yy;}}
+      used.add(x+","+y);u.x=x;u.y=y;u.mult=1;list.push(u);
+    }
+  }
+  S.enemies=list;
+}
+
+/* ============================== KAMPF ============================== */
+let B=null,speed=1;
+function playerMods(){
+  const m={atk:1,as:1,hp:1,regen:0,shell:0,expert:0,focus:false};
+  for(const e of S.emblems){if(e==="band")m.atk+=.2;if(e==="claw")m.as+=.2;if(e==="vest")m.hp+=.25;if(e==="leftovers")m.regen+=.015;if(e==="shell")m.shell+=.15;if(e==="expert")m.expert+=.35;if(e==="focus")m.focus=true;}
+  return m;
+}
+function makeFighter(u,side,x,y,counts,mods){
+  const sp=SPECIES[u.sp],st=baseStats(u);
+  const f={u,sp,side,x,y,hp:st.hp,maxhp:st.hp,atk:st.atk,def:st.def,as:st.as,range:st.range,move:st.move,mana:0,cd:rnd(.1,.6),shield:0,poison:0,poisonT:0,dodge:0,regen:0,heal:1,poisonOn:0,focus:false,expert:0,shell:0,target:null,retarget:0,alive:true};
+  if(side==="enemy"){const m=u.mult||1;const scale=1+Math.max(0,S.round-12)*.03;f.hp=f.maxhp=Math.round(f.hp*m*scale);f.atk=Math.round(f.atk*m*scale);}
+  if(counts){
+    for(const t of sp.types){const s=SYN[t];const lv=synLevel(counts[t]||0);if(!s||!lv)continue;const v=s.v*lv;
+      if(s.kind==="atk")f.atk*=1+v;else if(s.kind==="hp"){f.maxhp*=1+v;f.hp=f.maxhp;}else if(s.kind==="def")f.def*=1+v;else if(s.kind==="as")f.as*=1+v;
+      else if(s.kind==="mana")f.mana+=v;else if(s.kind==="dodge")f.dodge+=v;else if(s.kind==="regen")f.regen+=v;else if(s.kind==="heal")f.heal+=v;else if(s.kind==="poison")f.poisonOn=v;
+      else if(s.kind==="both"){f.atk*=1+v;f.maxhp*=1+v;f.hp=f.maxhp;}}
+  }
+  if(mods){f.atk*=mods.atk;f.as*=mods.as;f.maxhp=Math.round(f.maxhp*mods.hp);f.hp=f.maxhp;f.regen+=mods.regen;f.shell=mods.shell;f.expert=mods.expert;f.focus=mods.focus;}
+  f.maxhp=Math.round(f.maxhp);f.hp=f.maxhp;
+  return f;
+}
+function startBattle(){
+  if(S.phase!=="shop"||!boardUnits().length)return;
+  S.phase="battle";selUid=null;
+  const counts=synergyCounts(boardUnits()),mods=playerMods();
+  const F=[];
+  for(const k in S.board){const [x,y]=k.split(",").map(Number);F.push(makeFighter(S.board[k],"mine",x,y,counts,mods));}
+  for(const e of S.enemies)F.push(makeFighter(e,"enemy",e.x,e.y,null,null));
+  const layer=$("units");layer.innerHTML="";$("fx").innerHTML="";
+  for(const f of F){f.el=unitEl(f.u,f.side,{battle:true});f.el.classList.add("battle");layer.appendChild(f.el);f.hpBar=f.el.querySelector(".bar.hp>i");f.manaBar=f.el.querySelector(".bar.mana>i");f.shBar=f.el.querySelector(".bar.shield");pos(f.el,f.x,f.y);}
+  B={F,proj:[],t:0,last:performance.now(),done:false};
+  $("timer").style.display="block";
+  render();
+  requestAnimationFrame(loop);
+}
+function loop(now){
+  if(!B||B.done)return;
+  let dt=Math.min(.05,(now-B.last)/1000);B.last=now;
+  for(let i=0;i<speed;i++)step(dt);
+  draw();
+  if(!B.done)requestAnimationFrame(loop);
+}
+function enemiesOf(f){return B.F.filter(o=>o.alive&&o.side!==f.side);}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+function step(dt){
+  if(B.done)return;
+  B.t+=dt;
+  for(const f of B.F){
+    if(!f.alive)continue;
+    if(f.regen)healF(f,f.maxhp*f.regen*dt,true);
+    if(f.poisonT>0){f.poisonT-=dt;dealRaw(f,f.poison*dt,null);if(!f.alive)continue;}
+    f.retarget-=dt;
+    if(!f.target||!f.target.alive||f.retarget<=0){
+      const en=enemiesOf(f);if(!en.length)continue;
+      f.target=en.reduce((a,b)=>dist(f,a)<=dist(f,b)?a:b);f.retarget=.6;
+    }
+    const t=f.target,d=dist(f,t);
+    f.cd-=dt;
+    if(d>f.range){
+      const sp=f.move*dt;f.x+=(t.x-f.x)/d*sp;f.y+=(t.y-f.y)/d*sp;
+    }else if(f.cd<=0){
+      f.cd=1/f.as;attack(f,t);
+    }
+  }
+  // Abstand halten
+  const al=B.F.filter(f=>f.alive);
+  for(let i=0;i<al.length;i++)for(let j=i+1;j<al.length;j++){
+    const a=al[i],b=al[j],d=dist(a,b);
+    if(d<.62&&d>0.0001){const p=(.62-d)/2,dx=(a.x-b.x)/d,dy=(a.y-b.y)/d;a.x+=dx*p;a.y+=dy*p;b.x-=dx*p;b.y-=dy*p;}
+    else if(d<=0.0001){a.y+=.05;}
+  }
+  for(const f of al){f.x=Math.max(0,Math.min(7,f.x));f.y=Math.max(0,Math.min(3,f.y));}
+  // Projektile
+  for(const p of B.proj){
+    if(p.done)continue;
+    const d=Math.hypot(p.t.x-p.x,p.t.y-p.y),sp=9*dt;
+    if(d<=sp||!p.t.alive){p.done=true;p.el.remove();if(p.t.alive)p.hit();}
+    else{p.x+=(p.t.x-p.x)/d*sp;p.y+=(p.t.y-p.y)/d*sp;}
+  }
+  B.proj=B.proj.filter(p=>!p.done);
+  const mine=B.F.some(f=>f.alive&&f.side==="mine"),en=B.F.some(f=>f.alive&&f.side==="enemy");
+  if(!en)endBattle(true);else if(!mine)endBattle(false);else if(B.t>=FIGHT_TIME)endBattle(false,true);
+}
+function attack(f,t){
+  const special=f.mana>=100;
+  if(special)f.mana=0;else f.mana=Math.min(100,f.mana+12);
+  const L=f.sp.line,col=TYPES[f.sp.atk][1];
+  const doHit=()=>{
+    if(special){
+      cast(f);
+      if(L.sp==="aoe"){
+        ring(t.x,t.y,1.4,col);
+        hit(f,t,1.6);
+        for(const o of enemiesOf(f))if(o!==t&&dist(o,t)<=1.4)hit(f,o,1.12);
+      }else if(L.sp==="burst"){hit(f,t,2.6,true);}
+      else if(L.sp==="heal"){
+        const allies=B.F.filter(o=>o.alive&&o.side===f.side);const low=allies.reduce((a,b)=>a.hp/a.maxhp<=b.hp/b.maxhp?a:b);
+        healF(low,f.atk*2.2*f.heal);ring(low.x,low.y,.8,"#7dffb0");hit(f,t,1);
+      }else if(L.sp==="shield"){f.shield+=f.maxhp*.25;ring(f.x,f.y,.8,"#e6eefc");hit(f,t,1.4);}
+      popText(f.x,f.y-.45,f.sp.move+"!","#fff",true);
+    }else hit(f,t,1);
+  };
+  if(f.range>1.5){
+    const el=document.createElement("div");el.className="proj";el.style.color=col;$("fx").appendChild(el);
+    const p={x:f.x,y:f.y,t,el,hit:doHit,done:false};pos(el,p.x,p.y);B.proj.push(p);
+  }else{
+    f.lunge=.15;doHit();
+  }
+}
+function hit(f,t,power,crit){
+  if(!t.alive)return;
+  if(t.dodge&&Math.random()<t.dodge){popText(t.x,t.y-.2,"Ausgewichen","#cfc7ff",true);return;}
+  const m=eff(f.sp.atk,t.sp.types);
+  if(m===0){popText(t.x,t.y-.25,"Immun!","#bbb");return;}
+  let dmg=DMG*f.atk*power*m*(60/(60+t.def))*rnd(.9,1.1);
+  if(m>1)dmg*=1+f.expert;
+  dmg=Math.max(1,Math.round(dmg));
+  dealRaw(t,dmg,f);
+  if(f.shell&&f.alive)healF(f,dmg*f.shell,true);
+  if(f.poisonOn&&t.alive){t.poison=t.maxhp*f.poisonOn;t.poisonT=3;}
+  t.mana=Math.min(100,t.mana+6);
+  const colr=m>1?"#ffe14d":m<1?"#c5cbe0":"#fff";
+  popText(t.x+rnd(-.15,.15),t.y-.25,dmg+(m>1?" ▲":m<1?" ▼":""),colr,!crit);
+  if(m>1&&Math.random()<.35)popText(t.x,t.y-.55,"Sehr effektiv!","#ffe14d",true);
+  t.el.classList.remove("hit");void t.el.offsetWidth;t.el.classList.add("hit");
+}
+function dealRaw(t,dmg,src){
+  if(t.shield>0){const a=Math.min(t.shield,dmg);t.shield-=a;dmg-=a;}
+  t.hp-=dmg;
+  if(t.hp<=0){
+    if(t.focus){t.focus=false;t.hp=1;popText(t.x,t.y-.5,"Fokusgurt!","#ffcf3f",true);return;}
+    t.alive=false;t.hp=0;t.el.classList.add("dead");
+  }
+}
+function healF(f,amt,silent){if(!f.alive)return;const before=f.hp;f.hp=Math.min(f.maxhp,f.hp+amt);if(!silent&&f.hp-before>=1)popText(f.x,f.y-.3,"+"+Math.round(f.hp-before),"#7dffb0",true);}
+function cast(f){f.el.classList.remove("cast");void f.el.offsetWidth;f.el.classList.add("cast");}
+function popText(x,y,txt,col,small){const el=document.createElement("div");el.className="pop"+(small?" small":"");el.style.color=col;el.textContent=txt;pos(el,x,y);$("fx").appendChild(el);setTimeout(()=>el.remove(),900);}
+function ring(x,y,r,col){const el=document.createElement("div");el.className="ring";el.style.color=col;const cw=$("field").clientWidth/8;el.style.width=el.style.height=(r*2*cw)+"px";pos(el,x,y);$("fx").appendChild(el);setTimeout(()=>el.remove(),460);}
+function draw(){
+  for(const f of B.F){
+    if(f.lunge>0)f.lunge-=.016;
+    let ox=0;if(f.lunge>0&&f.target){const d=dist(f,f.target)||1;ox=(f.target.x-f.x)/d*.18;}
+    pos(f.el,f.x+ox,f.y);
+    f.hpBar.style.width=(f.hp/f.maxhp*100)+"%";
+    f.manaBar.style.width=f.mana+"%";
+    if(f.shield>0){f.shBar.style.display="";f.shBar.firstChild.style.width=Math.min(100,f.shield/f.maxhp*100)+"%";}else f.shBar.style.display="none";
+    if(f.alive&&f.target){const face=f.target.x<f.x?"left":"right";f.el.classList.toggle("mirror",face==="right");}
+  }
+  for(const p of B.proj)pos(p.el,p.x,p.y);
+  $("timer").textContent=Math.max(0,Math.ceil(FIGHT_TIME-B.t));
+}
+function endBattle(win,timeout){
+  B.done=true;$("timer").style.display="none";
+  const boss=BOSSES[S.round];
+  let title,text;
+  const income=()=>{const interest=Math.min(3,Math.floor(S.gold/10));const amulet=S.emblems.filter(e=>e==="amulet").length*2;const g=5+interest+(win?1:0)+amulet;S.gold+=g;return `+₽${g} (5 Basis${interest?` + ${interest} Zinsen`:""}${win?" + 1 Sieg":""}${amulet?` + ${amulet} Amulett`:""})`;};
+  if(win){
+    S.wins++;
+    if(S.round>=20){finish(true);return;}
+    title=boss?"BOSS BESIEGT!":"SIEG!";text=income();addLog(`🏆 Runde ${S.round} gewonnen`);
+  }else{
+    const surv=B.F.filter(f=>f.alive&&f.side==="enemy").length;
+    const loss=Math.max(1,1+Math.floor(surv/3)+(boss?2:0));
+    S.hearts-=loss;
+    addLog(`💔 Runde ${S.round} verloren (−${loss} Leben)`);
+    if(S.hearts<=0){S.hearts=0;finish(false);return;}
+    title=timeout?"ZEIT ABGELAUFEN":"NIEDERLAGE";text=`−${loss} Leben · ${income()}`;
+  }
+  const reward=win&&REWARD_ROUNDS.includes(S.round);
+  showBanner(title,text,win?"var(--green)":"var(--red)",()=>{nextRound(reward);});
+}
+function showBanner(title,text,col,cb,btn="Weiter"){
+  $("bannerTitle").textContent=title;$("bannerTitle").style.color=col;$("bannerText").innerHTML=text;$("bannerBtn").textContent=btn;
+  $("banner").classList.add("show");
+  $("bannerBtn").onclick=()=>{$("banner").classList.remove("show");cb();};
+}
+function nextRound(reward){
+  const go=()=>{
+    S.round++;S.phase="shop";B=null;
+    if(!S.locked)rollShop();else S.locked=false;
+    genEnemies();
+    if(BOSSES[S.round])toast(`⚠ Bossrunde: ${BOSSES[S.round].name}`);
+    save();render();
+  };
+  if(reward)chooseEmblem(go);else go();
+}
+function chooseEmblem(cb){
+  const pool=EMBLEMS.filter(e=>!(e.id==="slot"&&S.emblems.filter(x=>x==="slot").length>=2));
+  const opts=[];while(opts.length<3){const e=pick(pool);if(!opts.includes(e))opts.push(e);}
+  $("modalBox").innerHTML=`<h2 class="pix">WÄHLE EINEN ORDEN</h2><div style="color:var(--muted)">Belohnung für deinen Sieg in Runde ${S.round}.</div><div class="choices">${opts.map((e,i)=>`<button class="choice" data-i="${i}"><div class="ico">${e.ico}</div><h4>${e.n}</h4><p>${e.d}</p></button>`).join("")}</div>`;
+  $("modal").classList.add("show");
+  $("modalBox").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+    const e=opts[+b.dataset.i];
+    if(e.id==="candy"){const c=allUnits().filter(u=>SPECIES[u.sp].next);if(c.length)evolveUnit(pick(c));else S.gold+=4;}
+    else S.emblems.push(e.id);
+    addLog(`${e.ico} Orden: ${e.n}`);
+    $("modal").classList.remove("show");cb();
+  });
+}
+function finish(win){
+  S.phase="over";
+  let best=0;try{best=+localStorage.getItem("pokelings_v1_best")||0;}catch(e){}
+  const reached=win?21:S.round;
+  if(reached>best){best=reached;try{localStorage.setItem("pokelings_v1_best",best);}catch(e){}}
+  try{localStorage.removeItem("pokelings_v1_save");}catch(e){}
+  showBanner(win?"CHAMPION!":"GAME OVER",win?`Du hast Mewtu besiegt! ${S.wins} Siege.`:`Erreicht: Runde ${S.round} · ${S.wins} Siege · Bestleistung: ${best>20?"Champion":"Runde "+best}`,win?"var(--gold)":"var(--red)",()=>restart(),"Neues Spiel");
+}
+
+/* ============================== MISC ============================== */
+function addLog(t){S.log.unshift(t);S.log=S.log.slice(0,40);$("log").innerHTML=S.log.map(x=>`<div>${x}</div>`).join("");}
+let toastT;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),1800);}
+function save(){try{localStorage.setItem("pokelings_v1_save",JSON.stringify({S,uidC}));}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem("pokelings_v1_save"));if(d&&d.S&&d.S.phase==="shop"){S=d.S;uidC=d.uidC;
+  const map={};for(const u of [...Object.values(S.board),...S.bench.filter(Boolean)])map[u.uid]=u;return true;}}catch(e){}return false;}
+function restart(){S=newState();uidC=1;rollShop();genEnemies();$("log").innerHTML="";addLog("Neues Spiel gestartet. Viel Erfolg!");selUid=null;$("info").innerHTML=`<div class="empty">Klicke auf ein Pokémon, um Werte, Typen und Schwächen zu sehen.</div>`;save();render();}
+function help(){
+  $("modalBox").innerHTML=`<h2 class="pix">SO WIRD GESPIELT</h2><div class="help">
+  <ul>
+   <li><b>Kaufen:</b> Klicke im Shop auf ein Pokémon. Es landet auf deiner Bank.</li>
+   <li><b>Aufstellen:</b> Zieh Pokémon von der Bank auf die linke Feldhälfte. Nahkämpfer nach vorne, Fernkämpfer nach hinten.</li>
+   <li><b>Entwickeln:</b> 2 gleiche Pokémon verschmelzen automatisch: 2× Glumanda → Glutexo, 2× Glutexo → Glurak. Voll entwickelte und legendäre Pokémon bekommen stattdessen Sterne (★, bis ★★).</li>
+   <li><b>Kampf:</b> Läuft automatisch. Jedes Pokémon sammelt Energie (blauer Balken) und setzt bei 100 seine Spezialattacke ein.</li>
+   <li><b>Typen:</b> Echte Typentabelle. ▲ = sehr effektiv, ▼ = nicht sehr effektiv, „Immun!“ = kein Schaden (z. B. Elektro gegen Boden, Normal gegen Geist, Drache gegen Fee).</li>
+   <li><b>Synergien:</b> 2 verschiedene Pokémon desselben Typs auf dem Feld aktivieren einen Bonus, 4 verdoppeln ihn.</li>
+   <li><b>Gegner:</b> Das nächste gegnerische Team siehst du vorher halbtransparent rechts. Klick drauf für Details.</li>
+   <li><b>Geld:</b> 5 ₽ pro Runde, +1 bei Sieg, +1 Zins je 10 ₽ Erspartes (max. 3). Verkaufen: Pokémon in den Shop ziehen.</li>
+   <li><b>Bosse:</b> Runde 5, 10, 15 und 20 mit Legendären. Nach bestimmten Siegen wählst du einen Orden.</li>
+   <li><b>Ziel:</b> Überlebe 20 Runden mit deinen 10 Leben und besiege Mewtu.</li>
+  </ul><p style="color:var(--muted)">Tasten: <b>D</b> = neu würfeln · <b>F</b> = Kampf · <b>E</b> = ausgewähltes Pokémon verkaufen</p></div><button class="btn primary" id="closeHelp">Los geht's</button>`;
+  $("modal").classList.add("show");$("closeHelp").onclick=()=>$("modal").classList.remove("show");
+}
+$("btnReroll").onclick=()=>{if(S.phase!=="shop"||S.gold<1)return;S.gold--;rollShop();render();};
+$("btnLock").onclick=()=>{S.locked=!S.locked;render();};
+$("btnFight").onclick=()=>{save();startBattle();};
+$("btnSpeed").onclick=()=>{speed=speed===1?2:speed===2?3:1;$("btnSpeed").textContent=`Tempo ${speed}×`;};
+$("btnHelp").onclick=help;
+$("btnRestart").onclick=()=>{if(S.phase==="battle")return;restart();};
+document.addEventListener("keydown",e=>{
+  if($("modal").classList.contains("show"))return;
+  const k=e.key.toLowerCase();
+  if(k==="d")$("btnReroll").click();
+  else if(k==="f")$("btnFight").click();
+  else if(k==="e"&&selUid&&S.phase==="shop"){const u=allUnits().find(x=>x.uid===selUid);if(u)sell(u);}
+});
+window.addEventListener("resize",sizeField);
+
+buildGrid();
+if(!load()){restart();let seen=false;try{seen=localStorage.getItem("pokelings_v1_seen");localStorage.setItem("pokelings_v1_seen",1);}catch(e){}if(!seen)help();}
+else{if(!S.enemies||!S.enemies.length)genEnemies();addLog("Spielstand geladen.");render();}
+window.__pk={get S(){return S},startBattle,buy,checkMerges,SPECIES,LINES,setSpeed:v=>speed=v,restart};
+</script>
+</body>
+</html>
