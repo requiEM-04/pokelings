@@ -16313,6 +16313,8 @@ if(typeof EN!=="undefined")Object.assign(EN,{"Der Adventskalender lohnt sich meh
 if(typeof EN!=="undefined")Object.assign(EN,{"Die Hintergrund-Diashow ist jetzt eine Kino-Diashow: Das Menü verschwindet, die Orte blenden weich ineinander über, die Kamera fährt langsam durch jede Szene und die Tageszeit wechselt mit. Dazu Glühwürmchen in der Nacht, goldene Funken und Lichtstrahlen in der Abenddämmerung und schmale Kinobalken. Zu finden unter Einstellungen → Spiel → Hintergrund-Diashow.": "The background slideshow is now a cinema slideshow: the menu disappears, locations blend smoothly into each other, the camera glides slowly through every scene and the time of day changes too. Plus fireflies at night, golden sparks and light rays at dusk and slim cinema bars. Find it under Settings → Game → Background slideshow.", "Auch das automatische Wechseln des Menü-Hintergrunds und der Klick auf den Ortsnamen blenden jetzt weich über statt kurz schwarz.": "Changing the menu background automatically and clicking the location name now blend smoothly instead of briefly going black.", "Kino-Diashow im Hauptmenü": "Cinema slideshow in the main menu", "Tag": "Day"});
 /* v1.69.5 */
 if(typeof EN!=="undefined")Object.assign(EN,{"Galagladi, Blubella und Alola-Raichu bekommen beim Aufstieg jetzt die Aufstiege ihrer eigenen Klasse statt der von Guardevoir, Giflor oder Raichu. Die Unterklasse aus Kirlia, Duflor oder Pikachu geht bei der Entwicklung auf die passende Unterklasse der neuen Klasse über. Pokémon in laufenden Spielständen werden automatisch umgestellt.": "Gallade, Bellossom and Alolan Raichu now get the ascensions of their own class instead of those of Gardevoir, Vileplume or Raichu. The subclass from Kirlia, Gloom or Pikachu carries over to the matching subclass of the new class when it evolves. Pokémon in running saves are switched over automatically.", "Wer ein Lauf-Ziel bricht, wird nicht mehr extra gefragt. Es erscheint nur noch kurz ein Hinweis. Bei den Pflichten im Wochenlauf bleibt die Nachfrage, weil der Lauf dann sofort endet.": "Breaking a run goal no longer asks for confirmation. Only a short notice appears. Weekly-run duties still ask, because the run ends at once.", "Eigene Aufstiege für Galagladi & Co.": "Own ascensions for Gallade & co.", "Neue Klasse": "New class", ". Wähle einen Aufstieg:": ". Choose an ascension:", "Als": "As"});
+/* v1.70.0 */
+if(typeof EN!=="undefined")Object.assign(EN,{"Die Ordenleiter ist aus den Herausforderungen raus. Einen Ordenleiter-Lauf, der gerade läuft, kannst du noch zu Ende spielen. Ihre drei Erfolge sind damit auch aus der Liste.": "The Badge Ladder has been removed from the challenges. A Badge Ladder run that is already in progress can still be finished. Its three achievements are gone from the list as well.", "Ordenleiter raus": "Badge Ladder removed", "Täglich · Woche · Abgrund": "Daily · Week · Abyss"});
 
 /* ================================ CLOUD (Supabase) ================================
    Konten + Spielstände + globale Bestenliste. Ohne Netz läuft alles lokal weiter.
@@ -18959,7 +18961,7 @@ setTimeout(()=>aurTry(0),3000);
    Tagesherausforderung (gleicher Start für alle, ein gewerteter Versuch pro Tag),
    Geisterkämpfe (echte Teams anderer Spieler als Gegner), Live-Duell (Testphase, Raumcode).
    Ohne Netz bleibt alles lokal spielbar. Kein Werbe-/Tracking-Code, nur das eigene Supabase-Projekt. */
-const MP_VER="1.69.5",DUEL_HP=30;
+const MP_VER="1.70.0",DUEL_HP=30;
 /* Täglicher Run: Tageswechsel um 0 Uhr deutscher Zeit. Die Uhrzeit kommt beim Laden der Seite vom Server (falsche Geräte-Uhr egal),
    ohne Server zählt die Geräte-Uhr. Der Tag wird jedes Mal neu berechnet, ein Neustart der Seite holt also immer den aktuellen Tag. */
 const SRVT={off:0,ok:false};
@@ -19597,8 +19599,10 @@ addEventListener("pagehide",()=>autoSave("hide"));addEventListener("beforeunload
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")autoSave("hide");});
 
 /* ================================ VERSION & PATCHNOTES ================================ */
-const GAME_VER="1.69.5"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
+const GAME_VER="1.70.0"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
 const PATCH=[
+ {v:"1.70.0",d:"08.12.2026",t:"Ordenleiter raus",items:[
+  ["badge", "Die Ordenleiter ist aus den Herausforderungen raus. Einen Ordenleiter-Lauf, der gerade läuft, kannst du noch zu Ende spielen. Ihre drei Erfolge sind damit auch aus der Liste."]]},
  {v:"1.69.5",d:"07.12.2026",t:"Eigene Aufstiege für Galagladi & Co.",items:[
   ["merge", "Galagladi, Blubella und Alola-Raichu bekommen beim Aufstieg jetzt die Aufstiege ihrer eigenen Klasse statt der von Guardevoir, Giflor oder Raichu. Die Unterklasse aus Kirlia, Duflor oder Pikachu geht bei der Entwicklung auf die passende Unterklasse der neuen Klasse über. Pokémon in laufenden Spielständen werden automatisch umgestellt."],
   ["check", "Wer ein Lauf-Ziel bricht, wird nicht mehr extra gefragt. Es erscheint nur noch kurz ein Hinweis. Bei den Pflichten im Wochenlauf bleibt die Nachfrage, weil der Lauf dann sofort endet."]]},
@@ -24222,6 +24226,19 @@ function brSpecFix(u){try{if(!u||!u.spec||!u.spec.length||typeof LSPEC==="undefi
 {const _fo=fuseOpts;fuseOpts=function(u){brSpecFix(u);return _fo.apply(this,arguments);};}
 {const _as=autoSpec;autoSpec=function(u){brSpecFix(u);return _as.apply(this,arguments);};}
 {const _mi=migrateItems;migrateItems=function(){const r=_mi.apply(this,arguments);try{if(S)for(const u of allUnits())brSpecFix(u);}catch(e){}return r;};}
+
+/* ================================ v1.70.0 ================================
+   Ordenleiter raus (Colin, 08.12.: „möchte die Ordenleiter rausnehmen“). Der Code in x660.js bleibt ruhend:
+   Karte im Herausforderungen-Panel, Menü-Hinweis „Orden“ und die drei Ordenleiter-Erfolge sind weg. Ein laufender Ordenleiter-Lauf
+   lässt sich noch zu Ende spielen. Bereits verdiente Erfolge bleiben in META.ach gespeichert und tauchen wieder auf, falls die Ordenleiter zurückkommt.
+   Zum Zurückholen: ORD_AUS auf false setzen. */
+const ORD_AUS=true;
+if(ORD_AUS){
+  chPanelHtml=function(){return `<div class="ttl"><h3>${ic("flag")} HERAUSFORDERUNGEN</h3></div><div class="chList">${chDailyCard()}${chWeeklyCard()}${chAbyssCard()}</div>`;};
+  chModal=function(){openModal(`<h2>${ic("flag")} HERAUSFORDERUNGEN</h2><div class="chList m">${chDailyCard()}${chWeeklyCard()}${chAbyssCard()}</div>`,"narrow chM",true);chWire($("mbox"));};
+  {const _sm=showMenu;showMenu=function(){const r=_sm.apply(this,arguments);try{const s=$("mChB")&&$("mChB").querySelector("small");if(s)s.textContent="Täglich · Woche · Abgrund";}catch(e){}return r;};}
+  for(const id of ["ord1","ord4","ord8"]){const i=ACH.findIndex(a=>a.id===id);if(i>=0)ACH.splice(i,1);delete ACH_BY[id];}
+}
 
 /* v1.39.0: Edelsteine pro Lauf gesenkt – mehr Läufe nötig */
 const GEM_RUN_MUL=.6;
