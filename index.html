@@ -397,8 +397,9 @@ body.battle #bSpeed{display:flex}
 .pop.s{font-size:8px}.pop.big{font-size:16px}
 .pop.ab{font-family:var(--px);font-size:10px;padding:6px 10px 5px;border-radius:5px;color:#202028;text-shadow:none;background:#f8f8f0;border:3px solid #0b0d13;box-shadow:inset 0 0 0 2px var(--abc);animation:popAb 1.3s ease-out forwards}
 .pop.ab.m1{font-size:8px;padding:4px 7px 3px;border-width:2px;background:#f0ece0}
-@keyframes pop{0%{opacity:0;margin-top:6px;scale:.6}15%{opacity:1;scale:1.2}30%{scale:1}100%{opacity:0;margin-top:-46px}}
-@keyframes popAb{0%{opacity:0;scale:.5}12%{opacity:1;scale:1.08}22%{scale:1}80%{opacity:1}100%{opacity:0;margin-top:-20px}}
+/* v1.71.0.5: translate statt margin-top (sonst neues Layout je Schadenszahl und Bild) */
+@keyframes pop{0%{opacity:0;translate:0 6px;scale:.6}15%{opacity:1;scale:1.2}30%{scale:1}100%{opacity:0;translate:0 -46px}}
+@keyframes popAb{0%{opacity:0;scale:.5}12%{opacity:1;scale:1.08}22%{scale:1}80%{opacity:1}100%{opacity:0;translate:0 -20px}}
 #ghost{position:fixed;z-index:900;pointer-events:none;width:110px;height:110px;transform:translate(-50%,-60%)}
 #ghost img,#ghost .ph{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 #ghost.it{width:52px;height:52px;transform:translate(-50%,-50%)}
@@ -436,7 +437,7 @@ body.battle #bSpeed{display:flex}
 #wsprites,#wlabels{position:absolute;inset:0;pointer-events:none}
 #wTitle{position:absolute;top:14px;left:16px;z-index:5}
 #wToken{position:absolute;width:96px;height:96px;transform:translate(-50%,-92%);pointer-events:none;z-index:3;animation:tokB .8s steps(2) infinite}
-@keyframes tokB{50%{margin-top:-6px}}
+@keyframes tokB{50%{translate:0 -6px}}
 #wToken img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;transform:scaleX(-1)}
 .wlab{position:absolute;transform:translate(-50%,0);font-family:var(--px);font-size:8px;color:#fff;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;white-space:nowrap;background:rgba(11,13,19,.55);padding:3px 5px 2px;border-radius:3px}
 .wlab.cur{color:var(--amber)}
@@ -812,7 +813,7 @@ body.battle #arena{cursor:grab}#arena.camdrag{cursor:grabbing}
 .abilP>.ic{width:18px;height:18px;color:#9fe8ff;flex:none;margin-top:1px}.abilP b{font-family:var(--px);font-size:8px;font-weight:400;color:#9fe8ff}.abilP p{margin:3px 0 0;font-size:12px;color:#c8d8e8;line-height:1.3}
 .abilpop{position:absolute;transform:translate(-50%,-100%);pointer-events:none;z-index:30;font-family:var(--px);font-size:9px;color:#fff;background:#1a2a40;border:2px solid #0b0d13;box-shadow:inset 0 0 0 2px #5ac8ff;padding:4px 7px 5px;white-space:nowrap;text-align:center;animation:abilA 1.4s ease-out forwards}
 .abilpop.enemy{box-shadow:inset 0 0 0 2px #ff7a8a;background:#3a1a24}.abilpop small{display:block;font-size:6px;color:#9fb0d0;margin-bottom:2px}
-@keyframes abilA{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-10px}}
+@keyframes abilA{0%{opacity:0;translate:0 6px}12%{opacity:1;translate:0 0}80%{opacity:1}100%{opacity:0;translate:0 -10px}}
 
 /* Pausenmenü */
 #bPause{display:none;left:16px;bottom:16px}body.battle #bPause{display:flex}
@@ -2344,7 +2345,7 @@ body.mir #c3d,body.mir #cfx{transform:scaleX(-1)}
 #tut .tB{display:flex;gap:8px;justify-content:flex-end}
 
 /* ---------- Begegnungskarte 2.0 ---------- */
-#wToken.walk{animation:tokW .22s steps(2) infinite}@keyframes tokW{50%{margin-top:-9px}}
+#wToken.walk{animation:tokW .22s steps(2) infinite}@keyframes tokW{50%{translate:0 -9px}}
 #wToken.left img{transform:scaleX(1)}
 #wwrap .wDust{position:absolute;width:14px;height:8px;border-radius:50%;background:rgba(240,226,190,.85);transform:translate(-50%,-50%);pointer-events:none;z-index:2;animation:wDust .65s ease-out forwards}
 @keyframes wDust{to{opacity:0;width:30px;height:14px;margin-top:-6px}}
@@ -2674,7 +2675,7 @@ body.duelB .cine-skip{display:none!important}
 #vs.v4 .v4P.L{left:0}
 #vs.v4 .v4P.R{right:0;text-align:right;padding:12px 20px 12px 56px;background:linear-gradient(270deg,rgba(11,13,19,.88) 55%,rgba(11,13,19,0));border-left:0;border-right:6px solid #ff4a3a;animation:v4wipeR .22s .42s both}
 #vs.v4 .v4P.boss{border-right-color:#ffd23f}
-#vs.v4 .v4P b{display:block;font-family:var(--px);font-weight:400;font-size:clamp(14px,calc(2.1*var(--vw,1vw)),30px);line-height:1.15;color:#fff;text-shadow:3px 3px 0 #0b0d13;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vs.v4 .v4P>b{display:block;font-family:var(--px);font-weight:400;font-size:clamp(14px,calc(2.1*var(--vw,1vw)),30px);line-height:1.15;color:#fff;text-shadow:3px 3px 0 #0b0d13;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vs.v4 .v4P small{display:inline-block;margin-top:8px;font-family:var(--px);font-size:clamp(8px,calc(.85*var(--vw,1vw)),11px);color:#ffcb05;text-shadow:2px 2px 0 #0b0d13}
 #vs.v4 .v4P>em{display:inline-block;margin-bottom:8px;font-style:normal;font-family:var(--px);font-size:9px;color:#fff;background:#e0402e;padding:4px 8px 3px;border:2px solid #0b0d13;animation:blink .8s steps(2) infinite}
 #vs.v4 .v4wc{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:8px;font-family:var(--px);font-size:clamp(7px,calc(.7*var(--vw,1vw)),9px);color:var(--c);text-shadow:2px 2px 0 #000}#vs.v4 .v4wc .ic{width:14px;height:14px}
@@ -5947,6 +5948,16 @@ body.kdIdle,body.kdIdle *{cursor:none!important}
 .lead .brOld{opacity:.7;text-decoration:line-through}
 /* ================= v1.71.0: Karte im Diorama-Stil ================= */
 @media (max-width:700px){#wToken{width:72px;height:72px}}
+/* v1.71.0.6: gewählter Pfad (1/2/3) einer Unterklasse */
+.pth{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;font-family:var(--px);font-size:8px;font-weight:400;line-height:1;letter-spacing:0;color:#0b0d13;background:#ffd84a;border:2px solid #0b0d13;border-radius:5px;padding:4px 6px 3px;white-space:nowrap}
+.pth i{width:6px;height:6px;border-radius:50%;background:rgba(11,13,19,.28)}.pth i.on{background:#0b0d13}.pth i:last-of-type{margin-right:3px}
+.choice.spec h4 .pth{margin-left:8px}.specR b .pth{margin-left:7px;padding:3px 5px 2px;font-size:7px}
+.pthL{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:8px auto 0;font-size:14px;line-height:1.35;color:#dfe3ff}.pthL b{color:#ffd84a}
+.pthR{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)}.pthR span{flex:1 1 90px;display:flex;flex-direction:column;gap:2px}.pthR small{font-size:12px;color:#aab0d6}.pthR b{font-size:14px;color:#fff}
+.brPth{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:4px}.brOpt .brPth b{font-size:14px;color:#ffd84a}
+/* v1.71.0.6: Gegner im VS-Bildschirm in zwei Reihen, mehr Platz zum Rand */
+@media (min-width:761px){#vs.v4 .v4Team{left:50%;right:3%}#vs.v4 .v4Plat{left:52%}}
+#vs.v4 .v4m{z-index:2}#vs.v4 .v4m.bk{z-index:1;bottom:13%}#vs.v4 .v4m.lead{z-index:3}
 </style>
 <script>/* Große Monitore: alles proportional hochskalieren (Referenz 1920×1080). Bis 1920×1080 bleibt alles exakt wie es ist. */
 window.UIZ=1;function uiScale(){var off=false;try{off=localStorage.getItem("pokelings_uiz")==="off";}catch(e){}var z0=Math.min(innerWidth/1920,innerHeight/1080),z=!off&&z0>=1.04?Math.min(2,z0):1,b=document.body,r=document.documentElement.style;window.UIZ=z;
@@ -9765,7 +9776,7 @@ function dexModal0(tabName){
   $("mbox").querySelectorAll(".dtabs button").forEach(b=>b.onclick=()=>dexModal(b.dataset.t));
   $("dBack").onclick=closeModal;
 }
-function help(tab){
+function help(tab,back){
   const T={
    start:["Schnellstart","play",`<div class="qsteps">
     <div class="qs"><span class="qn">1</span><div><b>SHOP</b><p>Kaufe Pokémon und Items. Zwei gleiche Pokémon <b>aufeinanderziehen</b> = Fusion, sie entwickeln sich.</p></div></div>
@@ -9806,9 +9817,9 @@ function help(tab){
   if(LANG==="en"){for(const k in T){if(HELP_EN.tabs[k])T[k][0]=HELP_EN.tabs[k];if(HELP_EN[k])T[k][2]=HELP_EN[k];}T.roles[2]=T.roles[2].replace(/<p style="margin:0 0 8px">[\s\S]*?<\/p>/,`<p style="margin:0 0 8px">${HELP_EN.rolesIntro}</p>`);}
   tab=T[tab]?tab:"start";
   openModal(`<h2>${ic("help")} SO WIRD GESPIELT</h2><div class="htabs">${Object.entries(T).map(([k,v])=>`<button data-t="${k}" class="${k===tab?"on":""}">${ic(v[1])}${v[0]}</button>`).join("")}</div><div class="help">${T[tab][2]}</div>
-  <button class="pri" id="closeHelp">LOS GEHT'S</button>`,"",true);
-  $("mbox").querySelectorAll(".htabs button").forEach(b=>b.onclick=()=>help(b.dataset.t));
-  $("closeHelp").onclick=closeModal;
+  <button class="pri" id="closeHelp">${back?"ZURÜCK":"LOS GEHT'S"}</button>`,"",back||true);
+  $("mbox").querySelectorAll(".htabs button").forEach(b=>b.onclick=()=>help(b.dataset.t,back));
+  $("closeHelp").onclick=closeModalX;
 }
 
 /* ================================ INTRO (wie in den Originalspielen) ================================ */
@@ -10542,7 +10553,7 @@ function achModal(t){t=t||"ach";dexSync();let body="";
   else if(t==="stats")body=statsBody()+`<h4 class="stH">${ic("route")} Regionen</h4>
      <table class="rep"><tr><th>REGION</th>${Object.keys(LB_W).map(md=>`<th style="color:${LB_COL[md]}">${LB_N[md]}</th>`).join("")}</tr>${(()=>{const sc=trainerScore(META);return Object.keys(REGIONS).map(rk=>{const P=sc.per[rk];return `<tr><td>${REGIONS[rk].n}</td>${Object.keys(LB_W).map(md=>{const R=(META.reg&&META.reg[rk])||{champs:{},best:{}},n=(R.champs||{})[md]||0,b=(R.best||{})[md]||0;return `<td>${n?`<b style="color:${LB_COL[md]}">${n}× Champion</b>`:b?"Runde "+Math.min(20,b):"–"}</td>`;}).join("")}</tr>`;}).join("");})()}</table>
      <div class="lead" style="margin-top:10px">Trainerpunkte (Allzeit): <b style="color:var(--amber)">${trainerScore(META).pts.toLocaleString("de-DE")}</b> · ${seasonLbl(seasonId())}: <b style="color:#5cf2ff">${seasonMine().pts.toLocaleString("de-DE")}</b> · Pokémon-Punkte: <b style="color:#ff7ad8">${trainerScore(META).pk.toLocaleString("de-DE")}</b></div>`;
-  else body=META.runs.length?`<table class="rep"><tr><th>DATUM</th><th>REGION</th><th>MODUS</th><th>ERGEBNIS</th><th>SIEGE</th><th>EDELSTEINE</th><th>TEAM</th></tr>${META.runs.slice().reverse().map(r=>`<tr><td>${new Date(r.t).toLocaleDateString("de-DE")}</td><td>${(REGIONS[r.reg||"kanto"]||REGIONS.kanto).n}</td><td>${MODES[r.mode].n}</td><td>${r.champ?"Champion"+(r.tw!=null?" · Turm "+r.tw:""):"Runde "+r.round}</td><td>${r.wins}</td><td>${r.gems}</td><td>${(r.team||[]).map(id=>`<span class="ri" data-sp="${id}" style="display:inline-block;width:34px"></span>`).join("")}</td></tr>`).join("")}</table>`:`<div class="empty">Noch keine abgeschlossenen Läufe.</div>`;
+  else body=META.runs.length?`<table class="rep"><tr><th>DATUM</th><th>REGION</th><th>MODUS</th><th>ERGEBNIS</th><th>SIEGE</th><th>EDELSTEINE</th><th>TEAM</th></tr>${META.runs.slice().reverse().map(r=>`<tr><td>${new Date(r.t).toLocaleDateString("de-DE")}</td><td>${(REGIONS[runRegion(r)]||REGIONS.kanto).n}</td><td>${MODES[r.mode].n}</td><td>${r.champ?"Champion"+(r.tw!=null?" · Turm "+r.tw:""):"Runde "+r.round}</td><td>${r.wins}</td><td>${r.gems}</td><td>${(r.team||[]).map(id=>`<span class="ri" data-sp="${id}" style="display:inline-block;width:34px"></span>`).join("")}</td></tr>`).join("")}</table>`:`<div class="empty">Noch keine abgeschlossenen Läufe.</div>`;
   openModal(`<h2>${ic("trophy")} ERFOLGE &amp; STATISTIK</h2><div class="dtabs"><button data-t="ach" class="${t==="ach"?"on":""}">ERFOLGE</button><button data-t="bgs" class="${t==="bgs"?"on":""}">HINTERGRÜNDE</button><button data-t="stats" class="${t==="stats"?"on":""}">STATISTIK</button><button data-t="runs" class="${t==="runs"?"on":""}">VERLAUF</button></div>${body}<button class="pri" id="dBack" style="margin-top:16px">ZURÜCK</button>`,"wide",true);
   $("mbox").querySelectorAll(".stRow i[data-sp]").forEach(e=>{e.appendChild(spriteEl(+e.dataset.sp,""));e.removeAttribute("data-sp");});
   $("mbox").querySelectorAll("[data-sp]").forEach(e=>{const im=spriteEl(+e.dataset.sp,"");im.style.width="34px";im.style.height="34px";im.style.imageRendering="pixelated";e.appendChild(im);});
@@ -13623,7 +13634,7 @@ function wdBiome(kind,x,y,z){const b=BIOME[kind]||"meadow",D=wdPal(WL.region),R=
     const m=new THREE.Mesh(g,mat);m.position.set(px,(WL.H?WL.H(px,pz):y)-.02,pz);m.scale.setScalar(s);m.rotation.y=R()*6.283;WL.marks.add(m);});}
 /* ---------- Bildausschnitt: auf dem Handy liegt das Auswahlfenster unten, also rückt die Kartenmitte in den freien Teil darüber; der Dunst wächst mit dem Abstand ---------- */
 function wdView(on){if(!WL||!WL.cam)return;const c=WL.cam;let off=0;
-  if(on){const p=$("encPanel");if(p&&p.offsetWidth>WL.W*.8&&p.offsetHeight<WL.H2*.8)off=Math.round((p.offsetHeight+8)/2-WL.H2*.03);
+  if(on){/* Fenstergröße nur 5× je Sekunde messen (jedes Messen erzwingt sonst ein neues Layout) */const n=performance.now();if(!(n-WL.vT<200)){const p=$("encPanel");WL.vT=n;WL.vB=p?[p.offsetWidth,p.offsetHeight]:[0,0];}const[pw,ph]=WL.vB;if(pw>WL.W*.8&&ph<WL.H2*.8)off=Math.round((ph+8)/2-WL.H2*.03);
     const d=WL.camPos.distanceTo(WL.look),f=WL.scene.fog;if(f){f.near=Math.max(40,d+17);f.far=Math.max(105,d+82);}}
   const key=off?off+"|"+WL.W+"|"+WL.H2:"";if(WL.vKey===key)return;WL.vKey=key;if(off)c.setViewOffset(WL.W,WL.H2,0,off,WL.W,WL.H2);else c.clearViewOffset();}
 
@@ -13968,7 +13979,7 @@ function showInfoEmpty(){$("info").innerHTML=`<div class="ttl"><h3>INFO</h3></di
 function showItemInfo(id){const s=IT_BY[id];$("info").innerHTML=`<div class="ihead"><div class="pic" style="--tc:${s.col}">${itmEl(id,"big")}</div><div><h4>${s.n}</h4><span class="rar" style="--rc:${IT_COL[s.r]}">${IT_NAME[s.r].toUpperCase()} · ITEM</span></div></div><p style="margin:0 0 8px;color:#dfe3ff;line-height:1.45">${s.d}</p>${s.reg?`<p style="margin:0 0 8px;font-size:12px;color:#ffd84a">${ic("route")} Regionales Item: gibt es nur in ${REGIONS[s.reg].n}.</p>`:""}<div class="empty" style="font-size:12px">${s.kind==="class"?"Klassenrollen ersetzen die Klasse eines Pokémon. Eine neue Klassenrolle überschreibt die alte.":"Zieh das Item auf ein Pokémon im Raster oder auf der Bank. Plätze: 1 + Entwicklungsstufe + Sterne (höchstens 5)."+(s.kind==="mega"?"":itStack(id)?" <b style=\"color:#7dffb0\">Stapelbar:</b> mehrere davon an einem Pokémon wirken zusammen.":" Wirkt nur einmal pro Pokémon.")}<br>Verkaufswert: ${Math.ceil(IT_COST[s.r]/2)} Gold.</div>`;}
 const specPip=(u,role)=>{const s=(u.spec||[]);if(!s.length)return "";const k=SPECS[s[s.length-1]];return `<span class="spp" style="--rc:${ROLES[role].col}" title="${specN(s[s.length-1],u)}">${ic(k.ic)}${s.length>1?"<i>II</i>":""}</span>`;};
 function specBox(u,big){const R=ROLES[roleOf(u)],sp=u.spec||[];const nx=fuseOpts(u);
-  const row=(k,t)=>{const s=SPECS[k];return `<div class="specR" style="--rc:${R.col}"><span class="si">${ic(s.ic)}</span><div><small>${t}${s.sig?` · <em class="sigT">${ic("star")} SIGNATUR</em>`:""}</small><b>${specN(k,u)}</b>${big?`<p>${specD(k,u)}</p>`:""}</div></div>`;};
+  const row=(k,t)=>{const s=SPECS[k];return `<div class="specR" style="--rc:${R.col}"><span class="si">${ic(s.ic)}</span><div><small>${t}${s.sig?` · <em class="sigT">${ic("star")} SIGNATUR</em>`:""}</small><b>${specN(k,u)}${t==="UNTERKLASSE"?pthTag(k):""}</b>${big?`<p>${specD(k,u)}</p>`:""}</div></div>`;};
   return `<div class="specBox${big?" big":""}"${big?"":` data-tn="${sp.map(k=>specN(k,u)).join(" › ")||"Keine Spezialisierung"}" data-td="${esc(sp.map(k=>specN(k,u)+": "+specD(k,u)).join(" | ")||"Bei der nächsten Fusion wählst du eine Unterklasse.")}" data-tc="${R.col}"`}>${sp.map((k,i)=>row(k,i?"AUFSTIEG":"UNTERKLASSE")).join("")}${SPECIES[u.sp].branch?`<div class="specNext">${ic("merge")} Nächste Fusion: Entwicklung wählen (${SPECIES[u.sp].branch.map(i=>SPECIES[i].name).join(" / ")})</div>`:nx.length?`<div class="specNext">${ic("merge")} Nächste Fusion: ${sp.length?"Aufstieg":"Unterklasse"} (${nx.map(s=>specN(s.id,u)).join(" / ")})</div>`:""}</div>`;}
 let INFO_TAB="ov";
 /* Spitznamen: eigene Pokémon können im Infofenster umbenannt werden */
@@ -14183,7 +14194,7 @@ const winChanceH=(en,ty)=>{if(!en||!en.length||!boardUnits().length)return .5;le
 /* v1.48.0: Siegchance aus den Probekämpfen – erst anzeigen, wenn alle fertig sind */
 function chanceSim(en,ty,big){try{if(S&&!S.duel&&en&&en.length&&boardUnits().length&&typeof simChance==="function"){const p=simChance(en,ty,1);
   if(!simReady(en))return `<div class="chance${big?" big":""} wait"><span class="cl">${ic("trophy")}Siegchance</span><span class="cbar"><i></i></span><b>…</b><em>rechnet</em></div>`;return chanceTag(p,big,1);}}catch(e){}return chanceTag(winChance(en,ty),big);}
-function chanceTag(p,big,exact){const [t,c]=p>=.9?["Sicher","var(--green)"]:p>=.65?["Gut","var(--cyan)"]:p>=.35?["Riskant","var(--amber)"]:["Gefährlich","var(--red)"];const v=Math.round(p*100);return `<div class="chance${big?" big":""}" style="--cc:${c}" title="${exact?"Siegchance aus "+SIM_N+" Probekämpfen":"Geschätzte Siegchance (grobe Schätzung aus Stärke und Typen)"}"><span class="cl">${ic("trophy")}Siegchance</span><span class="cbar"><i style="width:${v}%"></i></span><b>${exact?"":"~"}${v}%</b><em>${t}</em></div>`;}
+function chanceTag(p,big,exact){const [t,c]=p>=.97?["Sicher","var(--green)"]:p>=.9?["Sehr gut","var(--green)"]:p>=.65?["Gut","var(--cyan)"]:p>=.35?["Riskant","var(--amber)"]:["Gefährlich","var(--red)"];const v=Math.round(p*100);return `<div class="chance${big?" big":""}" style="--cc:${c}" title="${exact?"Siegchance aus "+SIM_N+" Probekämpfen":"Geschätzte Siegchance (grobe Schätzung aus Stärke und Typen)"}"><span class="cl">${ic("trophy")}Siegchance</span><span class="cbar"><i style="width:${v}%"></i></span><b>${exact?"":"~"}${v}%</b><em>${t}</em></div>`;}
 const enemyScale=()=>(S&&S.daily&&S.daily.rules.includes("hard")?1.12:1)*(S&&S.scout?.85:1)*(S&&S.flare?1.2:1)*1.0*(1+Math.max(0,S.round-8)*BAL.ramp1+Math.max(0,S.round-14)*BAL.ramp2)*(typeof modeRamp==="function"?modeRamp(MODES[S.mode].enemy,S.round):MODES[S.mode].enemy)*(typeof twScale==="function"?twScale():1)*(S.revanche&&!S.tower?1+S.revives*Math.max(.015,MODES[S.mode].revive-.015*perk("phoenix")):1);
 // Sprite nach sichtbarem Inhalt zentrieren (GIF-Leinwand ist oft einseitig leer, z.B. Schweif)
 function centerSpr(img){if(!img||img.tagName!=="IMG")return img;
@@ -14290,7 +14301,11 @@ function makeVis(it){
 }
 function dropVis(key){const v=VIS.get(key);if(!v)return;VIS.delete(key);GL.scene.remove(v.sh);GL.scene.remove(v.ring);v.sh.material.dispose();v.ring.material.dispose();v.el.remove();}
 function clearVis(){if(GL)for(const k of [...VIS.keys()])dropVis(k);}
-function flash(f,cls){if(SIM)return;const v=VIS.get(fkey(f));if(!v)return;v.el.classList.remove(cls);void v.el.offsetWidth;v.el.classList.add(cls);}
+/* Treffer-Aufblitzen neu starten: alle Treffer eines Bildes zusammen (ein Layout statt eines je Treffer) */
+const FLQ=new Map();
+function flash(f,cls){if(SIM)return;const v=VIS.get(fkey(f));if(!v)return;const el=v.el;if(!el.classList.contains(cls)){el.classList.add(cls);return;}
+  if(!FLQ.size)requestAnimationFrame(()=>{const L=[...FLQ];FLQ.clear();for(const[e,s]of L)for(const c of s)e.classList.remove(c);if(L.length)void L[0][0].offsetWidth;for(const[e,s]of L)for(const c of s)e.classList.add(c);});
+  const s=FLQ.get(el);if(s)s.add(cls);else FLQ.set(el,new Set([cls]));}
 function popAt(w,txt,cls,col){if(!GL||tab!=="raster")return;const[x,y]=project(w.x,w.y,w.z);const e=document.createElement("div");e.className="pop "+(cls||"");e.textContent=txt;if(col)e.style.color=col;e.style.left=x+"px";e.style.top=y+"px";$("texts").appendChild(e);setTimeout(()=>e.remove(),1100);}
 function popAb(f,txt,col,small){if(!GL||tab!=="raster")return;const w=fw(f,small?1.45:1.75);const[x,y]=project(w.x,w.y,w.z);const e=document.createElement("div");e.className="pop ab"+(small?" m1":"");e.textContent=txt;e.style.setProperty("--abc",col);e.style.left=x+"px";e.style.top=y+"px";$("texts").appendChild(e);setTimeout(()=>e.remove(),1200);}
 
@@ -14361,9 +14376,9 @@ function showFusion(){
   if(so.length){const lvl=(u.spec||[]).length,sp=SPECIES[u.sp],evo=q.from!==u.sp,R=ROLES[roleOf(u)];
     const applyS=s=>{delete u.brOld;u.spec=(u.spec||[]).concat(s.id);S.fuseQ.shift();save();};
     if(window.__autoPick){applyS(so[0]);return showFusion();}{const pi=typeof aiSubPick==="function"?aiSubPick(u,lvl,so):null;if(pi!=null&&so[pi]){const s0=so[pi];applyS(s0);toast(`${sp.name}: ${lvl?"Aufstieg":"Unterklasse"} ${specN(s0.id,u)} (Vorgabe)`,s0.ic);render();return showFusion();}}
-    openModal(`<h2>${ic(lvl?"crown":"school")} ${lvl?"AUFSTIEG":"UNTERKLASSE"} WÄHLEN</h2><div class="lead">${evo?`${SPECIES[q.from].name} entwickelt sich zu <b style="color:#fff">${sp.name}</b>.`:`${sp.name} steigt auf <b style="color:var(--amber)">${"★".repeat(u.stars)}</b> (+60 % Werte).`} ${lvl?(u.brOld&&SPECS[u.brOld]?`Neue Klasse <b style="color:${R.col}">${R.n}</b>: <span class="brOld">${specN(u.brOld,u)}</span> → <b style="color:${R.col}">${specN(u.spec[0],u)}</b>. Wähle einen Aufstieg:`:`Als <b style="color:${R.col}">${specN(u.spec[0],u)}</b> wählst du jetzt einen Aufstieg:`):`Spezialisiere den <b style="color:${R.col}">${R.n}</b>, die Wahl ist dauerhaft:`}</div>
+    openModal(`<h2>${ic(lvl?"crown":"school")} ${lvl?"AUFSTIEG":"UNTERKLASSE"} WÄHLEN</h2><div class="lead">${evo?`${SPECIES[q.from].name} entwickelt sich zu <b style="color:#fff">${sp.name}</b>.`:`${sp.name} steigt auf <b style="color:var(--amber)">${"★".repeat(u.stars)}</b> (+60 % Werte).`} ${lvl?(u.brOld&&SPECS[u.brOld]?`Neue Klasse <b style="color:${R.col}">${R.n}</b>: <span class="brOld">${specN(u.brOld,u)}</span> → <b style="color:${R.col}">${specN(u.spec[0],u)}</b>. Wähle einen Aufstieg:`:`Als <b style="color:${R.col}">${specN(u.spec[0],u)}</b> wählst du jetzt einen Aufstieg:`):`Spezialisiere den <b style="color:${R.col}">${R.n}</b>, die Wahl ist dauerhaft:`}</div>${lvl?pthLine(u):""}
      <div class="fuse"><div class="fp" data-sp="${q.from}" data-sh="${q.shy?(q.shy[0]==="a"?"a":q.shy[0]?1:""):(u.shiny==="a"?"a":u.shiny?1:"")}"></div><div class="fp" data-sp="${q.from}" data-sh="${q.shy?(q.shy[1]==="a"?"a":q.shy[1]?1:""):(u.shiny==="a"?"a":u.shiny?1:"")}"></div><span class="arr">${ic("arrow")}</span><div class="fp new" data-sp="${u.sp}"></div></div>
-     <div class="choices specC">${so.map((s,i)=>{const nsp=(u.spec||[]).concat(s.id).join(),mate=allUnits().filter(o=>o!==u&&o.sp===u.sp&&o.stars===u.stars&&(o.spec||[]).join()===nsp).length,rec=specRec(u,lvl,s.id);return `<button class="choice spec${rec?" rec":""}" data-i="${i}" style="--dc:${R.col}">${rec?`<span class="srec">${ic("star")} EMPFOHLEN · wie dein ${esc(rec)}</span>`:""}<span class="stier">${lvl?"AUFSTIEG":"UNTERKLASSE"}</span>${s.sig?`<span class="fbadge sigB">${ic("star")} SIGNATUR</span>`:""}${typeof FORM!=="undefined"&&Object.keys(s.fx||{}).some(k=>FORM[k])?`<span class="fbadge">${ic("grid")} FORMATION</span>`:""}${mate?`<span class="smate">${ic("merge")} passt zu ${mate}× ${sp.name}</span>`:""}<div class="ci">${ic(s.ic)}</div><h4>${lvl?`<small>${specN(u.spec[0],u)} ›</small> `:""}${specN(s.id,u)}</h4><p>${specD(s.id,u)}</p></button>`;}).join("")}</div>
+     <div class="choices specC">${so.map((s,i)=>{const nsp=(u.spec||[]).concat(s.id).join(),mate=allUnits().filter(o=>o!==u&&o.sp===u.sp&&o.stars===u.stars&&(o.spec||[]).join()===nsp).length,rec=specRec(u,lvl,s.id);return `<button class="choice spec${rec?" rec":""}" data-i="${i}" style="--dc:${R.col}">${rec?`<span class="srec">${ic("star")} EMPFOHLEN · wie dein ${esc(rec)}</span>`:""}<span class="stier">${lvl?"AUFSTIEG":"UNTERKLASSE"}</span>${s.sig?`<span class="fbadge sigB">${ic("star")} SIGNATUR</span>`:""}${typeof FORM!=="undefined"&&Object.keys(s.fx||{}).some(k=>FORM[k])?`<span class="fbadge">${ic("grid")} FORMATION</span>`:""}${mate?`<span class="smate">${ic("merge")} passt zu ${mate}× ${sp.name}</span>`:""}<div class="ci">${ic(s.ic)}</div><h4>${lvl?`<small>${specN(u.spec[0],u)} ›</small> `:""}${specN(s.id,u)}${lvl?"":pthTag(s.id)}</h4><p>${specD(s.id,u)}</p>${lvl?"":pthRows(u,s.id)}</button>`;}).join("")}</div>
 `);
     $("mbox").querySelectorAll(".fp[data-sp]").forEach(e=>e.appendChild(centerSpr(spriteEl(+e.dataset.sp,"",{shiny:e.dataset.sh!==undefined?(e.dataset.sh==="a"?"a":!!e.dataset.sh):(u.shiny==="a"?"a":!!u.shiny)}))));
     $("mbox").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{const s=so[+b.dataset.i];applyS(s);closeModal();toast(`${sp.name}: ${lvl?"Aufstieg":"Unterklasse"} ${specN(s.id,u)}`,s.ic);fxUnit(u,R.col);render();showFusion();});
@@ -14670,7 +14685,8 @@ function syncVis(){
     const wx=v.wx-GXo,wz=v.wz-GZo,yy=lift+fly;
     const[sx,sy]=project(wx,yy,wz),[,sy2]=project(wx,1+yy,wz);const ppu=Math.max(10,sy-sy2);
     let scale=(L.leg?1.2:1)*(1+.05*SPECIES[it.sp].stage)*1.12*(1+.06*it.stars)*(f&&f.megaK?1.08:1)*(f&&(f.dyna||f.dynaT1)?dynaScl(f):1)*(f&&f.alpha?ALPHA.scl:1)*(it.u.raid?1.45:1)*(it.u.minion?.9:1);
-    const size=ppu*1.55*scale*(v.nat||1);
+    /* v1.71.0.5: Größe erst ab 1,2 px Unterschied neu setzen – die Kampfkamera bewegt sich ständig, sonst wird jedes Pokémon in jedem Bild neu ausgemessen und gemalt */
+    const sz0=ppu*1.55*scale*(v.nat||1);if(v._sz==null||Math.abs(sz0-v._sz)>1.2){v._sz=sz0;v.el.style.width=v.el.style.height=sz0+"px";}const size=v._sz;
     // --- Pose ---
     const P=_pose;P.fx=0;P.y=0;P.rot=0;P.sx=1;P.sy=1;P.op=1;P.white=0;P.sink=0;
     const t=GL.t+ph,moving=v.spd>.12&&pathK<0,a=clamp(v.spd/1.2,0,1);
@@ -14705,18 +14721,18 @@ function syncVis(){
     if(f){if(f.target&&f.target.alive&&Math.abs(f.target.x-f.x)>.05)v.flip=f.target.x>f.x;}else{v.flip=true;if(v.look>0){v.look-=rdt;if(v.look>.3&&v.look<.6)v.flip=false;}}
     const face=(v.flip?1:-1)*(MIR?-1:1);
     // DOM schreiben
-    v.el.style.width=v.el.style.height=size+"px";v.el.style.transform=`translate(${sx-size/2}px,${sy-size*.9}px)`;if(v.zy==null||Math.abs(sy-v.zy)>4){v.zy=sy;const zi=String(Math.round(sy)*64+((it.u&&it.u.uid||0)%64));if(v._zi!==zi){v._zi=zi;v.el.style.zIndex=zi;}}
+    v.el.style.transform=`translate(${sx-size/2}px,${sy-size*.9}px)`;if(v.zy==null||Math.abs(sy-v.zy)>4){v.zy=sy;const zi=String(Math.round(sy)*64+((it.u&&it.u.uid||0)%64));if(v._zi!==zi){v._zi=zi;v.el.style.zIndex=zi;}}
     if(!v.img||!v.img.isConnected)v.img=v.el.querySelector(".spr")||v.el.querySelector(".ph");const img=v.img;
     if(img){const sink=P.sink*100;img.style.transform=`translate(${(P.fx+((SPR_AX[v.sp]||.5)-.5))*size*face}px,${-P.y*size+sink*size*.01}px) rotate(${P.rot*face}deg) scale(${P.sx*(img.classList.contains("spr")?-face:1)},${P.sy})`;
-      img.style.clipPath=sink>0?`inset(0 0 ${sink.toFixed(1)}% 0)`:"";img.style.opacity=P.op<1?Math.max(0,P.op).toFixed(2):"";
-      img.style.filter=P.white>.02?`brightness(${(1+P.white*4).toFixed(2)}) saturate(${(1-P.white).toFixed(2)})`:"";}
+      const cp=sink>0?`inset(0 0 ${sink.toFixed(1)}% 0)`:"",op=P.op<1?Math.max(0,P.op).toFixed(2):"",fi=P.white>.02?`brightness(${(1+P.white*4).toFixed(2)}) saturate(${(1-P.white).toFixed(2)})`:"";
+      if(img._cp!==cp){img._cp=cp;img.style.clipPath=cp;}if(img._op!==op){img._op=op;img.style.opacity=op;}if(img._fi!==fi){img._fi=fi;img.style.filter=fi;}}
     // Nachbilder bei schnellen Bewegungen
     if(f&&f.act&&f.act.from&&pathK>=0&&pathK<.9&&["charge","leap","dive","phase"].includes(f.act.k)){v.gT=(v.gT||0)-rdt;if(v.gT<=0){v.gT=.035;ghostAt(v,sx+P.fx*size*face,sy-P.y*size,size,`scale(${-face*P.sx},${P.sy})`,TYPES[f.m1.t][1],.28);}}
     v.sh.position.set(wx,.02,wz);const ss=.85*scale*Math.max(.2,1-yy*.12)*(1-P.sink);v.sh.scale.set(ss,ss,ss);v.sh.material.opacity=P.op;v.ring.position.set(wx,.03,wz);v.ring.scale.setScalar(Math.min(1.25,scale));v.ring.material.opacity=.9*P.op;
     if(battle)v.ring.material.color.setHex((it.side==="mine")!==MIR?0x5cf2ff:0xff4fd8);else if(it.u&&it.u.uid===selUid){v.ring.material.color.setHex(0xffd84a);v.ring.scale.setScalar(Math.min(1.25,scale)*(1.08+.08*Math.sin(GL.t*6)));}else v.ring.material.color.copy(v.rarCol);
     v.el.classList.toggle("drag",!battle&&it.side==="mine");v.el.classList.toggle("idle",!battle);v.el.classList.toggle("sel",!battle&&!!it.u&&it.u.uid===selUid);
-    if(f){const hpP=Math.max(0,f.hp/f.maxhp),sw=(e,k,val)=>{if(v[k]!==val){v[k]=val;e.style.width=val;}};sw(v.hp,"_hw",(hpP*100).toFixed(1)+"%");const hc=hpP<.2?"low":hpP<.5?"mid":"";if(v._hc!==hc){v._hc=hc;v.hp.className=hc;}sw(v.mp,"_mw",Math.min(100,f.mana/f.manaMax*100).toFixed(1)+"%");sw(v.m1b,"_m1w",Math.min(100,(1-Math.max(0,f.m1cd)/f.m1.cd)*100).toFixed(1)+"%");{const ok=f.m1cd<=0,mf=f.mana>=f.manaMax;if(v._ok!==ok){v._ok=ok;v.el.classList.toggle("m1ok",ok);}if(v._mf!==mf){v._mf=mf;v.el.classList.toggle("mfull",mf);}}
-      if(f.shield>1){v.shb.style.display="block";v.shi.style.width=Math.min(100,f.shield/f.maxhp*100)+"%";}else v.shb.style.display="none";
+    if(f){const hpP=Math.max(0,f.hp/f.maxhp),sw=(e,k,val)=>{if(v[k]!==val){v[k]=val;e.style.width=val;}};sw(v.hp,"_hw",(hpP>0?Math.max(1,Math.round(hpP*100)):0)+"%");const hc=hpP<.2?"low":hpP<.5?"mid":"";if(v._hc!==hc){v._hc=hc;v.hp.className=hc;}sw(v.mp,"_mw",Math.round(Math.min(100,f.mana/f.manaMax*100)/2)*2+"%");sw(v.m1b,"_m1w",Math.round(Math.min(100,(1-Math.max(0,f.m1cd)/f.m1.cd)*100)/4)*4+"%");{const ok=f.m1cd<=0,mf=f.mana>=f.manaMax;if(v._ok!==ok){v._ok=ok;v.el.classList.toggle("m1ok",ok);}if(v._mf!==mf){v._mf=mf;v.el.classList.toggle("mfull",mf);}}
+      {const on=f.shield>1;if(v._sh!==on){v._sh=on;v.shb.style.display=on?"block":"none";}if(on)sw(v.shi,"_sw",Math.round(Math.min(100,f.shield/f.maxhp*100))+"%");}
       v.el.classList.toggle("stunned",f.stunT>0&&!(f.sleepT>0));v.el.classList.toggle("sleeping",f.stunT>0&&f.sleepT>0);v.el.classList.toggle("slowed",f.slowT>0);v.el.classList.toggle("burning",f.burnT>0);v.el.classList.toggle("charge",f.charge>0);if(f.charge>0)v.el.style.setProperty("--cc",TYPES[f.ab.t][1]);
       v.el.classList.toggle("hbhide",!!(f.act&&f.act.t<0)||f.alive===false);}
   }
@@ -16427,6 +16443,8 @@ if(typeof EN!=="undefined")Object.assign(EN,{"Galagladi, Blubella und Alola-Raic
 if(typeof EN!=="undefined")Object.assign(EN,{"Die Ordenleiter ist aus den Herausforderungen raus. Einen Ordenleiter-Lauf, der gerade läuft, kannst du noch zu Ende spielen. Ihre drei Erfolge sind damit auch aus der Liste.": "The Badge Ladder has been removed from the challenges. A Badge Ladder run that is already in progress can still be finished. Its three achievements are gone from the list as well.", "Ordenleiter raus": "Badge Ladder removed", "Täglich · Woche · Abgrund": "Daily · Week · Abyss"});
 /* v1.71.0 */
 if(typeof EN!=="undefined")Object.assign(EN,{"Neue Karte und neue Menü-Hintergründe": "New map and new menu backgrounds", "Alle alten Orte hinter dem Hauptmenü sind neu ausgebaut: Bäume mit Blättern, Ziegeldächer, Felswände, Berge am Horizont und viel mehr Häuser. Statt der leeren Kampffläche siehst du Wege, Teiche, Blumen und Marktplätze.": "All the old places behind the main menu have been rebuilt: trees with leaves, tiled roofs, cliffs, mountains on the horizon and many more houses. Instead of the empty battle area you now see paths, ponds, flowers and market squares.", "Stadien und Höhlen laufen nicht mehr hinter dem Menü. In den Kämpfen sehen alle Orte aus wie bisher.": "Stadiums and caves no longer appear behind the menu. In battles all places look the same as before.", "Die Begegnungskarte sieht komplett neu aus: weiche Hügel, runde Bäume mit echtem Schatten, klares Wasser und saubere Wege statt grober Pixel-Kacheln. Das gilt für alle 11 Regionen.": "The encounter map has a completely new look: soft hills, round trees with real shadows, clear water and clean paths instead of rough pixel tiles. This applies to all 11 regions.", "Wilde Pokémon auf der Karte haben jetzt eigene Lichtungen und laufen nicht mehr durch Bäume, Felsen oder Wasser.": "Wild Pokémon on the map now have their own clearings and no longer walk through trees, rocks or water.", "Fünf neue Orte hinter dem Hauptmenü: Mühlental, Leuchtkliff, Mondsee, Frostgipfel und Blütengarten. Sie tauchen auch in der Kino-Diashow auf.": "Five new places behind the main menu: Windmill Vale, Beacon Cliff, Moonlit Lake, Frostpeak and Blossom Garden. They also appear in the cinema slideshow.", "Auf dem Handy rückt die Karte in den freien Bereich über der Wegauswahl, damit deine Figur und die Wege nicht mehr verdeckt sind.": "On phones the map moves into the free area above the path selection, so your character and the paths are no longer covered."});
+/* v1.71.0.5 */
+if(typeof EN!=="undefined")Object.assign(EN,{"Spiel läuft flüssiger": "The game runs smoother", "Das Spiel läuft flüssiger, vor allem auf dem Handy: Hauptmenü, Laden, Raster, Begegnungskarte und Kämpfe brauchen deutlich weniger Leistung. Das Aussehen bleibt gleich.": "The game runs smoother, especially on phones: main menu, shop, grid, encounter map and battles need much less performance. The look stays the same.", "Die Grafikstufe „Auto“ reagiert jetzt auch, wenn es nur auf der Begegnungskarte ruckelt.": "The “Auto” graphics level now also reacts when only the encounter map stutters.", "Auf der Begegnungskarte haben jetzt auch die Bäume weiter hinten auf der Route ihren Schatten.": "On the encounter map, trees further along the route now have their shadows too."});
 
 /* ================================ CLOUD (Supabase) ================================
    Konten + Spielstände + globale Bestenliste. Ohne Netz läuft alles lokal weiter.
@@ -19073,7 +19091,7 @@ setTimeout(()=>aurTry(0),3000);
    Tagesherausforderung (gleicher Start für alle, ein gewerteter Versuch pro Tag),
    Geisterkämpfe (echte Teams anderer Spieler als Gegner), Live-Duell (Testphase, Raumcode).
    Ohne Netz bleibt alles lokal spielbar. Kein Werbe-/Tracking-Code, nur das eigene Supabase-Projekt. */
-const MP_VER="1.71.0",DUEL_HP=30;
+const MP_VER="1.71.0.6",DUEL_HP=30;
 /* Täglicher Run: Tageswechsel um 0 Uhr deutscher Zeit. Die Uhrzeit kommt beim Laden der Seite vom Server (falsche Geräte-Uhr egal),
    ohne Server zählt die Geräte-Uhr. Der Tag wird jedes Mal neu berechnet, ein Neustart der Seite holt also immer den aktuellen Tag. */
 const SRVT={off:0,ok:false};
@@ -19711,8 +19729,20 @@ addEventListener("pagehide",()=>autoSave("hide"));addEventListener("beforeunload
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")autoSave("hide");});
 
 /* ================================ VERSION & PATCHNOTES ================================ */
-const GAME_VER="1.71.0"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
+const GAME_VER="1.71.0.6"; // Duell-Kompatibilität hängt an MP_VER (mp.js) · Schnellfix = aktuelle Version + .5, zweiter Schnellfix = nächste Nummer
 const PATCH=[
+ {v:"1.71.0.6",d:"17.12.2026",t:"Zurück-Taste, Pfade und Korrekturen",items:[
+  ["back", "Die Zurück-Taste von Maus und Browser geht jetzt wirklich eine Ebene zurück: vom offenen Fenster ins vorherige, von der gewählten Begegnung zu den Wegen, von dort zum Raster und in den Laden. Das Pausenmenü kommt nur noch ganz vorn im Laden und im Kampf."],
+  ["merge", "Unterklassen zeigen jetzt ihren Pfad (1, 2 oder 3). Bei Pokémon mit mehreren Entwicklungen wie Kirlia siehst du schon bei der ersten Fusion, was daraus bei Guardevoir und Galagladi wird. Bei der zweiten Fusion steht dein gewählter Pfad dabei."],
+  ["swords", "Doppelklick auf „Zur Begegnung“ im Raster startet den Kampf sofort, zum Beispiel vor einem Boss."],
+  ["trophy", "Siegchance ehrlicher: Bisher standen schon nach 16 gewonnenen Probekämpfen 98 % da. Jetzt wird der gewählte Gegner immer mit 50 Probekämpfen durchgerechnet. „Sicher“ gibt es erst ab 97 %."],
+  ["check", "Der Verlauf in der Statistik zeigt jetzt die richtige Region statt überall Kanto, auch bei älteren Läufen."],
+  ["swords", "VS-Bildschirm: Die gegnerischen Pokémon werden sauber in ganzen Pixeln gezeigt, stehen in zwei Reihen und überdecken sich weniger. Bosse stehen vorn in der Mitte. Auf dem Handy ragt dein Lieblings-Pokémon nicht mehr zum Gegner hinüber."],
+  ["check", "Season-Abzeichen im VS-Bildschirm von Geisterkämpfen werden wieder richtig angezeigt."]]},
+ {v:"1.71.0.5",d:"16.12.2026",t:"Spiel läuft flüssiger",items:[
+  ["bolt", "Das Spiel läuft flüssiger, vor allem auf dem Handy: Hauptmenü, Laden, Raster, Begegnungskarte und Kämpfe brauchen deutlich weniger Leistung. Das Aussehen bleibt gleich."],
+  ["check", "Die Grafikstufe „Auto“ reagiert jetzt auch, wenn es nur auf der Begegnungskarte ruckelt."],
+  ["check", "Auf der Begegnungskarte haben jetzt auch die Bäume weiter hinten auf der Route ihren Schatten."]]},
  {v:"1.71.0",d:"16.12.2026",t:"Neue Karte und neue Menü-Hintergründe",items:[
   ["route", "Die Begegnungskarte sieht komplett neu aus: weiche Hügel, runde Bäume mit echtem Schatten, klares Wasser und saubere Wege statt grober Pixel-Kacheln. Das gilt für alle 11 Regionen."],
   ["check", "Wilde Pokémon auf der Karte haben jetzt eigene Lichtungen und laufen nicht mehr durch Bäume, Felsen oder Wasser."],
@@ -20791,9 +20821,9 @@ function ultraIntro(f,done){const el=document.createElement("div");el.className=
    Evoli: Bei der Fusion wählst du die Entwicklung (Aquana, Blitza oder Flamara).
    Mauzi und Snobilikat: Fähigkeit Zahltag (Gold nach gewonnenen Kämpfen). */
 function branchPick(u,q,done){const L=SPECIES[u.sp].line,base=(typeof brBase==="function"&&brBase(u.sp))||SPECIES[L.stages[0][0]],opts=(base&&base.branch)||[u.sp];
-  const card=id=>{const s=SPECIES[id],role=s.role||L.role,R=ROLES[role],mv=movesFor(id,0),ab=abilOf(id);
-    return `<button class="brOpt" data-id="${id}" style="--rc:${R.col}"><span class="brPic"></span><b>${esc(s.name)}</b><span class="brTy">${pills(s.types)}</span>${roleTag(role)}<small>${ic("star")} ${esc(mv.ab.n)}</small>${ab&&ABIL[ab]?`<small class="brAb">${esc(ABIL[ab].n)}</small>`:""}</button>`;};
-  openModal(`<div class="brPick"><h2>${ic("merge")} ${esc(base.name.toUpperCase())} ENTWICKELT SICH!</h2><div class="lead">Wähle, wozu sich <b>${esc(base.name)}</b> entwickeln soll. Die Wahl ist dauerhaft.</div><div class="brRow n${opts.length}">${opts.map(card).join("")}</div></div>`,"brM n"+opts.length);
+  const card=id=>{const s=SPECIES[id],role=s.role||L.role,R=ROLES[role],mv=movesFor(id,0),ab=abilOf(id),k0=(u.spec||[])[0],nk=k0&&typeof pthInto==="function"?pthInto(k0,id):null;
+    return `<button class="brOpt" data-id="${id}" style="--rc:${R.col}"><span class="brPic"></span><b>${esc(s.name)}</b><span class="brTy">${pills(s.types)}</span>${roleTag(role)}<small>${ic("star")} ${esc(mv.ab.n)}</small>${ab&&ABIL[ab]?`<small class="brAb">${esc(ABIL[ab].n)}</small>`:""}${nk?`<span class="brPth">${pthTag(nk)}<b>${esc(specN(nk,{sp:id}))}</b></span>`:""}</button>`;};
+  openModal(`<div class="brPick"><h2>${ic("merge")} ${esc(base.name.toUpperCase())} ENTWICKELT SICH!</h2><div class="lead">Wähle, wozu sich <b>${esc(base.name)}</b> entwickeln soll. Die Wahl ist dauerhaft.</div>${typeof pthLine==="function"?pthLine(u,1):""}<div class="brRow n${opts.length}">${opts.map(card).join("")}</div></div>`,"brM n"+opts.length);
   $("mbox").querySelectorAll(".brOpt").forEach(b=>{b.querySelector(".brPic").appendChild(centerSpr(spriteEl(+b.dataset.id,"",{shiny:u.shiny==="a"?"a":!!u.shiny})));
     b.onclick=()=>{const id=+b.dataset.id;u.sp=id;delete u.brPick;dexUp(id,d=>{d.seen++;d.owned++;if(u.shiny)d.shiny=(d.shiny||0)+1;if(u.shiny==="a")d.aur=(d.aur||0)+1;});
       try{const st=META.stats||(META.stats={});st.evoBr=st.evoBr||{};st.evoBr[id]=(st.evoBr[id]||0)+1;saveMeta();}catch(e){}
@@ -21500,11 +21530,14 @@ function xmSnowWanted(){if(!xmTheme()||!xmSnowPref())return false;if(document.bo
 function xmSnowfall(){if(XS.cv)return;const cv=document.createElement("canvas");cv.id="xmSnow";cv.className="xmSnowCv";document.body.appendChild(cv);XS.cv=cv;const g=cv.getContext("2d");let Wd=0,Ht=0;
   const mk=()=>{const n=innerWidth<700?90:170;XS.F=[];for(let i=0;i<n;i++){const z=Math.pow(Math.random(),1.6);XS.F.push({x:Math.random()*Wd,y:Math.random()*Ht,z,r:.7+z*2.6,v:14+z*48,ph:Math.random()*6.28,w:.4+Math.random()*.9});}};
   const rs=()=>{Wd=cv.width=Math.max(1,innerWidth|0);Ht=cv.height=Math.max(1,innerHeight|0);mk();};rs();addEventListener("resize",()=>{clearTimeout(rs.t);rs.t=setTimeout(rs,150);});
-  let shown=true;const loop=t=>{XS.raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-(XS.t0||t))/1000);XS.t0=t;const want=xmSnowWanted();
+  /* v1.71.0.5: Flocken einmal vorzeichnen (12 Größen) statt jede Flocke in jedem Bild neu; die Schalter nur zweimal je Sekunde lesen */
+  const SP=Array.from({length:12},(_,i)=>{const z=i/11,r=.7+z*2.6,a=.38+z*.55,R=Math.ceil(Math.max(r*1.7,r+1.5))+1,c=document.createElement("canvas");c.width=c.height=R*4;const q=c.getContext("2d");q.scale(2,2);
+    if(r>2.3){const gr=q.createRadialGradient(R,R,0,R,R,r*1.7);gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(.55,`rgba(255,255,255,${a*.7})`);gr.addColorStop(1,"rgba(255,255,255,0)");q.fillStyle=gr;q.beginPath();q.arc(R,R,r*1.7,0,6.283);q.fill();}
+    else{q.fillStyle=`rgba(40,60,110,${a*.35})`;q.beginPath();q.arc(R+.6,R+.8,r+.5,0,6.283);q.fill();q.fillStyle=`rgba(255,255,255,${a})`;q.beginPath();q.arc(R,R,r,0,6.283);q.fill();}return{c,R};});
+  let shown=true,want=false,wT=-1e9;const loop=t=>{XS.raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-(XS.t0||t))/1000);XS.t0=t;if(t-wT>500||t<wT){wT=t;want=xmSnowWanted();}
     if(!want){if(shown){g.clearRect(0,0,Wd,Ht);cv.style.display="none";shown=false;}return;}if(!shown){cv.style.display="";shown=true;}
     g.clearRect(0,0,Wd,Ht);for(const f of XS.F){f.y+=f.v*dt;f.x+=(Math.sin(t/1000*f.w+f.ph)*f.z*16+6)*dt;if(f.y>Ht+8){f.y=-8;f.x=Math.random()*Wd;}if(f.x>Wd+8)f.x=-8;if(f.x<-8)f.x=Wd+8;
-      const a=.38+f.z*.55;if(f.r>2.3){const gr=g.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.7);gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(.55,`rgba(255,255,255,${a*.7})`);gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.beginPath();g.arc(f.x,f.y,f.r*1.7,0,6.283);g.fill();}
-      else{g.fillStyle=`rgba(40,60,110,${a*.35})`;g.beginPath();g.arc(f.x+.6,f.y+.8,f.r+.5,0,6.283);g.fill();g.fillStyle=`rgba(255,255,255,${a})`;g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill();}}};
+      const s=SP[Math.round(f.z*11)];g.drawImage(s.c,f.x-s.R,f.y-s.R,s.R*2,s.R*2);}};
   XS.raf=requestAnimationFrame(loop);}
 /* kleiner Schneefall in einem Element (Adventskalender) */
 function xmSnowIn(host,n){const cv=document.createElement("canvas");cv.className="xmSnowCv xmIn";host.prepend(cv);const g=cv.getContext("2d");let Wd=1,Ht=1;const F=[];
@@ -22601,7 +22634,7 @@ const _kVis=b=>!!(b&&!b.disabled&&!b.classList.contains("off")&&b.style.display!
 function kbMainBtn(root,modal){if(!root)return null;const pri=[...root.querySelectorAll("button.pri")].filter(_kVis).filter(b=>!modal||!(b.classList.contains("hot")||b.dataset.fmi!==undefined));
   if(pri.length===1)return pri[0];if(pri.length)return null;const rb=[...root.querySelectorAll(".rbtns button")].filter(_kVis);return rb.length===1?rb[0]:null;}
 function kbHelp(){openModal(`<h2>${ic("info")} TASTENKÜRZEL</h2><div class="kbList">
-  <h5>Überall</h5><p><kbd>Leertaste</kbd>/<kbd>Enter</kbd> Hauptknopf (Weiter, OK, Nächster Kampf); Revanche nur mit <kbd>Enter</kbd> oder <kbd>1</kbd></p><p><kbd>1</kbd>–<kbd>9</kbd> Auswahl in Fenstern (Region, Schwierigkeit, Belohnung, Draft …)</p><p><kbd>Esc</kbd> oder Zurück-Taste (Maus/Browser) Fenster schließen, im Lauf Pause</p><p><kbd>H</kbd> diese Übersicht</p>
+  <h5>Überall</h5><p><kbd>Leertaste</kbd>/<kbd>Enter</kbd> Hauptknopf (Weiter, OK, Nächster Kampf); Revanche nur mit <kbd>Enter</kbd> oder <kbd>1</kbd></p><p><kbd>1</kbd>–<kbd>9</kbd> Auswahl in Fenstern (Region, Schwierigkeit, Belohnung, Draft …)</p><p><kbd>Esc</kbd> Fenster schließen, im Lauf Pause</p><p>Zurück-Taste (Maus/Browser): eine Ebene zurück</p><p><kbd>H</kbd> diese Übersicht</p>
   <h5>Hauptmenü</h5><p><kbd>↑</kbd>/<kbd>↓</kbd> oder <kbd>W</kbd>/<kbd>S</kbd> wählen, <kbd>Enter</kbd> öffnen</p>
   <h5>Laden</h5><p><kbd>F</kbd> Kampf starten · <kbd>D</kbd> neu würfeln · <kbd>R</kbd> Wege · <kbd>E</kbd> Ausgewähltes verkaufen</p><p><kbd>Q</kbd>/<kbd>W</kbd>/<kbd>A</kbd>/<kbd>S</kbd>/<kbd>Y</kbd> Pokémon 1–5 im Laden kaufen</p><p><kbd>1</kbd> Laden · <kbd>2</kbd> Raster · <kbd>3</kbd> Begegnungen · <kbd>+</kbd>/<kbd>−</kbd> Zoom</p>
   <h5>Kampf</h5><p><kbd>Leertaste</kbd> Tempo · <kbd>P</kbd>/<kbd>Esc</kbd> Pause</p></div><div class="rbtns"><button class="pri" id="kbOk">${ic("check")} OK</button></div>`,"narrow",true);$("kbOk").onclick=closeModal;}
@@ -22623,12 +22656,7 @@ window.addEventListener("keydown",e=>{try{
     if(qi!==undefined&&S.shop&&S.shop.mons&&S.shop.mons[qi]){e.preventDefault();e.stopImmediatePropagation();try{buy(qi);}catch(x){}return;}}
  }catch(x){}},true);
 
-/* Zurück-Knopf (Browser und Maus): wirkt wie Esc, solange es im Spiel etwas zum Zurückgehen gibt. Im Hauptmenü ohne Fenster bleibt der normale Browser-Zurück. */
-function kbCanBack(){try{if($("auth")&&$("auth").classList.contains("show"))return false;if($("modal")&&$("modal").classList.contains("show"))return true;if($("result")&&$("result").classList.contains("show"))return false;
-  return typeof S!=="undefined"&&!!S&&!($("menu")&&$("menu").classList.contains("show"));}catch(e){return false;}}
-function kbArm(){try{if(!(history.state&&history.state.pkB))history.pushState({pkB:1},"");}catch(e){}}
-window.addEventListener("popstate",()=>{try{if(!kbCanBack())return;document.body.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));kbArm();}catch(e){}});
-["pointerdown","keydown"].forEach(t=>window.addEventListener(t,()=>{if(kbCanBack())kbArm();},true));
+/* Zurück-Knopf (Browser und Maus): siehe x725.js */
 
 /* ================= v1.58.0.5: KI-Testmodus (nur Konto „requiEM-Claude“) ================= */
 /* An: keine Zwischen-Animationen (window.__fast), Kampf 40×, Musik aus, Spielzustand als Text: PKT.state() und Feld #aiPanel; Aktionen per PKT.act("…"). */
@@ -24088,10 +24116,15 @@ try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>chFit(
 
 /* ---------------- 1) Prognosen: früh aufhören, wenn das Ergebnis klar ist ----------------
    Statt immer 50 Probekämpfe: nach 16 einstimmigen, 24 mit höchstens 1 Ausreißer oder 32 mit höchstens 2 Ausreißern ist Schluss.
-   Der Wert wird vorsichtig hochgerechnet ((Siege+0,5)/(Proben+1)), damit kein „100 %“ allein aus einem frühen Stopp entsteht.
+   Der Wert wird vorsichtig hochgerechnet (siehe v1.71.0.6 unten), damit kein „100 %“ allein aus einem frühen Stopp entsteht.
    KI-Konten rechnen wie bisher immer 50 (gleiche Messbedingungen für den Tester). */
 const SIM_EARLY=[[16,0],[24,1],[32,2]];
 function simEarly(c){if(c.n>=SIM_N)return false;for(const [n,k] of SIM_EARLY)if(c.n>=n&&(c.w<=k||c.w>=c.n-k))return true;return false;}
+/* v1.71.0.6: 16 von 16 Probekämpfen gewonnen hieß bisher schon „98 %“. Das war zu hoch gegriffen. Jetzt vorsichtig ((Siege+1)/(Proben+2), 16 von 16 = 94 %),
+   und der gewählte Gegner wird immer mit allen 50 Proben durchgerechnet. „100 %“ gibt es nicht mehr: auch 50 von 50 ist keine Garantie. */
+const simPicked=en=>!!(S&&S.enc&&en&&(en===S.enemies||en===S.enc.enemies));
+{const _sc=simChance;simChance=function(en){const ki=typeof aiAcc==="function"&&aiAcc();if(!ki&&simPicked(en)){const c=SIMC.cache.get(simBoardSig()+"@"+simEnSig(en));if(c&&c.es&&c.ew>c.es/2){c.n=c.es;c.w=c.ew;delete c.es;}}
+  const p=_sc.apply(this,arguments);if(p==null||ki)return p;const c=SIMC.cache.get(simBoardSig()+"@"+simEnSig(en));return c&&c.n<SIM_N?(c.w+1)/(c.n+2):Math.min(.99,p);};}
 (()=>{const _sw=simWork;simWork=function(){if(typeof aiAcc==="function"&&aiAcc())return _sw.apply(this,arguments);
   SIMC.tm=0;if(!S||B&&!B.done&&!B.sim){SIMC.queue.length=0;return;}const bs=simBoardSig();
   SIMC.queue=SIMC.queue.filter(q=>q.k.startsWith(bs+"@"));if(!SIMC.queue.length)return;
@@ -24099,7 +24132,7 @@ function simEarly(c){if(c.n>=SIM_N)return false;for(const [n,k] of SIM_EARLY)if(
   while(SIMC.queue.length&&performance.now()-t0<simBudget()){const q=SIMC.queue[0];const c=SIMC.cache.get(q.k)||{w:0,n:0,fail:0};
     if(c.n>=SIM_N){SIMC.queue.shift();changed=true;full=true;continue;}
     const r=simOnce(q.en);if(r===null)c.fail++;else{c.n++;if(r)c.w++;}
-    if(simEarly(c)){c.es=c.n;c.w=Math.round(SIM_N*(c.w+.5)/(c.n+1));c.n=SIM_N;}
+    if(simEarly(c)&&!(c.w>c.n/2&&simPicked(q.en))){c.es=c.n;c.ew=c.w;c.w=SIM_N*(c.w+1)/(c.n+2);c.n=SIM_N;}
     SIMC.cache.set(q.k,c);
     if(c.n>=SIM_N||c.fail>4){SIMC.queue.shift();changed=true;full=true;if(c.fail>4&&c.n<SIM_N){const n0=Math.max(1,c.n);c.w=Math.round(SIM_N*c.w/n0);c.n=SIM_N;}}
     else if(c.n>=8&&c.n%4===0)changed=true;}
@@ -24661,6 +24694,164 @@ function mvLauf(k,kind){const R=k.R,A=[],solid=(x,z)=>{for(const c of k.cams||[]
   const _ms=menuBgStart;menuBgStart=function(){try{if(typeof GL!=="undefined"&&GL&&(!MB.loc||!MB.recent)){const a=mvPool();if(a.length){MB.loc=a[Math.floor(Math.random()*a.length)];MB.seed=1+Math.floor(Math.random()*99999);MB.base=(Math.random()-.5)*.7;MB.t=Math.random()*40;const n=typeof szReady==="function"?szReady():[];if(n.length&&Math.random()<.4)MB.loc=n[Math.floor(Math.random()*n.length)];MB.recent=true;}}}catch(e){}return _ms.apply(this,arguments);};
   const _kp=kdPool;kdPool=function(){return _kp.apply(this,arguments).filter(k=>(typeof szIs==="function"&&szIs(k))||mvOrt(k));};})();
 function mvPool(){return Object.keys(LOCS).filter(k=>mvOrt(k)&&LOCS[k].region!=="menue"&&LOCS[k].region!=="special"&&(typeof regUnlocked!=="function"||regUnlocked(LOCS[k].region||"kanto")));}
+
+/* ================================ v1.71.0.5: FLÜSSIGER ================================
+   Colin (16.12.): „spiel muss flüssiger laufen“. Gemessen mit Handy-Ansicht und gebremstem Prozessor: Die Grafikkarte hat Luft, der Engpass ist
+   die Zahl der einzelnen Zeichenbefehle je Bild. Aussehen bleibt gleich, es wird nur Überflüssiges weggelassen oder zusammengefasst:
+   - Kampffelder: 60 einzelne Felder → 3 Gruppen; unsichtbare Felder (Menü, Laden) und Markierungen werden gar nicht mehr gezeichnet
+   - Effekt-Ebene: nur noch zeichnen, wenn es Effekte gibt
+   - Karte: Pflanzen je Art in einem Zug statt je Streifen, Deko um die Auswahlpunkte als ein Netz
+   - Karte: Gelände und Pflanzen außerhalb des Bildes werden nicht mehr gezeichnet
+   - Karte: „Auto“ senkt die Grafikstufe jetzt auch, wenn es nur auf der Karte ruckelt
+   - Handys mit 120-Hz-Bildschirm: 60 statt 120 Bilder (gleichmäßiger, weniger warm)
+   Dazu kleine Änderungen in xmas.js (Schnee), wdio.js (wdView), game.js (flash) und battle.js (Laden-Hintergrund). */
+const PF={z:null,fxN:-1,fxOff:false,hz:0,hzN:0,hzA:[],k:0,last:0,full:false};
+
+/* ---------------- 1) Kampffelder und Effekt-Ebene ---------------- */
+function pfTiles(){
+  const M=new THREE.Matrix4();PF.z=[0,1,2].map(zone=>{const L=GL.tiles.filter(T=>T.zone===zone);if(!L.length)return null;const src=L[0].m,m=src.material.clone(),im=new THREE.InstancedMesh(src.geometry,m,L.length);
+    L.forEach((T,i)=>{M.makeTranslation(T.m.position.x,T.m.position.y,T.m.position.z);im.setMatrixAt(i,M);T.m.visible=false;});im.frustumCulled=false;im.renderOrder=src.renderOrder;GL.scene.add(im);return{im,src:src.material};}).filter(Boolean);}
+/* Farbe und Deckkraft stehen weiter in den einzelnen Feldern (je Zone immer gleich) und werden hier nur übernommen */
+function pfSicht(){
+  if(!PF.z)pfTiles();for(const z of PF.z){const o=z.src.opacity;z.im.visible=o>.004;z.im.material.opacity=o;z.im.material.color.copy(z.src.color);}
+  for(const h of GL.hl)h.m.visible=h.m.material.opacity>.004;GL.portal.visible=GL.portal.material.opacity>.004;}
+function pfFxLeer(){if(FX.objs.length||!FX.sys)return false;for(const k in FX.sys)if(FX.sys[k].n)return false;return true;}
+function pfInit(){if(typeof GL==="undefined"||!GL||PF.z)return;
+  const r=GL.r,_r=r.render;r.render=function(sc){if(sc===GL.scene)try{pfSicht();}catch(e){}return _r.apply(r,arguments);};
+  const f=GL.fr,_f=f.render,cv=f.domElement;f.render=function(sc){
+    if(sc===GL.fx&&pfFxLeer()&&PF.fxN===GL.fx.children.length){if(!PF.fxOff){PF.fxOff=true;cv.style.visibility="hidden";}return;}
+    const x=_f.apply(f,arguments);if(sc===GL.fx)PF.fxN=f.info.render.calls===0?GL.fx.children.length:-1;if(PF.fxOff){PF.fxOff=false;cv.style.visibility="";}return x;};}
+{const _i=initThree;initThree=function(){const r=_i.apply(this,arguments);try{pfInit();}catch(e){console.warn("pf",e);}return r;};}
+
+/* ---------------- 2) Karte: Pflanzen je Art in einem Zug ----------------
+   Alle Streifen einer Art liegen hintereinander in einem Puffer; bei Bewegung der Karte wird nur der sichtbare Abschnitt nach vorn kopiert. */
+{const _p=wdPlant;wdPlant=function(){const alt=_p.apply(this,arguments),grp=new THREE.Group(),G=new Map();
+  for(const m of alt.children){const L=G.get(m.geometry)||[];L.push(m);G.set(m.geometry,L);}
+  for(const [g,L] of G){L.sort((a,b)=>a.userData.cx-b.userData.cx);let n=0;for(const m of L)n+=m.count;const im=new THREE.InstancedMesh(g,L[0].material,n),M=new Float32Array(n*16),C=new Float32Array(n*3),st=[];let o=0;
+    for(const m of L){M.set(m.instanceMatrix.array.subarray(0,m.count*16),o*16);C.set(m.instanceColor.array.subarray(0,m.count*3),o*3);st.push([m.userData.cx,o,o+m.count]);o+=m.count;}
+    im.instanceColor=new THREE.BufferAttribute(new Float32Array(C),3);im.instanceMatrix.array.set(M);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.instanceColor.setUsage(THREE.DynamicDrawUsage);
+    im.frustumCulled=false;im.castShadow=L[0].castShadow;im.receiveShadow=L[0].receiveShadow;im.userData={pf:1,M,C,st,a:0,b:n,n,cx:0};grp.add(im);}
+  return grp;};}
+function pfAbschnitt(im,a,b){const U=im.userData;if(U.a===a&&U.b===b)return;U.a=a;U.b=b;im.count=b-a;im.visible=b>a;if(b<=a)return;
+  for(const [at,src,k] of [[im.instanceMatrix,U.M,16],[im.instanceColor,U.C,3]]){at.array.set(src.subarray(a*k,b*k));at.updateRange.offset=0;at.updateRange.count=(b-a)*k;at.needsUpdate=true;}}
+wdCull=function(){if(!WL||!WL.plants||!WL.cam)return;
+  /* Schatten werden nur einmal je Region berechnet: dafür müssen einmal alle Pflanzen da sein */
+  const voll=WL.r.shadowMap.enabled&&WL.r.shadowMap.needsUpdate;
+  const half=26*Math.max(1,WL.camPos.distanceTo(WL.look)/23)*Math.max(1,WL.W/Math.max(1,WL.H2)/1.6)+9,W=pfBreite(),x0=Math.max(WL.look.x-half,W?W[0]-12:-1e9),x1=Math.min(WL.look.x+half,W?W[1]+12:1e9);/* 12 = halber Streifen + Baumbreite */
+  for(const m of WL.plants.children){const U=m.userData;if(voll){pfAbschnitt(m,0,U.n);continue;}let a=-1,b=0;for(const s of U.st)if(s[0]>x0&&s[0]<x1){if(a<0)a=s[1];b=s[2];}pfAbschnitt(m,a<0?0:a,a<0?0:b);}};
+
+/* ---------------- 3) Karte: Deko um die Auswahlpunkte als ein Netz ---------------- */
+{const _s=setMarks;setMarks=function(){const r=_s.apply(this,arguments);try{pfMarks();}catch(e){console.warn("pfMarks",e);}return r;};}
+function pfMarks(){const mat=wdMat(WL.uT),L=WL.marks.children.filter(m=>m.isMesh&&!m.isInstancedMesh&&m.material===mat&&!m.userData.pf);if(L.length<2)return;
+  let n=0;for(const m of L)n+=m.geometry.attributes.position.count;const P=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3),v=new THREE.Vector3(),q=new THREE.Matrix3();let o=0;
+  for(const m of L){m.updateMatrix();q.getNormalMatrix(m.matrix);const g=m.geometry.attributes,c=g.position.count;
+    for(let i=0;i<c;i++){v.fromBufferAttribute(g.position,i).applyMatrix4(m.matrix).toArray(P,(o+i)*3);v.fromBufferAttribute(g.normal,i).applyMatrix3(q).normalize().toArray(N,(o+i)*3);}
+    C.set(g.color.array.subarray(0,c*3),o*3);o+=c;WL.marks.remove(m);}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(P,3));g.setAttribute("normal",new THREE.BufferAttribute(N,3));g.setAttribute("color",new THREE.BufferAttribute(C,3));
+  const m=new THREE.Mesh(g,mat);m.userData.pf=1;WL.marks.add(m);}
+
+/* ---------------- 4) Grafikstufe „Auto“ auch auf der Karte messen ---------------- */
+{const _a=animWorld;animWorld=function(dt){try{gfxTick(dt);}catch(e){}return _a.apply(this,arguments);};}
+
+/* ---------------- 5) 120-Hz-Handys: jedes zweite Bild auslassen ----------------
+   Nur bei Touch-Geräten und nur, wenn der Bildschirm wirklich mit mindestens ~110 Hz läuft (90 Hz bleibt, sonst wären es nur 45 Bilder). */
+const PF_TOUCH=(()=>{try{return matchMedia("(pointer:coarse)").matches;}catch(e){return false;}})();
+function pfHalb(now){const d=now-PF.last;PF.last=now;if(d>0&&d<100){PF.hzA.push(d);if(PF.hzA.length>=60){const s=PF.hzA.sort((a,b)=>a-b);PF.hz=1000/s[30];PF.hzA=[];}}return PF.hz>110&&((PF.k++)&1)===1;}
+if(PF_TOUCH){const _fr=frame;frame=function(now){if(pfHalb(now)){requestAnimationFrame(frame);return;}return _fr.apply(this,arguments);};}
+
+/* ---------------- 6) Karte: nur zeichnen, was im Bild ist ----------------
+   Gelände in 12 Streifen (gleiche Punkte, eigener Index): three.js lässt Streifen außerhalb des Bildes weg. Bei den Pflanzen zählt jetzt der echte Bildausschnitt,
+   auf dem Handy im Hochformat ist der viel schmaler als bisher angenommen. */
+{const _t=wdTerrain;wdTerrain=function(){const r=_t.apply(this,arguments);try{const m=r.mesh,g=m.geometry,P=g.attributes.position.array,I=g.index.array,n=12,x0=P[0],w=(P[P.length-3]-x0)/n,L=Array.from({length:n},()=>[]);
+    for(let i=0;i<I.length;i+=6){const k=Math.min(n-1,Math.max(0,Math.floor((P[I[i]*3]-x0)/w)));for(let j=0;j<6;j++)L[k].push(I[i+j]);}
+    const G=new THREE.Group(),v=new THREE.Vector3();for(const l of L){if(!l.length)continue;const q=new THREE.BufferGeometry();for(const a of ["position","normal","color"])q.setAttribute(a,g.attributes[a]);q.setIndex(new THREE.BufferAttribute(new Uint32Array(l),1));
+      const b=new THREE.Box3();for(const i of l)b.expandByPoint(v.set(P[i*3],P[i*3+1],P[i*3+2]));q.boundingBox=b;q.boundingSphere=b.getBoundingSphere(new THREE.Sphere());const s=new THREE.Mesh(q,m.material);s.receiveShadow=m.receiveShadow;G.add(s);}
+    r.mesh=G;}catch(e){console.warn("pfTerrain",e);}return r;};}
+const _pfA=new THREE.Vector3(),_pfB=new THREE.Vector3();
+/* sichtbarer Bereich links/rechts auf dem Boden, aus den vier Bildecken; null = Ecke schaut in den Himmel */
+function pfBreite(){const c=WL.cam;c.updateMatrixWorld();let a=1e9,b=-1e9;_pfA.setFromMatrixPosition(c.matrixWorld);
+  for(const x of [-1,1])for(const y of [-1,1]){_pfB.set(x,y,.5).unproject(c).sub(_pfA);if(_pfB.y>-.02)return null;const t=-_pfA.y/_pfB.y,X=_pfA.x+_pfB.x*t;if(X<a)a=X;if(X>b)b=X;}return[a,b];}
+
+/* ================================ v1.71.0.6: ZURÜCK-TASTE UND PFADE ================================
+   Colin (17.12.): Zurück-Taste öffnete im Lauf das Pausenmenü statt zurückzugehen; bei Pokémon mit mehreren Entwicklungen
+   war nicht zu sehen, welcher Pfad schon gewählt ist. */
+
+/* ---------------- 1) Pfad 1/2/3 einer Unterklasse ----------------
+   Der Platz (a/b/c) bleibt beim Wechsel in eine andere Entwicklung gleich (x695.js), darum zeigt die Nummer überall denselben Weg. */
+const pthN=k=>{const i="abc".indexOf(String(k||"").slice(-1));return i<0||!(SPECS[k]&&SPECS[k].line)?0:i+1;};
+const pthEn=()=>typeof LANG!=="undefined"&&LANG==="en";
+const pthTag=k=>{const n=pthN(k);return n?`<span class="pth" translate="no"><i${n===1?' class="on"':""}></i><i${n===2?' class="on"':""}></i><i${n===3?' class="on"':""}></i>${pthEn()?"PATH":"PFAD"} ${n}</span>`:"";};
+/* Welche Klasse wird aus k, wenn sich u in die Art id entwickelt? (gleicher Platz in der neuen Linie) */
+function pthInto(k,id){const s=SPECS[k],sp=SPECIES[id];if(!s||!s.line||!sp)return null;const lk=sp.lk||(sp.line&&sp.line.k);const nk=lk+k.slice(s.line.length);return SPECS[nk]?nk:(sp.lk?null:k);}
+/* Entwicklungen, die von der Art sp noch offen sind (Trasla und Kirlia → Guardevoir / Galagladi) */
+function pthBranch(sp){let s=SPECIES[sp],g=0;while(s&&g++<4){if(s.branch)return s.branch;s=s.next?SPECIES[s.next]:null;}return null;}
+/* Zeilen „als Galagladi: Beschützer“ unter einer Unterklasse */
+function pthRows(u,k){const b=pthBranch(u.sp);if(!b||b.length>4)return "";const R=b.map(id=>[id,pthInto(k,id)]).filter(x=>x[1]);if(R.length<2||new Set(R.map(x=>x[1])).size<2)return "";
+  return `<div class="pthR">${R.map(([id,nk])=>`<span><small>${pthEn()?"as":"als"} ${SPECIES[id].name}</small><b>${specN(nk,{sp:id})}</b></span>`).join("")}</div>`;}
+
+/* Zeile „Dein Pfad“ über der Entwicklungs- und der Aufstiegs-Wahl */
+function pthLine(u,br){const k=(u.spec||[])[0],n=pthN(k);if(!n)return "";const en=pthEn();
+  return `<div class="pthL">${pthTag(k)}<span>${br?(en?`Chosen at the first fusion: <b>${specN(k,u)}</b>. Every evolution keeps this path.`:`Bei der 1. Fusion gewählt: <b>${specN(k,u)}</b>. Der Pfad bleibt bei jeder Entwicklung gleich.`)
+    :(en?`Chosen at the first fusion. These ascensions belong to <b>${specN(k,u)}</b>.`:`Bei der 1. Fusion gewählt. Diese Aufstiege gehören zu <b>${specN(k,u)}</b>.`)}</span></div>`;}
+
+/* ---------------- 2) Zurück-Taste (Browser und Maus): genau eine Ebene zurück ----------------
+   Fenster → vorheriges Fenster oder schließen · gewählte Begegnung → Wege · Begegnung/Raster → vorheriger Reiter ·
+   ganz vorn im Laden und im Kampf → Pause. Im Hauptmenü ohne Fenster bleibt der normale Browser-Zurück. */
+const BK={tabs:[],N:5};
+{const _st=setTab;setTab=function(){const p=tab,r=_st.apply(this,arguments);if(p!==tab){const i=BK.tabs.indexOf(tab);if(tab==="shop")BK.tabs=[];else if(i>=0)BK.tabs.length=i;else BK.tabs.push(p);}return r;};}
+const bkOn=id=>{const e=$(id);return !!(e&&e.classList.contains("show"));};
+const BK_IDS="#ngBack,#dbBack,#meBack,#chatBack,#rkBx,#mLbX,#cdBack,#abCBack,#bstBack,#admCbBack,#admGeNo,#admGrNo,#gBack,#dBack,#frBack,#ovClose,#qNo,#sNo,#dNo,#wNo,#kiN,#kiN2,#lzNo";
+function bkCan(){try{if(bkOn("auth"))return false;if(bkOn("modal")||window.__gbOpen||(typeof MBS!=="undefined"&&MBS.on))return true;
+  return typeof S!=="undefined"&&!!S&&!bkOn("menu");}catch(e){return false;}}
+const bkEsc=()=>document.body.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
+function bkGo(){
+  if(bkOn("modal")){const mb=$("mbox"),d=mb.querySelector(".dxDet .dxX");if(d){d.click();return;}
+    const b=[...mb.querySelectorAll(BK_IDS)].filter(_kVis)[0];if(b){b.click();return;}
+    if(modalClose){try{sfx("click");}catch(e){}closeModalX();}return;}                                  /* Pflichtwahl (z. B. Entwicklung): bleibt offen */
+  if(window.__gbOpen||(typeof MBS!=="undefined"&&MBS.on)||document.querySelector(".cine-ov")){bkEsc();return;}
+  if(!S||bkOn("menu")||bkOn("result")||bkOn("vs")||$("stScene"))return;
+  if(S.phase!=="shop"){pauseMenu();return;}
+  if(tab==="enc"&&S.enc&&!BOSSES[S.round]&&!S.revanche&&!S.duel&&S.paths){sfx("click");backToPaths();return;}
+  if(tab!=="shop"){sfx("click");setTab(BK.tabs[BK.tabs.length-1]||"shop");render();return;}
+  pauseMenu();}
+/* Mehrere Einträge im Verlauf: Der Browser überspringt Einträge, die ohne Klick entstanden sind. Mit Vorrat klappt auch mehrmals Zurück ohne Klick dazwischen. */
+const bkN=()=>(history.state&&history.state.pkB)|0;
+function bkArm(){try{for(let n=bkN()+1;n<=BK.N;n++)history.pushState({pkB:n},"");}catch(e){}}
+window.addEventListener("popstate",()=>{try{if(bkCan()){bkGo();if(bkN()<1)bkArm();}else if(bkN()>0)history.go(-bkN());}catch(e){console.warn("bk",e);}});
+["pointerdown","keydown"].forEach(t=>window.addEventListener(t,()=>{if(bkCan())bkArm();},true));
+{const _om=openModal;openModal=function(){const r=_om.apply(this,arguments);setTimeout(()=>{if(bkCan())bkArm();},0);return r;};}
+
+/* ---------------- 3) Doppelklick auf „Zur Begegnung“ startet den Kampf ----------------
+   Der erste Klick öffnet sofort die Begegnung. Kommt an derselben Stelle gleich ein zweiter, geht es direkt los (Boss oder schon gewählter Weg). */
+const encReady=()=>!!(S&&S.phase==="shop"&&S.enc&&S.enc.type!=="event"&&!S.duel&&boardUnits().length);
+function encDbl(e){if(!e||!encReady())return;const x=e.clientX,y=e.clientY,t0=performance.now(),off=()=>{window.removeEventListener("click",h,true);clearTimeout(tm);},
+    h=ev=>{off();if(performance.now()-t0>450||Math.hypot(ev.clientX-x,ev.clientY-y)>30||!encReady()||bkOn("modal"))return;ev.preventDefault();ev.stopImmediatePropagation();fight();},tm=setTimeout(off,460);
+  setTimeout(()=>window.addEventListener("click",h,true),0);}
+
+/* ---------------- 4) VS-Bildschirm: Gegner-Sprites in ganzen Bildpunkten ----------------
+   Bisher wurden sie krumm vergrößert (z. B. 1,85-fach): Pixelreihen waren unterschiedlich dick oder fehlten. Jetzt immer glatt 1-, 2-, 3-fach. */
+function vsFit(img){if(!img||img.tagName!=="IMG")return img;const go=()=>{try{const w=img.naturalWidth,h=img.naturalHeight,box=img.closest(".v4m"),tm=img.closest(".v4Team");if(!w||!h||!box||!tm||!box.offsetHeight)return;
+    const d=(window.devicePixelRatio||1)*(window.UIZ||1),m=Math.max(w,h),F=Math.min(1,Math.pow(m/96,.6));let k=Math.max(1,Math.round(F*box.offsetHeight/m*d));while(k>1&&k*w/d>tm.offsetWidth*(box.classList.contains("lead")?(innerWidth<761?.6:.46):.3))k--;
+    img.style.height=h*k/d+"px";img.style.width=w*k/d+"px";img.style.flex="none";}catch(e){}};
+  if(img.complete&&img.naturalWidth)go();else img.addEventListener("load",go,{once:true});return img;}
+
+/* Lieblings-Pokémon im VS-Bildschirm: breite Sprites ragten auf dem Handy weit in die Hälfte des Gegners, jetzt höchstens so breit wie der eigene Platz */
+function favFit(img){if(!img||img.tagName!=="IMG")return img;const go=()=>{try{const w=img.naturalWidth,h=img.naturalHeight,b=img.closest(".v4Fav");if(!w||!h||!b||!b.offsetWidth||!img.offsetHeight)return;const W=b.offsetWidth;if(img.offsetHeight*w/h>W){img.style.height=W*h/w+"px";img.style.width=W+"px";img.style.flex="none";}}catch(e){}};
+  if(img.complete&&img.naturalWidth)go();else img.addEventListener("load",go,{once:true});return img;}
+
+/* nachgeladene Sprites (anfangs Platzhalter) bekommen dieselbe Größe */
+{const _sw=sprSwapWaiting;sprSwapWaiting=function(){const r=_sw.apply(this,arguments);try{document.querySelectorAll("#vs .v4m img").forEach(vsFit);document.querySelectorAll("#vs .v4Fav img").forEach(favFit);}catch(e){}return r;};}
+
+/* ---------------- 5) Englisch ---------------- */
+Object.assign(EN,{"Fenster schließen, im Lauf Pause":"close window, pause in a run","Zurück-Taste (Maus/Browser): eine Ebene zurück":"Back button (mouse/browser): go back one level","Sehr gut":"Very good",
+ "Zurück-Taste, Pfade und Korrekturen":"Back button, paths and fixes",
+ "Die Zurück-Taste von Maus und Browser geht jetzt wirklich eine Ebene zurück: vom offenen Fenster ins vorherige, von der gewählten Begegnung zu den Wegen, von dort zum Raster und in den Laden. Das Pausenmenü kommt nur noch ganz vorn im Laden und im Kampf.":"The back button of your mouse and browser now really goes back one level: from an open window to the previous one, from the chosen encounter to the paths, and from there to the grid and the shop. The pause menu only appears at the very front in the shop and during battle.",
+ "Unterklassen zeigen jetzt ihren Pfad (1, 2 oder 3). Bei Pokémon mit mehreren Entwicklungen wie Kirlia siehst du schon bei der ersten Fusion, was daraus bei Guardevoir und Galagladi wird. Bei der zweiten Fusion steht dein gewählter Pfad dabei.":"Subclasses now show their path (1, 2 or 3). For Pokémon with several evolutions such as Kirlia, the first fusion already shows what it becomes for Gardevoir and Gallade. The second fusion shows the path you chose.",
+ "Doppelklick auf „Zur Begegnung“ im Raster startet den Kampf sofort, zum Beispiel vor einem Boss.":"Double-click “To encounter” on the grid to start the battle right away, for example before a boss.",
+ "Siegchance ehrlicher: Bisher standen schon nach 16 gewonnenen Probekämpfen 98 % da. Jetzt wird der gewählte Gegner immer mit 50 Probekämpfen durchgerechnet. „Sicher“ gibt es erst ab 97 %.":"More honest win chance: until now, 16 won trial battles were enough to show 98%. The chosen enemy is now always calculated with 50 trial battles. “Safe” only appears from 97%.",
+ "Der Verlauf in der Statistik zeigt jetzt die richtige Region statt überall Kanto, auch bei älteren Läufen.":"The history in the statistics now shows the correct region instead of Kanto everywhere, including for older runs.",
+ "VS-Bildschirm: Die gegnerischen Pokémon werden sauber in ganzen Pixeln gezeigt, stehen in zwei Reihen und überdecken sich weniger. Bosse stehen vorn in der Mitte. Auf dem Handy ragt dein Lieblings-Pokémon nicht mehr zum Gegner hinüber.":"VS screen: enemy Pokémon are drawn cleanly in whole pixels, stand in two rows and overlap less. Bosses stand front and center. On phones your favorite Pokémon no longer reaches over to the enemy side.",
+ "Season-Abzeichen im VS-Bildschirm von Geisterkämpfen werden wieder richtig angezeigt.":"Season badges on the VS screen of ghost battles are displayed correctly again."});
 
 /* v1.39.0: Edelsteine pro Lauf gesenkt – mehr Läufe nötig */
 const GEM_RUN_MUL=.6;
@@ -25253,7 +25444,7 @@ function enterBattleMode(on){document.body.classList.toggle("battle",on);documen
    VS-Einschlag in der Naht, rechts das gegnerische Team (Live-Duell: Karte des Gegners). 5 Sekunden, nicht überspringbar (lädt im Hintergrund). */
 function vsSplash(cb){
   const boss=BOSSES[S.round],vs=$("vs"),enc=S.enc,D=DIFF[enc.type]||{n:""},vsSec=S.duel?5:3;
-  const en=S.enemies||[],pwr=u=>(u.mult||1)*10+(u.stars||0)*3+((SPECIES[u.sp]||{}).stage||0)+(u.megaK?4:0),team=en.slice().sort((a,b)=>pwr(b)-pwr(a));
+  const en=S.enemies||[],pwr=u=>(boss&&SPECIES[u.sp]&&SPECIES[u.sp].name===boss.name?1e3:boss&&/legend/i.test(boss.sub||"")&&SPECIES[u.sp]&&SPECIES[u.sp].line.leg?500:0)+(u.mult||1)*10+(u.stars||0)*3+((SPECIES[u.sp]||{}).stage||0)+(u.megaK?4:0),team=en.slice().sort((a,b)=>pwr(b)-pwr(a));
   let me;try{me=cardMine();}catch(e){me={name:USER||"Du",fav:25,bg:"std",title:"",badges:[]};}
   const op=S.duel?(DU.peerCard||{name:S.duel.peerName||"Gegner",fav:25,bg:"std",title:"",badges:[]}):null;
   const wc=S.duel?0:(()=>{try{return winChance(en,enc&&enc.type);}catch(e){return .5;}})(),wv=Math.round(wc*100),wcol=wc>=.9?"#4dffa6":wc>=.65?"#5cf2ff":wc>=.35?"#ffd84a":"#ff5a5a";
@@ -25273,7 +25464,7 @@ function vsSplash(cb){
    <div class="v4R${S.duel?"":" en en-"+(boss?"boss":enc.type)}">${S.duel?bgHTML(op.bg)+(typeof fameVsBack==="function"?fameVsBack(op,"R"):""):`<span class="v4RBg">${bgHTML(ec.bg)}</span><i class="v4RDim"></i>${ec.team&&!(ec.team[2]&&CARD_BG[ec.team[2]])?`<i class="v4Emb">${ec.team[1]}</i>`:""}${boss?`<i class="v4BossRim"></i>`:""}<i class="v4Str"></i>`}<i class="v4Cine R"></i><i class="v4ShR"></i></div>
    <svg class="v4Seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="56.4,0 57.6,0 43.6,100 42.4,100"/></svg>
    ${typeof fameVsFront==="function"?fameVsFront(me,"L"):""}<div class="v4Fav L"><div class="bob"></div></div>
-   ${S.duel?`${typeof fameVsFront==="function"?fameVsFront(op,"R"):""}<div class="v4Fav R"><div class="bob"></div></div>`:`<i class="v4Plat"></i><div class="v4Team">${ord.map(u=>`<div class="v4m${u===show[0]?" lead":""}" style="--d:${show.indexOf(u)}"><span class="sp" data-k="${show.indexOf(u)}"></span></div>`).join("")}${team.length>7?`<div class="v4more">+${team.length-7}</div>`:""}</div>`}
+   ${S.duel?`${typeof fameVsFront==="function"?fameVsFront(op,"R"):""}<div class="v4Fav R"><div class="bob"></div></div>`:`<i class="v4Plat"></i><div class="v4Team">${ord.map(u=>`<div class="v4m${u===show[0]?" lead":((show.indexOf(u)+1)>>1)%2&&show.length>3?" bk":""}" style="--d:${show.indexOf(u)}"><span class="sp" data-k="${show.indexOf(u)}"></span></div>`).join("")}${team.length>7?`<div class="v4more">+${team.length-7}</div>`:""}</div>`}
    <div class="v4P L"><b>${typeof fameLegCrown==="function"?fameLegCrown(me):""}${typeof fameNameHtml==="function"?fameNameHtml(me.name,me):esc(me.name)}</b>${me.title?`<small${tt(me)}>${esc(me.title)}</small>`:""}${typeof fameLegLine==="function"?fameLegLine(me):""}</div>
    <div class="v4B L">${bdg(me)}</div>
    <div class="v4P R${boss?" boss":""}${ghost?" vGh":""}${ec&&ec.team?" vEv":""}">${boss?`<em>BOSSKAMPF</em>`:ghost?`<em class="gh">${ic("ghost")} GEISTERKAMPF</em>`:ec&&ec.team?`<em class="ev">${esc(ec.team[0]).toUpperCase()}</em>`:""}<b>${typeof fameNameHtml==="function"&&(S.duel?op:gc)?fameNameHtml(rName,S.duel?op:gc):esc(rName)}${typeof fameLegCrown==="function"&&(S.duel?op:gc)?fameLegCrown(S.duel?op:gc):""}</b>${rSub?`<small${S.duel?tt(op):gc?tt(gc):""}>${esc(rSub)}</small>`:""}${typeof fameLegLine==="function"&&(S.duel?op:gc)?fameLegLine(S.duel?op:gc):""}${S.duel?"":`<span class="v4wc" style="--c:${wcol}">${ic("swords")} Siegchance ~${wv} %</span>`}${ghost?`<div class="v4Bi" id="v4GhB">${gc?bdg(gc):""}</div>`:""}</div>
@@ -25286,9 +25477,9 @@ function vsSplash(cb){
   if(ghost&&!gc&&typeof geistCardOf==="function"){const t0=Date.now(),iv=setInterval(()=>{if(!vs.classList.contains("show")||Date.now()-t0>vsSec*1000){clearInterval(iv);return;}const c=geistCardOf(enc.ghost);if(!c)return;clearInterval(iv);
     const bgE=vs.querySelector(".v4RBg"),bE=vs.querySelector("#v4GhB"),sm=vs.querySelector(".v4P.R small");if(bgE)bgE.innerHTML=bgHTML(c.bg);if(bE)bE.innerHTML=bdg(c);if(sm&&c.title)sm.textContent=c.title;
     try{if(typeof cardHydrate==="function"){if(bgE)cardHydrate(bgE);if(bE)cardHydrate(bE);}}catch(e){}},150);}
-  const putFav=(sel,id,sh,fl,mk)=>{const b=vs.querySelector(sel);if(b)try{const im=natFit(spriteEl(SPECIES[id]?id:25,"",{shiny:sh===2||sh==="a"?"a":!!sh,mega:SPECIES[id]&&mk?mk:undefined}),1);b.appendChild(typeof sprAlign==="function"?sprAlign(im,fl):im);}catch(e){}};
+  const putFav=(sel,id,sh,fl,mk)=>{const b=vs.querySelector(sel);if(b)try{const im=natFit(spriteEl(SPECIES[id]?id:25,"",{shiny:sh===2||sh==="a"?"a":!!sh,mega:SPECIES[id]&&mk?mk:undefined}),1);b.appendChild(typeof sprAlign==="function"?sprAlign(im,fl):im);favFit(im);}catch(e){}};
   putFav(".v4Fav.L .bob",me.fav,me.favSh,true,me.favM);if(S.duel)putFav(".v4Fav.R .bob",op.fav,op.favSh,false,op.favM);
-  vs.querySelectorAll(".v4m .sp[data-k]").forEach(e=>{const u=show[+e.dataset.k];if(u)try{e.appendChild(natFit(spriteEl(u),1));}catch(x){}});
+  vs.querySelectorAll(".v4m .sp[data-k]").forEach(e=>{const u=show[+e.dataset.k];if(u)try{const im=natFit(spriteEl(u),1);e.appendChild(im);vsFit(im);}catch(x){}});
   $("bMine").textContent=(USER||"DU").toUpperCase();$("bMineS").textContent=`${boardUnits().length} Pokémon`;$("bEnemy").textContent=(S.duel?op.name:boss?boss.name:enc.name).toUpperCase();$("bEnemyS").textContent=S.duel?"Live-Duell":(ec&&ec.team&&ec.team[2]?ec.team[0]:D.n)+(S.revanche?" · Revanche":"");
   vs.onclick=null;vs.classList.add("show");sfx("vs");setTimeout(()=>{if(vs.classList.contains("show")){sfx("crit",.05);sfx("boom",.25);}},320);
   let done=false;const S0=S;const fin=()=>{if(done)return;done=true;vs.classList.add("out");setTimeout(()=>{vs.classList.remove("show","out");vs.innerHTML="";if(!S||S!==S0)return;cb();},window.__fast?0:360);};
@@ -25426,7 +25617,7 @@ function koFromSave(){if(!S)return;S.phase="ko";B={done:true,F:[],proj:[],zones:
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{setTab(b.dataset.tab);render();});
 $("btnReroll").onclick=()=>{sfx("click");doReroll();};$("btnXp").onclick=()=>buyXP();
 $("toRaster").onclick=()=>{setTab("raster");render();};
-$("toEnc").onclick=()=>{setTab("enc");render();};$("infoTgl").onclick=()=>{document.body.classList.toggle("infoOpen");sfx("click",.04);};
+$("toEnc").onclick=e=>{encDbl(e);setTab("enc");render();};$("infoTgl").onclick=()=>{document.body.classList.toggle("infoOpen");sfx("click",.04);};
 $("goldChip").onclick=e=>{e.stopPropagation();$("incPop").classList.toggle("show");};
 document.addEventListener("click",()=>$("incPop").classList.remove("show"));
 const setSpeed=(v,remote)=>{speed=v;$("bSpeed").querySelector("span").textContent=speed+"×";if(!remote&&typeof S!=="undefined"&&S&&S.duel&&typeof duelSend==="function")duelSend("spd",{s:v});};
@@ -25442,7 +25633,7 @@ function pauseMenu(){
   openModal(`<h2>${ic("menu")} PAUSE</h2><div class="pauseInfo"><span>${S.abyss?`${ic("skull")} Abgrund · Ebene ${S.round}`:S.tower?`${ic("tower")} Kampfturm`:`${ic(MODES[S.mode].ic)} ${MODES[S.mode].n}`}</span>${S.mono&&TYPES[S.mono]?`<span style="color:${TYPES[S.mono][1]}">${ic("flag")} Monotyp: ${TYPES[S.mono][0]}</span>`:""}${S.iron?`<span>${ic("heart")} Eisenmann</span>`:""}${S.poor?`<span>${ic("coin")} Sparfuchs</span>`:""}${S.small?`<span>${ic("users")} Kleines Team</span>`:""}${S.allin?`<span>${ic("atk")} Alles oder nichts</span>`:""}<span>${ic(S.tower?"tower":"flag")} ${S.tower?"Kampfturm · Ebene "+(S.round-twOff()):"Runde "+S.round+"/20"}</span><span>${ic("coin")} ${S.gold} Gold</span><span>${ic("trophy")} ${S.wins} Siege</span><span>${ic("heart")} ${S.revives} Wiederbelebungen</span></div>
    <div class="setList pgrid">${row("pRes","play","Weiterspielen",inB?"Der Kampf läuft weiter":"Zurück ins Spiel","main")}${row("pHelp","help","Anleitung","So funktioniert Pokélings")}${row("pSnd","bolt",SFX.label(),"Klicken zum Wechseln")}${row("pGfx","eye",typeof gfxLabel==="function"?gfxLabel():"Grafik","Klicken zum Wechseln")}${row("pMus","play",typeof BGM!=="undefined"?BGM.label():"Musik","Klicken zum Wechseln")}${row("pLang","dex",LANG==="en"?"Language: English":"Sprache: Deutsch",LANG==="en"?"Click: Deutsch":"Klicken: English")}
    ${row("pMenu","logout","Hauptmenü",inB?"Achtung: ein laufender Kampf zählt als Niederlage":"Spielstand wird gespeichert")}${S.tower?row("pQuit","flag","Turm verlassen","Beendet den Aufstieg, du bekommst Edelsteine für jede geschaffte Ebene","danger"):row("pQuit","flag","Lauf aufgeben","Beendet den Lauf, du bekommst Edelsteine für deinen Fortschritt","danger")}</div>`,"narrow pauseM",resume);
-  $("pRes").onclick=()=>{closeModal();resume();};$("pHelp").onclick=()=>{help();};
+  $("pRes").onclick=()=>{closeModal();resume();};$("pHelp").onclick=()=>{help(null,()=>pauseMenu());};
   $("pSnd").onclick=()=>{$("pSnd").querySelector("b").textContent=SFX.cycle();sfx("coin");};$("pMus").onclick=()=>{$("pMus").querySelector("b").textContent=BGM.cycle();sfx("click");};$("pGfx").onclick=()=>{$("pGfx").querySelector("b").textContent=gfxCycle();};$("pLang").onclick=()=>setLang(LANG==="en"?"de":"en");
   $("pMenu").onclick=()=>{closeModal();if(S.duel){duelSend("gg",{});mpLeave(true);if(B)B.done=true;S=null;B=null;clearVis();clearFx();$("texts").innerHTML="";$("vs").classList.remove("show");enterBattleMode(false);showMenu();return;}if(inB){abortBattle();}showMenu();};
   $("pQuit").onclick=()=>{openModal(`<h2>${ic("flag")} ${S.tower?"TURM VERLASSEN?":"LAUF AUFGEBEN?"}</h2><div class="lead">${S.tower?`Der Aufstieg endet auf Ebene ${S.round-twOff()}. Du bekommst Edelsteine für jede geschaffte Ebene. Das kann nicht rückgängig gemacht werden.`:`Der Lauf endet in Runde ${S.round}. Du bekommst Edelsteine für deinen bisherigen Fortschritt. Das kann nicht rückgängig gemacht werden.`}</div><div class="rbtns" style="margin-top:14px"><button class="pri hot" id="qYes">${ic("flag")} ${S.tower?"JA, VERLASSEN":"JA, AUFGEBEN"}</button><button class="btn" id="qNo">${ic("back")} Doch nicht</button></div>`,"narrow",()=>pauseMenu());
@@ -25473,12 +25664,12 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   try{
     if(B&&!B.done&&!window.__aiTick){if(B.det){B.acc+=dt*speed;let n=0;while(B.acc>=DSTEP&&n<14&&B&&!B.done){RNG=B.rng;try{step(DSTEP);}finally{RNG=null;}B.acc-=DSTEP;n++;}}else for(let i=0;i<speed;i++)step(dt);}
-    if(B&&S&&(S.phase==="battle"||B.done)){$("timer").textContent=Math.max(0,Math.ceil(FIGHT_TIME-Math.max(0,B.t-INTRO)));$("timer").classList.toggle("fat",ftime()>0);const hm=B.F.filter(f=>f.side==="mine"&&f.alive).reduce((a,f)=>a+Math.max(0,f.hp),0),he=B.F.filter(f=>f.side==="enemy"&&f.alive).reduce((a,f)=>a+Math.max(0,f.hp),0);const pm=Math.min(100,hm/B.hp0.mine*100),pe=Math.min(100,he/B.hp0.enemy*100);$("hpMine").firstChild.style.width=(MIR?pe:pm)+"%";$("hpEnemy").firstChild.style.width=(MIR?pm:pe)+"%";}
+    if(B&&S&&(S.phase==="battle"||B.done)){{const T=$("timer"),s=String(Math.max(0,Math.ceil(FIGHT_TIME-Math.max(0,B.t-INTRO))));if(T.textContent!==s)T.textContent=s;}$("timer").classList.toggle("fat",ftime()>0);const hm=B.F.filter(f=>f.side==="mine"&&f.alive).reduce((a,f)=>a+Math.max(0,f.hp),0),he=B.F.filter(f=>f.side==="enemy"&&f.alive).reduce((a,f)=>a+Math.max(0,f.hp),0);const pm=Math.min(100,hm/B.hp0.mine*100),pe=Math.min(100,he/B.hp0.enemy*100);{const a=(Math.round((MIR?pe:pm)*4)/4)+"%",b=(Math.round((MIR?pm:pe)*4)/4)+"%",x=$("hpMine").firstChild,y=$("hpEnemy").firstChild;if(x.style.width!==a)x.style.width=a;if(y.style.width!==b)y.style.width=b;}}
     let frz=!!window.__gbOpen||(window.__mHeavy&&!(B&&!B.done)&&$("modal").classList.contains("show"));if(frz&&window.__glDirty&&!window.__gbOpen){window.__glDirty=false;frz=false;} /* v1.31.6: großes Fenster offen = 3D ganz anhalten (nur nach Größenänderung einmal neu zeichnen) */
     if(window.__aiLite&&((window.__aiFr=(window.__aiFr|0)+1)%20))frz=true;
     if(frz){}
     else if(GL&&MB.on){try{menuCam(dt);animScene(dt);for(const T of GL.tiles)T.m.material.opacity=0;GL.emblem.visible=false;GL.portal.material.opacity=0;}catch(e){glErr("menu",e);}try{GL.r.render(GL.scene,GL.cam);}catch(e){glErr("render-menu",e);}}
-    else if(GL&&S&&tab==="shop"&&SB.on){try{shopCam(dt);animScene(dt);for(const T of GL.tiles)T.m.material.opacity=0;GL.emblem.visible=false;GL.portal.material.opacity=0;}catch(e){glErr("shop",e);}try{if((SB.fr++&1)===0||gfxQ()!==GFX_LV.niedrig)GL.r.render(GL.scene,GL.cam);}catch(e){glErr("render-shop",e);}}
+    else if(GL&&S&&tab==="shop"&&SB.on){try{shopCam(dt);animScene(dt);for(const T of GL.tiles)T.m.material.opacity=0;GL.emblem.visible=false;GL.portal.material.opacity=0;}catch(e){glErr("shop",e);}try{if((SB.fr++&1)===0||gfxQ()===GFX_LV.hoch)GL.r.render(GL.scene,GL.cam);/* v1.71.0.5: auch bei „Mittel“ nur jedes 2. Bild (langsamer Schwenk hinter den Karten) */}catch(e){glErr("render-shop",e);}}
     else if(GL&&S&&tab==="raster"){GL.emblem.visible=true;const vsOn=VSEL&&VSEL.classList.contains("show")&&!VSEL.classList.contains("out"); // VS-Bildschirm deckt alles ab: nicht hinten mitzeichnen (lädt flüssiger)
       if(!vsOn){try{updateFx(dt*(B?speed:1));}catch(e){glErr("fx",e);}try{animScene(dt);}catch(e){glErr("scene",e);}try{syncVis();}catch(e){glErr("vis",e);}try{GL.r.render(GL.scene,GL.cam);GL.fr.render(GL.fx,GL.cam);}catch(e){glErr("render",e);}}}
     if(WL&&S&&tab==="enc"&&!frz){try{animWorld(dt);}catch(e){glErr("world",e);}}
